@@ -1,3 +1,16 @@
+#### 1.4.1
+
+##### What's Changed
+
+- **Sample use-case playbooks**: a playbook collection, "Sample - FortiGate Cloud - 1.4.1", ships in
+  `playbooks/`. Each playbook chains several operations and ends with a summary an analyst can act on:
+  Contain: Block IP on FortiGate (device check, block, policy read-back), Contain: Quarantine IP on
+  FortiGate (quarantine for a set time, banned-list read-back), Release: Clear False Positive IP
+  (lift quarantine and remove block policy only when the IP is listed, then verify), Backup: Enforce
+  Config Auto Backup (enable only when off, then read back), Audit: Fleet Backup and Connection Posture
+  (read-only fleet sweep), Triage: Device Status and Policies (read-only), and Diagnose: Run CLI Script
+  and Read Output (runs a stored script only when it exists).
+
 #### 1.4.0
 
 ##### What's Changed

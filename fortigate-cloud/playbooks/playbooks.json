@@ -1,0 +1,2546 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - FortiGate Cloud - 1.4.1",
+      "description": "Use-case playbooks for the FortiGate Cloud connector. They cover containing an attacker IP on a FortiGate (block or quarantine, then verify), releasing a false positive, enforcing config auto backup, auditing the whole fleet for backup and health gaps, triaging one device before acting on it, and running a stored CLI diagnostic script.",
+      "visible": true,
+      "image": null,
+      "uuid": "7fc139db-d622-58dd-bca3-d522b9749e28",
+      "recordTags": [],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "Contain: Block IP on FortiGate",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: an analyst has an attacker IP and must stop it on one FortiGate. This playbook first checks that the serial number is in the FortiGate Cloud account and the device is reachable through the cloud tunnel, blocks the IP with a firewall address and deny policy, then reads the firewall policies back to confirm the block exists. The summary says whether the block is live or what stopped it.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f1ec54eb-4e49-539d-aa91-ec275bc1b1dd",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip",
+                    "label": "IP address to block",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "comment",
+                    "label": "Comment stored on the policy (optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Contain: Block IP on FortiGate",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "3341148a-2369-514c-b1d6-add536927a83",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "ip": "{{vars.request.data[\"ip\"]}}",
+                      "comment": "{{vars.request.data[\"comment\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f1ec54eb-4e49-539d-aa91-ec275bc1b1dd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "ip": "{{ vars.input.params.ip | trim }}",
+                "comment": "{{ vars.input.params.comment or 'Blocked by SOAR playbook' }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "92fe5670-11b7-55df-a772-130ca1ae605c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Check Device",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_device",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Device",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "af6d7769-5c33-5bf5-b160-ac619f77fb4a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Device Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "device found",
+                    "condition": "{{ vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/97274726-34d0-5b97-a870-0e6ae540be22",
+                    "step_name": "Block IP"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/3b71bfc3-6eec-5d92-bb02-928f450438b2",
+                    "step_name": "Report Unreachable"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "124f585b-c900-592a-9302-563eaf5de1c4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Block IP",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "block_ip",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "ip": "{{ vars.ip }}",
+                  "direction": "both",
+                  "comment": "{{ vars.comment }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Block IP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "97274726-34d0-5b97-a870-0e6ae540be22"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Block Succeeded",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "block returned",
+                    "condition": "{{ vars.steps.Block_IP.data is defined and vars.steps.Block_IP.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/27b6c327-5316-56fc-bb60-9d0493970057",
+                    "step_name": "Verify Policies"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/0dd79ec1-ac23-513c-8843-0422b643602b",
+                    "step_name": "Report Block Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "69b350f6-504d-57e7-bf6d-71d8cac9c7b1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Policies",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_firewall_policies",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Firewall Policies",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "27b6c327-5316-56fc-bb60-9d0493970057"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Block",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set b = vars.steps.Block_IP.data -%}\n{%- set readback = vars.steps.Verify_Policies.data is defined and vars.steps.Verify_Policies.data is not none -%}\n{%- set names = (vars.steps.Verify_Policies.data | map(attribute='name') | list) if readback else [] -%}\n{%- set created = b.policies | selectattr('created') | map(attribute='name') | list -%}\nIP {{ vars.ip }} blocked on FortiGate {{ vars.sn }}.\nAddress object: {{ b.address.name }} ({{ 'reused' if b.address.reused else 'created' }}).\nPolicies created: {{ created | join(', ') if created else 'none (already present)' }}.\nVerification: {% if not readback %}could NOT be read back (policy list read failed). The block call returned, so check the policies on the device.{% elif created | length == 0 %}the policy already existed; the policy list was read back.{% elif created | select('in', names) | list | length == created | length %}confirmed on device (policy list read back).{% else %}the new policy is NOT in the policy list, check the device.{% endif %}\n"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ad91b30a-722c-5c10-ba10-b70094cc32da"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreachable",
+              "description": null,
+              "arguments": {
+                "summary": "Block not applied. Serial {{ vars.sn }} is not in the FortiGate Cloud account or is not visible from this region. Check the serial and the connector region, then run again."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3b71bfc3-6eec-5d92-bb02-928f450438b2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Block Failed",
+              "description": null,
+              "arguments": {
+                "summary": "Block not applied to {{ vars.ip }} on {{ vars.sn }}. FortiGate Cloud rejected the call, usually because the device tunnel is down or the account lacks permission for this device. Run the triage playbook on this serial for the device status."
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "0dd79ec1-ac23-513c-8843-0422b643602b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c643f31d-409a-5784-97ac-310ff7283ddc"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/92fe5670-11b7-55df-a772-130ca1ae605c",
+              "sourceStep": "/api/3/workflow_steps/f1ec54eb-4e49-539d-aa91-ec275bc1b1dd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1d9cbe1d-795a-5eb1-a427-ef4ad20a1241"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Check Device",
+              "targetStep": "/api/3/workflow_steps/af6d7769-5c33-5bf5-b160-ac619f77fb4a",
+              "sourceStep": "/api/3/workflow_steps/92fe5670-11b7-55df-a772-130ca1ae605c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6de6b302-5a77-58ea-9cbe-1e2151a9a994"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Device -> Device Found",
+              "targetStep": "/api/3/workflow_steps/124f585b-c900-592a-9302-563eaf5de1c4",
+              "sourceStep": "/api/3/workflow_steps/af6d7769-5c33-5bf5-b160-ac619f77fb4a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0190cdff-d334-51c8-a94a-4dcfa6837d47"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Device Found -> Block IP",
+              "targetStep": "/api/3/workflow_steps/97274726-34d0-5b97-a870-0e6ae540be22",
+              "sourceStep": "/api/3/workflow_steps/124f585b-c900-592a-9302-563eaf5de1c4",
+              "label": "device found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fb366cc2-9928-5b57-98bf-cff17ae19c51"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Device Found -> Report Unreachable",
+              "targetStep": "/api/3/workflow_steps/3b71bfc3-6eec-5d92-bb02-928f450438b2",
+              "sourceStep": "/api/3/workflow_steps/124f585b-c900-592a-9302-563eaf5de1c4",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "82eaa4ef-65cf-5948-9c49-562e469b2ab0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block IP -> Block Succeeded",
+              "targetStep": "/api/3/workflow_steps/69b350f6-504d-57e7-bf6d-71d8cac9c7b1",
+              "sourceStep": "/api/3/workflow_steps/97274726-34d0-5b97-a870-0e6ae540be22",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d83bf382-d14c-5ecc-bcf7-c039b5027d33"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block Succeeded -> Verify Policies",
+              "targetStep": "/api/3/workflow_steps/27b6c327-5316-56fc-bb60-9d0493970057",
+              "sourceStep": "/api/3/workflow_steps/69b350f6-504d-57e7-bf6d-71d8cac9c7b1",
+              "label": "block returned",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f683f056-8046-5e9c-841e-61f128c8da4d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block Succeeded -> Report Block Failed",
+              "targetStep": "/api/3/workflow_steps/0dd79ec1-ac23-513c-8843-0422b643602b",
+              "sourceStep": "/api/3/workflow_steps/69b350f6-504d-57e7-bf6d-71d8cac9c7b1",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "19a371a4-7c60-51db-ad2c-aaecbb2fa2d1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Policies -> Summarize Block",
+              "targetStep": "/api/3/workflow_steps/ad91b30a-722c-5c10-ba10-b70094cc32da",
+              "sourceStep": "/api/3/workflow_steps/27b6c327-5316-56fc-bb60-9d0493970057",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1dd89e56-17e6-551f-b0c7-c124eb6501de"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Block -> End",
+              "targetStep": "/api/3/workflow_steps/c643f31d-409a-5784-97ac-310ff7283ddc",
+              "sourceStep": "/api/3/workflow_steps/ad91b30a-722c-5c10-ba10-b70094cc32da",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8518d5f1-3882-5989-b1f9-ada26186ad00"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreachable -> End",
+              "targetStep": "/api/3/workflow_steps/c643f31d-409a-5784-97ac-310ff7283ddc",
+              "sourceStep": "/api/3/workflow_steps/3b71bfc3-6eec-5d92-bb02-928f450438b2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b13be6e2-698a-53aa-b619-5de2e53a54ad"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Block Failed -> End",
+              "targetStep": "/api/3/workflow_steps/c643f31d-409a-5784-97ac-310ff7283ddc",
+              "sourceStep": "/api/3/workflow_steps/0dd79ec1-ac23-513c-8843-0422b643602b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "280de11d-3fa2-5954-bd8f-958a76353c52"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "67fcbe27-4123-50a0-8a33-ac485da67348",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Contain: Quarantine IP on FortiGate",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: a suspicious IP should be cut off for a fixed time, not forever. Quarantines the IP through the FortiGate banned list for the chosen time, then reads the banned list back to confirm the IP is really banned. Use it for a containment window while an investigation finishes.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/95d81c51-9027-5e02-89e1-b430f9c9c49b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip",
+                    "label": "IP address to quarantine",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "time_to_live",
+                    "label": "Duration (1 Hour, 6 Hours, 12 Hours, 1 Day, 1 Week, 1 Month, Never; blank = 1 Hour)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Contain: Quarantine IP on FortiGate",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "9dce14f7-4118-5754-a3ea-996745e22d2c",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "ip": "{{vars.request.data[\"ip\"]}}",
+                      "time_to_live": "{{vars.request.data[\"time_to_live\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "95d81c51-9027-5e02-89e1-b430f9c9c49b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "ip": "{{ vars.input.params.ip | trim }}",
+                "ttl": "{{ vars.input.params.time_to_live or '1 Hour' }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1627a9ac-8eed-5e0d-9cb3-5367ca8e77cc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Quarantine",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "quarantine_ip",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "ips": "{{ vars.ip }}",
+                  "time_to_live": "{{ vars.ttl }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Quarantine IP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "66c33ee1-40db-5a7f-8c0e-0a013b47b66f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Quarantine Succeeded",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "quarantine returned",
+                    "condition": "{{ vars.steps.Quarantine.data is defined and vars.steps.Quarantine.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/e69964f5-ddee-5001-a09e-284a0c9d8650",
+                    "step_name": "Verify Banned List"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/ae598d6f-be3c-54ee-9eba-08f70b62fae2",
+                    "step_name": "Report Quarantine Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ed1a8df2-ab0f-541d-8611-bd14caf0b3c5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Banned List",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_banned_ips",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Banned IPs",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e69964f5-ddee-5001-a09e-284a0c9d8650"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Quarantine",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set q = vars.steps.Quarantine.data -%}\n{%- set readback = vars.steps.Verify_Banned_List.data is defined and vars.steps.Verify_Banned_List.data is not none -%}\n{%- set banned = vars.steps.Verify_Banned_List.data.banned if readback else [] -%}\n{%- set listed = banned | map(attribute='ip_address') | list -%}\nIP {{ vars.ip }} quarantined on {{ vars.sn }} for {{ vars.ttl }}.\nNewly quarantined: {{ q.quarantined | join(', ') if q.quarantined else 'none' }}.\nAlready quarantined: {{ q.already_quarantined | join(', ') if q.already_quarantined else 'none' }}.\nVerification: {% if not readback %}could NOT be read back (banned list read failed). The quarantine call succeeded, so check the device before relying on it.{% elif vars.ip in listed %}IP is on the device banned list ({{ banned | length }} entries total).{% else %}IP is NOT on the banned list yet, the device may still be applying it; check again shortly.{% endif %}\n"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "b6a307c3-db0f-5616-bfbb-e23d67c3b57e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Quarantine Failed",
+              "description": null,
+              "arguments": {
+                "summary": "Quarantine not applied to {{ vars.ip }} on {{ vars.sn }}. FortiGate Cloud rejected the call. Check the serial and run the triage playbook on it."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ae598d6f-be3c-54ee-9eba-08f70b62fae2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1ac9f4ff-bf7c-5b24-9d95-ffda455baa4a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/1627a9ac-8eed-5e0d-9cb3-5367ca8e77cc",
+              "sourceStep": "/api/3/workflow_steps/95d81c51-9027-5e02-89e1-b430f9c9c49b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9ae3377d-253b-5b57-8ec6-1dfdf58c9c36"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Quarantine",
+              "targetStep": "/api/3/workflow_steps/66c33ee1-40db-5a7f-8c0e-0a013b47b66f",
+              "sourceStep": "/api/3/workflow_steps/1627a9ac-8eed-5e0d-9cb3-5367ca8e77cc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "db103ba6-a65f-5ef4-89ac-5db5fd901473"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Quarantine -> Quarantine Succeeded",
+              "targetStep": "/api/3/workflow_steps/ed1a8df2-ab0f-541d-8611-bd14caf0b3c5",
+              "sourceStep": "/api/3/workflow_steps/66c33ee1-40db-5a7f-8c0e-0a013b47b66f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "64fa15e3-7a18-502f-9c6f-941d4b70108d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Quarantine Succeeded -> Verify Banned List",
+              "targetStep": "/api/3/workflow_steps/e69964f5-ddee-5001-a09e-284a0c9d8650",
+              "sourceStep": "/api/3/workflow_steps/ed1a8df2-ab0f-541d-8611-bd14caf0b3c5",
+              "label": "quarantine returned",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b546cfca-f556-55c0-8e68-ef19408ed00b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Quarantine Succeeded -> Report Quarantine Failed",
+              "targetStep": "/api/3/workflow_steps/ae598d6f-be3c-54ee-9eba-08f70b62fae2",
+              "sourceStep": "/api/3/workflow_steps/ed1a8df2-ab0f-541d-8611-bd14caf0b3c5",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "388b68b7-f010-517d-97c1-5677b01d7a20"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Banned List -> Summarize Quarantine",
+              "targetStep": "/api/3/workflow_steps/b6a307c3-db0f-5616-bfbb-e23d67c3b57e",
+              "sourceStep": "/api/3/workflow_steps/e69964f5-ddee-5001-a09e-284a0c9d8650",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "324f16d3-6cf0-5125-b030-c428d551571f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Quarantine -> End",
+              "targetStep": "/api/3/workflow_steps/1ac9f4ff-bf7c-5b24-9d95-ffda455baa4a",
+              "sourceStep": "/api/3/workflow_steps/b6a307c3-db0f-5616-bfbb-e23d67c3b57e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fe6dc55b-5c7c-52bd-8bef-18cb6fa7fd65"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Quarantine Failed -> End",
+              "targetStep": "/api/3/workflow_steps/1ac9f4ff-bf7c-5b24-9d95-ffda455baa4a",
+              "sourceStep": "/api/3/workflow_steps/ae598d6f-be3c-54ee-9eba-08f70b62fae2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "140bad5e-4dd8-50eb-9fba-c7191933d4bd"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "481fd0e5-6507-510e-9b43-1c5cae9235af",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Release: Clear False Positive IP",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: a legitimate host was blocked or quarantined by mistake. Checks the FortiGate banned list first, lifts the quarantine if the IP is listed there, removes the block policies and address object, then re-reads the banned list to confirm the IP is clear. It does nothing to an IP that is not banned, so it is safe to run on a host that is already clean.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/338c7184-698d-5e15-afd0-94f16a1e080b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip",
+                    "label": "IP address to release",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Release: Clear False Positive IP",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "2dedcfaf-f7a5-519d-b854-b8ab8728b1e1",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "ip": "{{vars.request.data[\"ip\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "338c7184-698d-5e15-afd0-94f16a1e080b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "ip": "{{ vars.input.params.ip | trim }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "7b31c361-6e52-5b98-a181-dbb33eac5b62"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Banned List",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_banned_ips",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Banned IPs",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "670eaaab-f3ac-50d5-b540-81ae2ffd5651"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Banned List Readable",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "banned list read",
+                    "condition": "{{ vars.steps.Read_Banned_List.data is defined and vars.steps.Read_Banned_List.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/a5fa4d2f-c11d-5e8c-88ae-30bed6eae6ad",
+                    "step_name": "Is Banned"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/c93598dc-1ff9-5568-a347-4b92cd33c0e8",
+                    "step_name": "Report Unreadable"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "bbec7fba-e353-5f50-bce4-8c1c6cfb3d7f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Banned",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "listed as banned",
+                    "condition": "{{ vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list) }}",
+                    "step_iri": "/api/3/workflow_steps/3b926563-efbc-5bc4-8ccd-b0126227177f",
+                    "step_name": "Lift Quarantine"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/30871f3e-c636-558d-a305-20493262bb47",
+                    "step_name": "Remove Block Policy"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "a5fa4d2f-c11d-5e8c-88ae-30bed6eae6ad"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Lift Quarantine",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "unquarantine_ip",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "ips": "{{ vars.ip }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Unquarantine IP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3b926563-efbc-5bc4-8ccd-b0126227177f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Block Policy",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "unblock_ip",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "ip": "{{ vars.ip }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Unblock IP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "30871f3e-c636-558d-a305-20493262bb47"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Clear",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_banned_ips",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Banned IPs",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "fd723028-7346-5d5c-99f5-d4a8a599f22d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Release",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set verified = vars.steps.Verify_Clear.data is defined and vars.steps.Verify_Clear.data is not none -%}\n{%- set still = vars.steps.Verify_Clear.data.banned | map(attribute='ip_address') | list if verified else [] -%}\nRelease of {{ vars.ip }} on {{ vars.sn }}.\nWas on the banned list before: {{ 'yes, quarantine lifted' if vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list) else 'no, nothing to lift' }}.\nBlock policies and address object: removed where present (see the unblock result in the run).\nVerification: {% if not verified %}could NOT be read back (device unreachable or read failed). Check the device and run the triage playbook before assuming the IP is clear.{% elif vars.ip in still %}IP is STILL on the banned list, check the device.{% else %}IP is no longer on the banned list.{% endif %}\n"
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c7ce8416-04d6-5d24-9a7a-8be2ab94fd6f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreadable",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing changed for {{ vars.ip }} on {{ vars.sn }}. The FortiGate Cloud banned list could not be read, so the playbook stopped before lifting or removing anything. Run the triage playbook on this serial."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c93598dc-1ff9-5568-a347-4b92cd33c0e8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c4ce8f9d-d2b9-5c41-b54f-9b281e1cb5b9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/7b31c361-6e52-5b98-a181-dbb33eac5b62",
+              "sourceStep": "/api/3/workflow_steps/338c7184-698d-5e15-afd0-94f16a1e080b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "93cf2ae1-fadd-5d4f-acb1-f3beb1946277"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Read Banned List",
+              "targetStep": "/api/3/workflow_steps/670eaaab-f3ac-50d5-b540-81ae2ffd5651",
+              "sourceStep": "/api/3/workflow_steps/7b31c361-6e52-5b98-a181-dbb33eac5b62",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9490a27e-a46f-5f42-b8d8-651572ecd4fa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Banned List -> Banned List Readable",
+              "targetStep": "/api/3/workflow_steps/bbec7fba-e353-5f50-bce4-8c1c6cfb3d7f",
+              "sourceStep": "/api/3/workflow_steps/670eaaab-f3ac-50d5-b540-81ae2ffd5651",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "95b17742-c14c-5067-9bc5-c54112583653"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Banned List Readable -> Is Banned",
+              "targetStep": "/api/3/workflow_steps/a5fa4d2f-c11d-5e8c-88ae-30bed6eae6ad",
+              "sourceStep": "/api/3/workflow_steps/bbec7fba-e353-5f50-bce4-8c1c6cfb3d7f",
+              "label": "banned list read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fa887f91-59b4-58c5-805f-fbeef9f56491"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Banned List Readable -> Report Unreadable",
+              "targetStep": "/api/3/workflow_steps/c93598dc-1ff9-5568-a347-4b92cd33c0e8",
+              "sourceStep": "/api/3/workflow_steps/bbec7fba-e353-5f50-bce4-8c1c6cfb3d7f",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "960ad125-b28c-56cd-91c9-20fef278ec56"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Banned -> Lift Quarantine",
+              "targetStep": "/api/3/workflow_steps/3b926563-efbc-5bc4-8ccd-b0126227177f",
+              "sourceStep": "/api/3/workflow_steps/a5fa4d2f-c11d-5e8c-88ae-30bed6eae6ad",
+              "label": "listed as banned",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "37c7b201-8907-5756-b6f7-72b1b85fa299"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Banned -> Remove Block Policy",
+              "targetStep": "/api/3/workflow_steps/30871f3e-c636-558d-a305-20493262bb47",
+              "sourceStep": "/api/3/workflow_steps/a5fa4d2f-c11d-5e8c-88ae-30bed6eae6ad",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a920929c-5f2b-5855-b031-0e35eb97e5b0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Lift Quarantine -> Remove Block Policy",
+              "targetStep": "/api/3/workflow_steps/30871f3e-c636-558d-a305-20493262bb47",
+              "sourceStep": "/api/3/workflow_steps/3b926563-efbc-5bc4-8ccd-b0126227177f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1433e90f-ff3e-5982-bfc4-046e13e20c37"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Remove Block Policy -> Verify Clear",
+              "targetStep": "/api/3/workflow_steps/fd723028-7346-5d5c-99f5-d4a8a599f22d",
+              "sourceStep": "/api/3/workflow_steps/30871f3e-c636-558d-a305-20493262bb47",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9eced564-25ed-5017-8a82-a0d7cef4559f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Clear -> Summarize Release",
+              "targetStep": "/api/3/workflow_steps/c7ce8416-04d6-5d24-9a7a-8be2ab94fd6f",
+              "sourceStep": "/api/3/workflow_steps/fd723028-7346-5d5c-99f5-d4a8a599f22d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7fd733d2-4ed5-5675-a49f-5a61683326b7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Release -> End",
+              "targetStep": "/api/3/workflow_steps/c4ce8f9d-d2b9-5c41-b54f-9b281e1cb5b9",
+              "sourceStep": "/api/3/workflow_steps/c7ce8416-04d6-5d24-9a7a-8be2ab94fd6f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "15a5b4a1-977a-5888-aa40-510f91301b5e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreadable -> End",
+              "targetStep": "/api/3/workflow_steps/c4ce8f9d-d2b9-5c41-b54f-9b281e1cb5b9",
+              "sourceStep": "/api/3/workflow_steps/c93598dc-1ff9-5568-a347-4b92cd33c0e8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cff8261a-632d-5aa2-a349-944a33cddcb9"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "c95e24b1-b2d3-59f9-9893-28bd8e5069a7",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Backup: Enforce Config Auto Backup",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: a FortiGate has no configuration backup, so a bad change cannot be rolled back. Reads the device's config auto backup setting; if it is off, turns it on (backup per session, alert on failure) and reads it back to confirm the device now reports it enabled. A device that is already enforced is left alone.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/94c87daf-6eea-5588-b493-27a309af4239",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "alert_emails",
+                    "label": "Email addresses to alert on backup failure (optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Backup: Enforce Config Auto Backup",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "7edb6b5e-2b25-59b0-8c11-9eb1f92f2f04",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "alert_emails": "{{vars.request.data[\"alert_emails\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "94c87daf-6eea-5588-b493-27a309af4239"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "alert_emails": "{{ vars.input.params.alert_emails or '' }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "450ec93c-f441-5516-8d4c-71fd991c38e5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Setting",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_auto_backup_setting",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Config Auto Backup Setting",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cd400977-6aff-520c-9f17-5cf3782397ea"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Setting Readable",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "setting read",
+                    "condition": "{{ vars.steps.Read_Setting.data is defined and vars.steps.Read_Setting.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/861de9c0-73f4-5d28-b59a-cc277006fea6",
+                    "step_name": "Is Enabled"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/c2b8dae6-e09b-5b5f-943c-9ccc4c34a311",
+                    "step_name": "Report Unreadable"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "23b1a939-0341-529a-8c01-3f2bfbe26a98"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Enabled",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "already enabled",
+                    "condition": "{{ vars.steps.Read_Setting.data.enable is defined and vars.steps.Read_Setting.data.enable == true }}",
+                    "step_iri": "/api/3/workflow_steps/0f99c87e-db8e-57e0-99e6-f220faad37a1",
+                    "step_name": "Summarize Already Enforced"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/a1c0d7ce-c4ea-585b-aca3-5b1a8c9d948e",
+                    "step_name": "Enable Backup"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "861de9c0-73f4-5d28-b59a-cc277006fea6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreadable",
+              "description": null,
+              "arguments": {
+                "summary": "Config auto backup on {{ vars.sn }} was not changed. The device's backup setting could not be read from FortiGate Cloud (check the serial, the account permission for this device, and the region). Nothing was enabled."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c2b8dae6-e09b-5b5f-943c-9ccc4c34a311"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Enable Backup",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "update_auto_backup_setting",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "enable": true,
+                  "backup_option": "PERSESSION",
+                  "alert": true,
+                  "alert_emails": "{{ vars.alert_emails }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Update Config Auto Backup Setting",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a1c0d7ce-c4ea-585b-aca3-5b1a8c9d948e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Setting",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_auto_backup_setting",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Config Auto Backup Setting",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6fc49f0a-5f99-549e-9110-4ae03ba0e7cb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Enabled",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set after = vars.steps.Verify_Setting.data -%}\nConfig auto backup on {{ vars.sn }}: was OFF, enable requested (per session, alert on failure).\n{%- if after is defined and after.enable is defined and after.enable == true %}\nVerification: the device now reports auto backup ON.\n{%- else %}\nVerification FAILED: the device still does not report auto backup ON, so the enable call did not take effect. The update call itself returned an error in the run (FortiGate Cloud refuses changes to a device it cannot reach, or the account lacks permission for it). Nothing else was changed.\n{%- endif %}\n"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6539c18f-5717-5180-b734-851a6864ac2f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Already Enforced",
+              "description": null,
+              "arguments": {
+                "summary": "Config auto backup on {{ vars.sn }} is already ON. No change made."
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "0f99c87e-db8e-57e0-99e6-f220faad37a1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ca034420-d2f4-5ee3-8c9a-67aeafc6357b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/450ec93c-f441-5516-8d4c-71fd991c38e5",
+              "sourceStep": "/api/3/workflow_steps/94c87daf-6eea-5588-b493-27a309af4239",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dc7eda91-7f35-5164-9e60-b2834c533297"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Read Setting",
+              "targetStep": "/api/3/workflow_steps/cd400977-6aff-520c-9f17-5cf3782397ea",
+              "sourceStep": "/api/3/workflow_steps/450ec93c-f441-5516-8d4c-71fd991c38e5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b90b2431-90ce-5f03-a0e6-ab90950b818a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Setting -> Setting Readable",
+              "targetStep": "/api/3/workflow_steps/23b1a939-0341-529a-8c01-3f2bfbe26a98",
+              "sourceStep": "/api/3/workflow_steps/cd400977-6aff-520c-9f17-5cf3782397ea",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2aa7166d-01bb-56bd-b85c-3a677b05b539"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Setting Readable -> Is Enabled",
+              "targetStep": "/api/3/workflow_steps/861de9c0-73f4-5d28-b59a-cc277006fea6",
+              "sourceStep": "/api/3/workflow_steps/23b1a939-0341-529a-8c01-3f2bfbe26a98",
+              "label": "setting read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "27933a2b-74c2-50f6-934e-797044e14330"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Setting Readable -> Report Unreadable",
+              "targetStep": "/api/3/workflow_steps/c2b8dae6-e09b-5b5f-943c-9ccc4c34a311",
+              "sourceStep": "/api/3/workflow_steps/23b1a939-0341-529a-8c01-3f2bfbe26a98",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a2cfbbae-8d99-5619-b275-537b2f38a5ea"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Enabled -> Summarize Already Enforced",
+              "targetStep": "/api/3/workflow_steps/0f99c87e-db8e-57e0-99e6-f220faad37a1",
+              "sourceStep": "/api/3/workflow_steps/861de9c0-73f4-5d28-b59a-cc277006fea6",
+              "label": "already enabled",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a886a0e1-983c-555e-aa56-57fddbc80e35"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Enabled -> Enable Backup",
+              "targetStep": "/api/3/workflow_steps/a1c0d7ce-c4ea-585b-aca3-5b1a8c9d948e",
+              "sourceStep": "/api/3/workflow_steps/861de9c0-73f4-5d28-b59a-cc277006fea6",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "86ccc449-32cf-5cd7-8603-3cf4897a5b66"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreadable -> End",
+              "targetStep": "/api/3/workflow_steps/ca034420-d2f4-5ee3-8c9a-67aeafc6357b",
+              "sourceStep": "/api/3/workflow_steps/c2b8dae6-e09b-5b5f-943c-9ccc4c34a311",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "50713d03-6460-53d0-ba6c-261a43386156"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Enable Backup -> Verify Setting",
+              "targetStep": "/api/3/workflow_steps/6fc49f0a-5f99-549e-9110-4ae03ba0e7cb",
+              "sourceStep": "/api/3/workflow_steps/a1c0d7ce-c4ea-585b-aca3-5b1a8c9d948e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "16052259-475a-585b-acb1-98c20b506e12"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Setting -> Summarize Enabled",
+              "targetStep": "/api/3/workflow_steps/6539c18f-5717-5180-b734-851a6864ac2f",
+              "sourceStep": "/api/3/workflow_steps/6fc49f0a-5f99-549e-9110-4ae03ba0e7cb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "96ff8f58-2b01-55ae-a4e7-614e5d11fa0c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Enabled -> End",
+              "targetStep": "/api/3/workflow_steps/ca034420-d2f4-5ee3-8c9a-67aeafc6357b",
+              "sourceStep": "/api/3/workflow_steps/6539c18f-5717-5180-b734-851a6864ac2f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3da05708-6c3e-5c62-aae4-535a6402f3c5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Already Enforced -> End",
+              "targetStep": "/api/3/workflow_steps/ca034420-d2f4-5ee3-8c9a-67aeafc6357b",
+              "sourceStep": "/api/3/workflow_steps/0f99c87e-db8e-57e0-99e6-f220faad37a1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9405b715-73f1-501e-bfba-ee7193fc38f2"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "e97a4aa6-e4aa-5149-a3b3-41c80b3fd04e",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Audit: Fleet Backup and Connection Posture",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: across the account, some FortiGates are offline in the cloud or have no config auto backup, and nobody checks every device. Lists every FortiGate in the account, reads each device's auto backup setting, and reports the devices that need attention: auto backup off, or the device list lacking a tunnel. Read-only; it changes nothing.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b7d2b2be-f59f-5dd0-a69d-a6f5805c4c39",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Audit: Fleet Backup and Connection Posture",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "d89535d5-413d-54a7-b5df-ed7b8c160bab",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b7d2b2be-f59f-5dd0-a69d-a6f5805c4c39"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Devices",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_devices",
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Devices",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1de329e2-88f7-5988-8e2d-93ce73aedb03"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare Devices",
+              "description": null,
+              "arguments": {
+                "devices": "{{ vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is defined and vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else (vars.steps.List_Devices.data or []) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "abfb94a5-8b6a-50b1-ba76-5933614025cc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Devices",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "devices found",
+                    "condition": "{{ vars.devices | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/882c5dac-9af4-5cc3-9c5d-0d484cc62999",
+                    "step_name": "Read Each Backup Setting"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/ea49efea-715e-58eb-9a00-9fe057678010",
+                    "step_name": "Summarize Fleet"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "d829a123-57f7-58f7-a6a8-e0c657a534f9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Each Backup Setting",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_auto_backup_setting",
+                "params": {
+                  "sn": "{{ vars.item.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Config Auto Backup Setting",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "",
+                "for_each": {
+                  "item": "{{ vars.devices }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "882c5dac-9af4-5cc3-9c5d-0d484cc62999"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Fleet",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set devs = vars.devices -%}\n{%- set backs = vars.steps.Read_Each_Backup_Setting if vars.steps.Read_Each_Backup_Setting is defined else [] -%}\n{%- if devs | length == 0 -%}\nNo FortiGate is in this FortiGate Cloud account, or the list call failed. Check the connector configuration and region.\n{%- else -%}\n{{ devs | length }} FortiGate(s) in the account.\n{%- set ns = namespace(i=0) %}\n{% for d in devs -%}\n{%- set b = backs[ns.i] if ns.i < (backs | length) else none -%}\n{%- set ns.i = ns.i + 1 -%}\n{%- set bk = 'unreadable' if (b is none or b.data is not defined or b.data is none) else ('ON' if b.data.enable == true else 'OFF') -%}\n{%- set tun = 'tunnel DOWN' if d.tunnelAlive is defined and d.tunnelAlive == false else 'tunnel up' -%}\n- {{ d.sn }} ({{ d.name }}): {{ tun }}, config auto backup {{ bk }}{{ '  <-- needs attention' if bk != 'ON' or tun == 'tunnel DOWN' else '' }}\n{% endfor -%}\n{%- endif -%}\n"
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ea49efea-715e-58eb-9a00-9fe057678010"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "728fa42d-af2f-5bd8-919a-a2093668969a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> List Devices",
+              "targetStep": "/api/3/workflow_steps/1de329e2-88f7-5988-8e2d-93ce73aedb03",
+              "sourceStep": "/api/3/workflow_steps/b7d2b2be-f59f-5dd0-a69d-a6f5805c4c39",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "da4c6eb2-8735-5ca9-a37d-d0b9cb23de9c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Devices -> Prepare Devices",
+              "targetStep": "/api/3/workflow_steps/abfb94a5-8b6a-50b1-ba76-5933614025cc",
+              "sourceStep": "/api/3/workflow_steps/1de329e2-88f7-5988-8e2d-93ce73aedb03",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "50f9df69-3c98-5bc1-beef-c9d9cf3c5d9c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare Devices -> Any Devices",
+              "targetStep": "/api/3/workflow_steps/d829a123-57f7-58f7-a6a8-e0c657a534f9",
+              "sourceStep": "/api/3/workflow_steps/abfb94a5-8b6a-50b1-ba76-5933614025cc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2092baa3-6845-58cc-bd1e-2556920d0b8b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Devices -> Read Each Backup Setting",
+              "targetStep": "/api/3/workflow_steps/882c5dac-9af4-5cc3-9c5d-0d484cc62999",
+              "sourceStep": "/api/3/workflow_steps/d829a123-57f7-58f7-a6a8-e0c657a534f9",
+              "label": "devices found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "70b2b72b-c353-54db-9320-170223615485"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Devices -> Summarize Fleet",
+              "targetStep": "/api/3/workflow_steps/ea49efea-715e-58eb-9a00-9fe057678010",
+              "sourceStep": "/api/3/workflow_steps/d829a123-57f7-58f7-a6a8-e0c657a534f9",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ecc00161-2bee-5ec2-9fd4-8955d8ec553e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Each Backup Setting -> Summarize Fleet",
+              "targetStep": "/api/3/workflow_steps/ea49efea-715e-58eb-9a00-9fe057678010",
+              "sourceStep": "/api/3/workflow_steps/882c5dac-9af4-5cc3-9c5d-0d484cc62999",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "08bf33b2-3b05-53f2-884b-557549883c46"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Fleet -> End",
+              "targetStep": "/api/3/workflow_steps/728fa42d-af2f-5bd8-919a-a2093668969a",
+              "sourceStep": "/api/3/workflow_steps/ea49efea-715e-58eb-9a00-9fe057678010",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e8af57af-907c-5b8a-86ce-27d1850c8ac8"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ff5b3731-8665-5227-9718-1afe8f1f239f",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Triage: Device Status and Policies",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: before containing or changing a FortiGate, the analyst needs to know whether it is reachable and what it already enforces. Reads the device record from FortiGate Cloud, its system status through the tunnel, and its firewall policies. Read-only; run it before a block or a firmware decision.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/35a9471a-76a0-5826-b9ee-93620713934f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Triage: Device Status and Policies",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "520e5321-c63e-5fd7-97ea-1c073a30f710",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "35a9471a-76a0-5826-b9ee-93620713934f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "8763380f-edfa-5a6e-9820-7a17c43140d4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Device",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_device",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Device",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b56710c6-19a0-5807-bb70-50dd66f908f1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Status",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_fgt_system_status",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get FortiGate System Status",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "54b0cf82-df18-5c8a-8749-38cd9740d6d9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Policies",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_firewall_policies",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Firewall Policies",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "36803873-be8c-5164-9d5c-9e43ea773934"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Triage",
+              "description": null,
+              "arguments": {
+                "summary": "Triage of {{ vars.sn }}.\nCloud record: {{ 'found' if vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data is not none else 'NOT found in this account or region' }}.\nSystem status through the tunnel: {{ 'answered' if vars.steps.Get_Status.data is defined and vars.steps.Get_Status.data is not none else 'no answer (tunnel down or device not entitled)' }}.\nFirewall policies read back: {{ (vars.steps.List_Policies.data | length) if vars.steps.List_Policies.data is defined and vars.steps.List_Policies.data is not none else 'could not read' }}.\n"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "2edb7b8e-92d7-5805-86e4-b3bc128361c3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3f08212d-8617-5dff-8e65-2555ca1e1630"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/8763380f-edfa-5a6e-9820-7a17c43140d4",
+              "sourceStep": "/api/3/workflow_steps/35a9471a-76a0-5826-b9ee-93620713934f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9fc8fac6-ffb0-5f9c-8ae6-866916074f7d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Get Device",
+              "targetStep": "/api/3/workflow_steps/b56710c6-19a0-5807-bb70-50dd66f908f1",
+              "sourceStep": "/api/3/workflow_steps/8763380f-edfa-5a6e-9820-7a17c43140d4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4c64f1e1-13cd-5dab-99e6-ab72d1ac2a8b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Device -> Get Status",
+              "targetStep": "/api/3/workflow_steps/54b0cf82-df18-5c8a-8749-38cd9740d6d9",
+              "sourceStep": "/api/3/workflow_steps/b56710c6-19a0-5807-bb70-50dd66f908f1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f54e2731-2f25-5afc-97a5-9a0a07fac358"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Status -> List Policies",
+              "targetStep": "/api/3/workflow_steps/36803873-be8c-5164-9d5c-9e43ea773934",
+              "sourceStep": "/api/3/workflow_steps/54b0cf82-df18-5c8a-8749-38cd9740d6d9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a74bf478-882a-5664-b696-a2bf0360f195"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Policies -> Summarize Triage",
+              "targetStep": "/api/3/workflow_steps/2edb7b8e-92d7-5805-86e4-b3bc128361c3",
+              "sourceStep": "/api/3/workflow_steps/36803873-be8c-5164-9d5c-9e43ea773934",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "44917ed0-f67d-58e2-9281-868191cd0f4d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Triage -> End",
+              "targetStep": "/api/3/workflow_steps/3f08212d-8617-5dff-8e65-2555ca1e1630",
+              "sourceStep": "/api/3/workflow_steps/2edb7b8e-92d7-5805-86e4-b3bc128361c3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d3294837-29bd-5db8-9e4e-7d6a4dc23d74"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "7fcc4807-b054-5033-bec4-46f2ad4964a8",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Diagnose: Run CLI Script and Read Output",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: an analyst needs fresh CLI output from a FortiGate (for example get system status, or a session table dump) without logging in. Finds the stored CLI script by name, runs it on the device and waits for the output, then reports the device status and the first part of the output. If the script is not stored in the account it says so instead of running anything.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686760,
+          "collection": "/api/3/workflow_collections/7fc139db-d622-58dd-bca3-d522b9749e28",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b808b084-e579-504e-a8f7-fb029a815a28",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "script_name",
+                    "label": "Stored CLI script name (exact)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Diagnose: Run CLI Script and Read Output",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "c5b975d3-15a2-53a3-937a-c71a2b348765",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "script_name": "{{vars.request.data[\"script_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b808b084-e579-504e-a8f7-fb029a815a28"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "script_name": "{{ vars.input.params.script_name | trim }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6c3e1c3b-5026-54a4-84ff-7cea9413e2a8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Scripts",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_scripts",
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List CLI Scripts",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3a8c97ed-c1d3-5f6e-b817-e1cf7e2d6bcc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Scripts Readable",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "script list read",
+                    "condition": "{{ vars.steps.List_Scripts.data is defined and vars.steps.List_Scripts.data is not none }}",
+                    "step_iri": "/api/3/workflow_steps/403fbdbc-17c3-51fb-bbe7-b7748a687550",
+                    "step_name": "Find Script"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/bdb9d540-18e0-58f1-89d4-9ba13e869efd",
+                    "step_name": "Report Unreadable"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "99ec02f2-d754-5055-9bef-80ce6aeb62f9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Script",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "script stored",
+                    "condition": "{{ (vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | list | length) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/4affc608-a457-54b1-aaf2-c391c9727699",
+                    "step_name": "Run Script"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/fb4edb3a-f53b-56e7-8923-882e2db287ad",
+                    "step_name": "Report Missing Script"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "403fbdbc-17c3-51fb-bbe7-b7748a687550"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreadable",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing was run on {{ vars.sn }}. The stored CLI script list could not be read from FortiGate Cloud. Check the connector configuration and region."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "bdb9d540-18e0-58f1-89d4-9ba13e869efd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Script",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "run_script",
+                "params": {
+                  "oid": "{{ vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | map(attribute='oid') | first }}",
+                  "sns": "{{ vars.sn }}",
+                  "script_name": "{{ vars.script_name }}",
+                  "wait": true,
+                  "timeout": 120
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Run CLI Script",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4affc608-a457-54b1-aaf2-c391c9727699"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Output",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set r = vars.steps.Run_Script.data -%}\n{%- if r is not defined or r is none -%}\nScript {{ vars.script_name }} did not return a result on {{ vars.sn }}. The device may be busy or unreachable; see the run for the connector error.\n{%- else -%}\nScript {{ vars.script_name }} on {{ vars.sn }}: {{ 'finished' if r.waited and not r.timed_out else ('timed out waiting' if r.timed_out else 'accepted, not waited for') }}.\n{%- if r.invalid %} Invalid devices: {{ r.invalid | join(', ') }}.{% endif -%}\n{%- if r.conflict %} Busy devices: {{ r.conflict | join(', ') }}.{% endif -%}\n{%- for t in r.tasks %}\nTask {{ t.task_oid if t.task_oid is defined else '' }} status {{ t.status if t.status is defined else 'unknown' }}:\n{{ (t.output if t.output is defined else '') | truncate(1500, true, '...') }}\n{%- endfor %}\n{%- endif -%}\n"
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3f3b3b92-de9c-5f66-ab38-3a9a4c89be2a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Missing Script",
+              "description": null,
+              "arguments": {
+                "summary": "No stored CLI script named '{{ vars.script_name }}' in this FortiGate Cloud account. Nothing was run. Create the script with the connector's Create CLI Script operation, or check the exact name."
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fb4edb3a-f53b-56e7-8923-882e2db287ad"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e93b1f1c-6d0c-5832-bb9c-6a18bd8995ba"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/6c3e1c3b-5026-54a4-84ff-7cea9413e2a8",
+              "sourceStep": "/api/3/workflow_steps/b808b084-e579-504e-a8f7-fb029a815a28",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d88fd5b9-c996-521d-bea8-cfe092039bfb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> List Scripts",
+              "targetStep": "/api/3/workflow_steps/3a8c97ed-c1d3-5f6e-b817-e1cf7e2d6bcc",
+              "sourceStep": "/api/3/workflow_steps/6c3e1c3b-5026-54a4-84ff-7cea9413e2a8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5113dc9c-2923-5fd0-8ea1-78cbf4e84097"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Scripts -> Scripts Readable",
+              "targetStep": "/api/3/workflow_steps/99ec02f2-d754-5055-9bef-80ce6aeb62f9",
+              "sourceStep": "/api/3/workflow_steps/3a8c97ed-c1d3-5f6e-b817-e1cf7e2d6bcc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2be5bc2d-3387-5783-a2f6-5d0df348a753"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Scripts Readable -> Find Script",
+              "targetStep": "/api/3/workflow_steps/403fbdbc-17c3-51fb-bbe7-b7748a687550",
+              "sourceStep": "/api/3/workflow_steps/99ec02f2-d754-5055-9bef-80ce6aeb62f9",
+              "label": "script list read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cb02292a-2928-511e-8396-0665a0638a7f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Scripts Readable -> Report Unreadable",
+              "targetStep": "/api/3/workflow_steps/bdb9d540-18e0-58f1-89d4-9ba13e869efd",
+              "sourceStep": "/api/3/workflow_steps/99ec02f2-d754-5055-9bef-80ce6aeb62f9",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d61f9b83-332b-509b-b2cc-36f0b48859af"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Script -> Run Script",
+              "targetStep": "/api/3/workflow_steps/4affc608-a457-54b1-aaf2-c391c9727699",
+              "sourceStep": "/api/3/workflow_steps/403fbdbc-17c3-51fb-bbe7-b7748a687550",
+              "label": "script stored",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "05faf370-0023-5cff-8eb4-06d51b0d0172"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Script -> Report Missing Script",
+              "targetStep": "/api/3/workflow_steps/fb4edb3a-f53b-56e7-8923-882e2db287ad",
+              "sourceStep": "/api/3/workflow_steps/403fbdbc-17c3-51fb-bbe7-b7748a687550",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b9cb6c01-df7e-5b9e-81c3-77271eb264a0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreadable -> End",
+              "targetStep": "/api/3/workflow_steps/e93b1f1c-6d0c-5832-bb9c-6a18bd8995ba",
+              "sourceStep": "/api/3/workflow_steps/bdb9d540-18e0-58f1-89d4-9ba13e869efd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "33d4e3ae-be9f-57d1-b005-828c57a85dd4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Script -> Summarize Output",
+              "targetStep": "/api/3/workflow_steps/3f3b3b92-de9c-5f66-ab38-3a9a4c89be2a",
+              "sourceStep": "/api/3/workflow_steps/4affc608-a457-54b1-aaf2-c391c9727699",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "835e70a8-9021-54a7-a608-3b9322a24d1b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Output -> End",
+              "targetStep": "/api/3/workflow_steps/e93b1f1c-6d0c-5832-bb9c-6a18bd8995ba",
+              "sourceStep": "/api/3/workflow_steps/3f3b3b92-de9c-5f66-ab38-3a9a4c89be2a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7174b448-8c80-5aeb-9fb3-aeae663811c1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Missing Script -> End",
+              "targetStep": "/api/3/workflow_steps/e93b1f1c-6d0c-5832-bb9c-6a18bd8995ba",
+              "sourceStep": "/api/3/workflow_steps/fb4edb3a-f53b-56e7-8923-882e2db287ad",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3086b5fd-9657-5144-afe5-0710e9a5e67d"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ccae0129-3855-5ad0-88e0-51037cec8c08",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

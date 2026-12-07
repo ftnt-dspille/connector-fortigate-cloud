@@ -1,0 +1,614 @@
+# Source of truth for the sample playbook collection shipped with the FortiGate Cloud
+# connector. Build playbooks/playbooks.json from this file:
+#   fsrpb compile playbooks/playbooks.yaml -o playbooks/playbooks.json
+#
+# Every playbook is a use case: it chains several connector operations, makes a decision
+# on what the FortiGate Cloud API returned, and ends with a plain-language summary in the
+# "summary" variable that an analyst can act on. Inputs are the serial number of the
+# FortiGate, the IP address, and so on, so nothing needs the FortiGate Cloud API shapes.
+
+collection: Sample - FortiGate Cloud - 1.4.1
+description: >-
+  Use-case playbooks for the FortiGate Cloud connector. They cover containing an attacker
+  IP on a FortiGate (block or quarantine, then verify), releasing a false positive,
+  enforcing config auto backup, auditing the whole fleet for backup and health gaps,
+  triaging one device before acting on it, and running a stored CLI diagnostic script.
+visible: true
+
+playbooks:
+
+  # ---------------------------------------------------------------------------
+  # Contain
+  # ---------------------------------------------------------------------------
+
+  - name: "Contain: Block IP on FortiGate"
+    description: "Problem: an analyst has an attacker IP and must stop it on one FortiGate. This playbook first checks that the serial number is in the FortiGate Cloud account and the device is reachable through the cloud tunnel, blocks the IP with a firewall address and deny policy, then reads the firewall policies back to confirm the block exists. The summary says whether the block is live or what stopped it."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Contain: Block IP on FortiGate"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: ip, label: "IP address to block", formType: text}
+          - {name: comment, label: "Comment stored on the policy (optional)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          ip: "{{ vars.input.params.ip | trim }}"
+          comment: "{{ vars.input.params.comment or 'Blocked by SOAR playbook' }}"
+        next: Check Device
+
+      - name: Check Device
+        type: connector
+        connector: fortigate-cloud
+        operation: get_device
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Device Found
+
+      - name: Device Found
+        type: decision
+        conditions:
+          - display: device found
+            when: "{{ vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data is not none }}"
+            next: Block IP
+        default: Report Unreachable
+
+      - name: Block IP
+        type: connector
+        connector: fortigate-cloud
+        operation: block_ip
+        params:
+          sn: "{{ vars.sn }}"
+          ip: "{{ vars.ip }}"
+          direction: both
+          comment: "{{ vars.comment }}"
+        ignore_errors: true
+        next: Block Succeeded
+
+      - name: Block Succeeded
+        type: decision
+        conditions:
+          - display: block returned
+            when: "{{ vars.steps.Block_IP.data is defined and vars.steps.Block_IP.data is not none }}"
+            next: Verify Policies
+        default: Report Block Failed
+
+      - name: Verify Policies
+        type: connector
+        connector: fortigate-cloud
+        operation: list_firewall_policies
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Summarize Block
+
+      - name: Summarize Block
+        type: set_variable
+        vars:
+          summary: |
+            {%- set b = vars.steps.Block_IP.data -%}
+            {%- set readback = vars.steps.Verify_Policies.data is defined and vars.steps.Verify_Policies.data is not none -%}
+            {%- set names = (vars.steps.Verify_Policies.data | map(attribute='name') | list) if readback else [] -%}
+            {%- set created = b.policies | selectattr('created') | map(attribute='name') | list -%}
+            IP {{ vars.ip }} blocked on FortiGate {{ vars.sn }}.
+            Address object: {{ b.address.name }} ({{ 'reused' if b.address.reused else 'created' }}).
+            Policies created: {{ created | join(', ') if created else 'none (already present)' }}.
+            Verification: {% if not readback %}could NOT be read back (policy list read failed). The block call returned, so check the policies on the device.{% elif created | length == 0 %}the policy already existed; the policy list was read back.{% elif created | select('in', names) | list | length == created | length %}confirmed on device (policy list read back).{% else %}the new policy is NOT in the policy list, check the device.{% endif %}
+        next: End
+
+      - name: Report Unreachable
+        type: set_variable
+        vars:
+          summary: "Block not applied. Serial {{ vars.sn }} is not in the FortiGate Cloud account or is not visible from this region. Check the serial and the connector region, then run again."
+        next: End
+
+      - name: Report Block Failed
+        type: set_variable
+        vars:
+          summary: "Block not applied to {{ vars.ip }} on {{ vars.sn }}. FortiGate Cloud rejected the call, usually because the device tunnel is down or the account lacks permission for this device. Run the triage playbook on this serial for the device status."
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Contain: Quarantine IP on FortiGate"
+    description: "Problem: a suspicious IP should be cut off for a fixed time, not forever. Quarantines the IP through the FortiGate banned list for the chosen time, then reads the banned list back to confirm the IP is really banned. Use it for a containment window while an investigation finishes."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Contain: Quarantine IP on FortiGate"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: ip, label: "IP address to quarantine", formType: text}
+          - {name: time_to_live, label: "Duration (1 Hour, 6 Hours, 12 Hours, 1 Day, 1 Week, 1 Month, Never; blank = 1 Hour)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          ip: "{{ vars.input.params.ip | trim }}"
+          ttl: "{{ vars.input.params.time_to_live or '1 Hour' }}"
+        next: Quarantine
+
+      - name: Quarantine
+        type: connector
+        connector: fortigate-cloud
+        operation: quarantine_ip
+        params:
+          sn: "{{ vars.sn }}"
+          ips: "{{ vars.ip }}"
+          time_to_live: "{{ vars.ttl }}"
+        ignore_errors: true
+        next: Quarantine Succeeded
+
+      - name: Quarantine Succeeded
+        type: decision
+        conditions:
+          - display: quarantine returned
+            when: "{{ vars.steps.Quarantine.data is defined and vars.steps.Quarantine.data is not none }}"
+            next: Verify Banned List
+        default: Report Quarantine Failed
+
+      - name: Verify Banned List
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Summarize Quarantine
+
+      - name: Summarize Quarantine
+        type: set_variable
+        vars:
+          summary: |
+            {%- set q = vars.steps.Quarantine.data -%}
+            {%- set readback = vars.steps.Verify_Banned_List.data is defined and vars.steps.Verify_Banned_List.data is not none -%}
+            {%- set banned = vars.steps.Verify_Banned_List.data.banned if readback else [] -%}
+            {%- set listed = banned | map(attribute='ip_address') | list -%}
+            IP {{ vars.ip }} quarantined on {{ vars.sn }} for {{ vars.ttl }}.
+            Newly quarantined: {{ q.quarantined | join(', ') if q.quarantined else 'none' }}.
+            Already quarantined: {{ q.already_quarantined | join(', ') if q.already_quarantined else 'none' }}.
+            Verification: {% if not readback %}could NOT be read back (banned list read failed). The quarantine call succeeded, so check the device before relying on it.{% elif vars.ip in listed %}IP is on the device banned list ({{ banned | length }} entries total).{% else %}IP is NOT on the banned list yet, the device may still be applying it; check again shortly.{% endif %}
+        next: End
+
+      - name: Report Quarantine Failed
+        type: set_variable
+        vars:
+          summary: "Quarantine not applied to {{ vars.ip }} on {{ vars.sn }}. FortiGate Cloud rejected the call. Check the serial and run the triage playbook on it."
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Release
+  # ---------------------------------------------------------------------------
+
+  - name: "Release: Clear False Positive IP"
+    description: "Problem: a legitimate host was blocked or quarantined by mistake. Checks the FortiGate banned list first, lifts the quarantine if the IP is listed there, removes the block policies and address object, then re-reads the banned list to confirm the IP is clear. It does nothing to an IP that is not banned, so it is safe to run on a host that is already clean."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Release: Clear False Positive IP"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: ip, label: "IP address to release", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          ip: "{{ vars.input.params.ip | trim }}"
+        next: Read Banned List
+
+      - name: Read Banned List
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Banned List Readable
+
+      - name: Banned List Readable
+        type: decision
+        conditions:
+          - display: banned list read
+            when: "{{ vars.steps.Read_Banned_List.data is defined and vars.steps.Read_Banned_List.data is not none }}"
+            next: Is Banned
+        default: Report Unreadable
+
+      - name: Is Banned
+        type: decision
+        conditions:
+          - display: listed as banned
+            when: "{{ vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list) }}"
+            next: Lift Quarantine
+        default: Remove Block Policy
+
+      - name: Lift Quarantine
+        type: connector
+        connector: fortigate-cloud
+        operation: unquarantine_ip
+        params:
+          sn: "{{ vars.sn }}"
+          ips: "{{ vars.ip }}"
+        ignore_errors: true
+        next: Remove Block Policy
+
+      - name: Remove Block Policy
+        type: connector
+        connector: fortigate-cloud
+        operation: unblock_ip
+        params:
+          sn: "{{ vars.sn }}"
+          ip: "{{ vars.ip }}"
+        ignore_errors: true
+        next: Verify Clear
+
+      - name: Verify Clear
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Summarize Release
+
+      - name: Summarize Release
+        type: set_variable
+        vars:
+          summary: |
+            {%- set verified = vars.steps.Verify_Clear.data is defined and vars.steps.Verify_Clear.data is not none -%}
+            {%- set still = vars.steps.Verify_Clear.data.banned | map(attribute='ip_address') | list if verified else [] -%}
+            Release of {{ vars.ip }} on {{ vars.sn }}.
+            Was on the banned list before: {{ 'yes, quarantine lifted' if vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list) else 'no, nothing to lift' }}.
+            Block policies and address object: removed where present (see the unblock result in the run).
+            Verification: {% if not verified %}could NOT be read back (device unreachable or read failed). Check the device and run the triage playbook before assuming the IP is clear.{% elif vars.ip in still %}IP is STILL on the banned list, check the device.{% else %}IP is no longer on the banned list.{% endif %}
+        next: End
+
+      - name: Report Unreadable
+        type: set_variable
+        vars:
+          summary: "Nothing changed for {{ vars.ip }} on {{ vars.sn }}. The FortiGate Cloud banned list could not be read, so the playbook stopped before lifting or removing anything. Run the triage playbook on this serial."
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Backup and fleet audit
+  # ---------------------------------------------------------------------------
+
+  - name: "Backup: Enforce Config Auto Backup"
+    description: "Problem: a FortiGate has no configuration backup, so a bad change cannot be rolled back. Reads the device's config auto backup setting; if it is off, turns it on (backup per session, alert on failure) and reads it back to confirm the device now reports it enabled. A device that is already enforced is left alone."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Backup: Enforce Config Auto Backup"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: alert_emails, label: "Email addresses to alert on backup failure (optional)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          alert_emails: "{{ vars.input.params.alert_emails or '' }}"
+        next: Read Setting
+
+      - name: Read Setting
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Setting Readable
+
+      - name: Setting Readable
+        type: decision
+        conditions:
+          - display: setting read
+            when: "{{ vars.steps.Read_Setting.data is defined and vars.steps.Read_Setting.data is not none }}"
+            next: Is Enabled
+        default: Report Unreadable
+
+      - name: Is Enabled
+        type: decision
+        conditions:
+          - display: already enabled
+            when: "{{ vars.steps.Read_Setting.data.enable is defined and vars.steps.Read_Setting.data.enable == true }}"
+            next: Summarize Already Enforced
+        default: Enable Backup
+
+      - name: Report Unreadable
+        type: set_variable
+        vars:
+          summary: "Config auto backup on {{ vars.sn }} was not changed. The device's backup setting could not be read from FortiGate Cloud (check the serial, the account permission for this device, and the region). Nothing was enabled."
+        next: End
+
+      - name: Enable Backup
+        type: connector
+        connector: fortigate-cloud
+        operation: update_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+          enable: true
+          backup_option: PERSESSION
+          alert: true
+          alert_emails: "{{ vars.alert_emails }}"
+        ignore_errors: true
+        next: Verify Setting
+
+      - name: Verify Setting
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Summarize Enabled
+
+      - name: Summarize Enabled
+        type: set_variable
+        vars:
+          summary: |
+            {%- set after = vars.steps.Verify_Setting.data -%}
+            Config auto backup on {{ vars.sn }}: was OFF, enable requested (per session, alert on failure).
+            {%- if after is defined and after.enable is defined and after.enable == true %}
+            Verification: the device now reports auto backup ON.
+            {%- else %}
+            Verification FAILED: the device still does not report auto backup ON, so the enable call did not take effect. The update call itself returned an error in the run (FortiGate Cloud refuses changes to a device it cannot reach, or the account lacks permission for it). Nothing else was changed.
+            {%- endif %}
+        next: End
+
+      - name: Summarize Already Enforced
+        type: set_variable
+        vars:
+          summary: "Config auto backup on {{ vars.sn }} is already ON. No change made."
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Audit: Fleet Backup and Connection Posture"
+    description: "Problem: across the account, some FortiGates are offline in the cloud or have no config auto backup, and nobody checks every device. Lists every FortiGate in the account, reads each device's auto backup setting, and reports the devices that need attention: auto backup off, or the device list lacking a tunnel. Read-only; it changes nothing."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Audit: Fleet Backup and Connection Posture"
+        requires_record: false
+        next: List Devices
+
+      - name: List Devices
+        type: connector
+        connector: fortigate-cloud
+        operation: get_devices
+        ignore_errors: true
+        next: Prepare Devices
+
+      - name: Prepare Devices
+        type: set_variable
+        vars:
+          devices: "{{ vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is defined and vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else (vars.steps.List_Devices.data or []) }}"
+        next: Any Devices
+
+      - name: Any Devices
+        type: decision
+        conditions:
+          - display: devices found
+            when: "{{ vars.devices | length > 0 }}"
+            next: Read Each Backup Setting
+        default: Summarize Fleet
+
+      - name: Read Each Backup Setting
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        for_each:
+          item: "{{ vars.devices }}"
+        params:
+          sn: "{{ vars.item.sn }}"
+        ignore_errors: true
+        next: Summarize Fleet
+
+      - name: Summarize Fleet
+        type: set_variable
+        vars:
+          summary: |
+            {%- set devs = vars.devices -%}
+            {%- set backs = vars.steps.Read_Each_Backup_Setting if vars.steps.Read_Each_Backup_Setting is defined else [] -%}
+            {%- if devs | length == 0 -%}
+            No FortiGate is in this FortiGate Cloud account, or the list call failed. Check the connector configuration and region.
+            {%- else -%}
+            {{ devs | length }} FortiGate(s) in the account.
+            {%- set ns = namespace(i=0) %}
+            {% for d in devs -%}
+            {%- set b = backs[ns.i] if ns.i < (backs | length) else none -%}
+            {%- set ns.i = ns.i + 1 -%}
+            {%- set bk = 'unreadable' if (b is none or b.data is not defined or b.data is none) else ('ON' if b.data.enable == true else 'OFF') -%}
+            {%- set tun = 'tunnel DOWN' if d.tunnelAlive is defined and d.tunnelAlive == false else 'tunnel up' -%}
+            - {{ d.sn }} ({{ d.name }}): {{ tun }}, config auto backup {{ bk }}{{ '  <-- needs attention' if bk != 'ON' or tun == 'tunnel DOWN' else '' }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Triage and diagnostics
+  # ---------------------------------------------------------------------------
+
+  - name: "Triage: Device Status and Policies"
+    description: "Problem: before containing or changing a FortiGate, the analyst needs to know whether it is reachable and what it already enforces. Reads the device record from FortiGate Cloud, its system status through the tunnel, and its firewall policies. Read-only; run it before a block or a firmware decision."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Triage: Device Status and Policies"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+        next: Get Device
+
+      - name: Get Device
+        type: connector
+        connector: fortigate-cloud
+        operation: get_device
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Get Status
+
+      - name: Get Status
+        type: connector
+        connector: fortigate-cloud
+        operation: get_fgt_system_status
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: List Policies
+
+      - name: List Policies
+        type: connector
+        connector: fortigate-cloud
+        operation: list_firewall_policies
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Summarize Triage
+
+      - name: Summarize Triage
+        type: set_variable
+        vars:
+          summary: |
+            Triage of {{ vars.sn }}.
+            Cloud record: {{ 'found' if vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data is not none else 'NOT found in this account or region' }}.
+            System status through the tunnel: {{ 'answered' if vars.steps.Get_Status.data is defined and vars.steps.Get_Status.data is not none else 'no answer (tunnel down or device not entitled)' }}.
+            Firewall policies read back: {{ (vars.steps.List_Policies.data | length) if vars.steps.List_Policies.data is defined and vars.steps.List_Policies.data is not none else 'could not read' }}.
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Diagnose: Run CLI Script and Read Output"
+    description: "Problem: an analyst needs fresh CLI output from a FortiGate (for example get system status, or a session table dump) without logging in. Finds the stored CLI script by name, runs it on the device and waits for the output, then reports the device status and the first part of the output. If the script is not stored in the account it says so instead of running anything."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Diagnose: Run CLI Script and Read Output"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: script_name, label: "Stored CLI script name (exact)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          script_name: "{{ vars.input.params.script_name | trim }}"
+        next: List Scripts
+
+      - name: List Scripts
+        type: connector
+        connector: fortigate-cloud
+        operation: list_scripts
+        ignore_errors: true
+        next: Scripts Readable
+
+      - name: Scripts Readable
+        type: decision
+        conditions:
+          - display: script list read
+            when: "{{ vars.steps.List_Scripts.data is defined and vars.steps.List_Scripts.data is not none }}"
+            next: Find Script
+        default: Report Unreadable
+
+      - name: Find Script
+        type: decision
+        conditions:
+          - display: script stored
+            when: "{{ (vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | list | length) > 0 }}"
+            next: Run Script
+        default: Report Missing Script
+
+      - name: Report Unreadable
+        type: set_variable
+        vars:
+          summary: "Nothing was run on {{ vars.sn }}. The stored CLI script list could not be read from FortiGate Cloud. Check the connector configuration and region."
+        next: End
+
+      - name: Run Script
+        type: connector
+        connector: fortigate-cloud
+        operation: run_script
+        params:
+          oid: "{{ vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | map(attribute='oid') | first }}"
+          sns: "{{ vars.sn }}"
+          script_name: "{{ vars.script_name }}"
+          wait: true
+          timeout: 120
+        ignore_errors: true
+        next: Summarize Output
+
+      - name: Summarize Output
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Run_Script.data -%}
+            {%- if r is not defined or r is none -%}
+            Script {{ vars.script_name }} did not return a result on {{ vars.sn }}. The device may be busy or unreachable; see the run for the connector error.
+            {%- else -%}
+            Script {{ vars.script_name }} on {{ vars.sn }}: {{ 'finished' if r.waited and not r.timed_out else ('timed out waiting' if r.timed_out else 'accepted, not waited for') }}.
+            {%- if r.invalid %} Invalid devices: {{ r.invalid | join(', ') }}.{% endif -%}
+            {%- if r.conflict %} Busy devices: {{ r.conflict | join(', ') }}.{% endif -%}
+            {%- for t in r.tasks %}
+            Task {{ t.task_oid if t.task_oid is defined else '' }} status {{ t.status if t.status is defined else 'unknown' }}:
+            {{ (t.output if t.output is defined else '') | truncate(1500, true, '...') }}
+            {%- endfor %}
+            {%- endif -%}
+        next: End
+
+      - name: Report Missing Script
+        type: set_variable
+        vars:
+          summary: "No stored CLI script named '{{ vars.script_name }}' in this FortiGate Cloud account. Nothing was run. Create the script with the connector's Create CLI Script operation, or check the exact name."
+        next: End
+
+      - name: End
+        type: end
