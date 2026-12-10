@@ -129,7 +129,44 @@
           "placeholder": "sn"
         }
       ],
-      "output_schema": {}
+      "output_schema": [
+        {
+          "sn": "",
+          "name": "",
+          "model": "",
+          "hwModel": "",
+          "firmwareVersion": "",
+          "firmware": "",
+          "buildNum": 0,
+          "deviceType": "",
+          "ip": "",
+          "management": false,
+          "initialized": false,
+          "tunnelAlive": false,
+          "cpuUsage": 0,
+          "memUsage": 0,
+          "diskUsage": 0,
+          "lastTunnelUp": 0,
+          "contractEndTime": 0,
+          "timeZone": 0,
+          "displayTimezone": "",
+          "target": "",
+          "region": "",
+          "vdoms": [
+            ""
+          ],
+          "haMaster": false,
+          "haMode": 0,
+          "haGroupName": "",
+          "managementId": "",
+          "logRetentionDays": 0,
+          "lastBackupTime": 0,
+          "sdwanEnabled": false,
+          "autoFirmwareUpgrade": 0,
+          "claimedAt": 0,
+          "deployTime": 0
+        }
+      ]
     },
     {
       "operation": "get_device",
@@ -153,7 +190,42 @@
           "placeholder": "For example: FGT60D4615007890"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "sn": "",
+        "name": "",
+        "model": "",
+        "hwModel": "",
+        "firmwareVersion": "",
+        "firmware": "",
+        "buildNum": 0,
+        "deviceType": "",
+        "ip": "",
+        "management": false,
+        "initialized": false,
+        "tunnelAlive": false,
+        "cpuUsage": 0,
+        "memUsage": 0,
+        "diskUsage": 0,
+        "lastTunnelUp": 0,
+        "contractEndTime": 0,
+        "timeZone": 0,
+        "displayTimezone": "",
+        "target": "",
+        "region": "",
+        "vdoms": [
+          ""
+        ],
+        "haMaster": false,
+        "haMode": 0,
+        "haGroupName": "",
+        "managementId": "",
+        "logRetentionDays": 0,
+        "lastBackupTime": 0,
+        "sdwanEnabled": false,
+        "autoFirmwareUpgrade": 0,
+        "claimedAt": 0,
+        "deployTime": 0
+      }
     },
     {
       "operation": "add_device",
@@ -176,7 +248,42 @@
           "tooltip": "Specify the device key of the device to add to FortiGate Cloud."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "sn": "",
+        "name": "",
+        "model": "",
+        "hwModel": "",
+        "firmwareVersion": "",
+        "firmware": "",
+        "buildNum": 0,
+        "deviceType": "",
+        "ip": "",
+        "management": false,
+        "initialized": false,
+        "tunnelAlive": false,
+        "cpuUsage": 0,
+        "memUsage": 0,
+        "diskUsage": 0,
+        "lastTunnelUp": 0,
+        "contractEndTime": 0,
+        "timeZone": 0,
+        "displayTimezone": "",
+        "target": "",
+        "region": "",
+        "vdoms": [
+          ""
+        ],
+        "haMaster": false,
+        "haMode": 0,
+        "haGroupName": "",
+        "managementId": "",
+        "logRetentionDays": 0,
+        "lastBackupTime": 0,
+        "sdwanEnabled": false,
+        "autoFirmwareUpgrade": 0,
+        "claimedAt": 0,
+        "deployTime": 0
+      }
     },
     {
       "operation": "update_device_management",
@@ -242,7 +349,11 @@
           "value": false
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "sn": "",
+        "management": false,
+        "status": ""
+      }
     },
     {
       "operation": "get_report_schedules",
@@ -266,7 +377,20 @@
           "placeholder": "For example: FGT60D4615007890"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "total": 0,
+        "data": [
+          {
+            "oid": 0,
+            "configOid": 0,
+            "scheduleType": "",
+            "vdom": "",
+            "email": "",
+            "emailFlag": 0,
+            "deviceSn": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_report_schedule",
@@ -300,7 +424,15 @@
           "tooltip": "Specify the OID of the report schedule to retrieve."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "configOid": 0,
+        "scheduleType": "",
+        "vdom": "",
+        "email": "",
+        "emailFlag": 0,
+        "deviceSn": ""
+      }
     },
     {
       "operation": "add_report_schedule",
@@ -386,7 +518,10 @@
           "value": false
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "status": ""
+      }
     },
     {
       "operation": "delete_report_schedule",
@@ -420,7 +555,10 @@
           "tooltip": "Specify the OID of the report schedule to delete."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "status": ""
+      }
     },
     {
       "operation": "get_auto_backup_setting",
@@ -444,7 +582,13 @@
           "placeholder": "For example: FGT60D4615007890"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "enable": false,
+        "backupOption": "",
+        "sns": [
+          ""
+        ]
+      }
     },
     {
       "operation": "update_auto_backup_setting",
@@ -522,7 +666,14 @@
           "tooltip": "Specify the email addresses to which to send backup alerts."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "enable": false,
+        "backupOption": "",
+        "sns": [
+          ""
+        ],
+        "status": ""
+      }
     },
     {
       "operation": "fos_api_call",
@@ -594,7 +745,14 @@
           "tooltip": "Specify the request body of the FortiOS API call as a JSON object. Applies to the POST and PUT methods."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "results": {},
+        "status": "",
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "generic_api_call",
@@ -645,7 +803,11 @@
           "tooltip": "Specify the request body of the API call as a JSON object."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "results": {},
+        "status": ""
+      }
     },
     {
       "operation": "get_fgt_system_status",
@@ -669,7 +831,23 @@
           "placeholder": "For example: FGT60D4615007890"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "results": {
+          "model_name": "",
+          "model_number": "",
+          "model": "",
+          "hostname": "",
+          "log_disk_status": ""
+        },
+        "vdom": "",
+        "path": "",
+        "name": "",
+        "status": "",
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "list_firewall_addresses",
@@ -715,7 +893,34 @@
           "placeholder": "0"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "size": 0,
+        "matched_count": 0,
+        "next_idx": 0,
+        "revision": "",
+        "results": [
+          {
+            "name": "",
+            "q_origin_key": "",
+            "uuid": "",
+            "type": "",
+            "subnet": "",
+            "comment": "",
+            "associated-interface": "",
+            "color": 0,
+            "fabric-object": ""
+          }
+        ],
+        "vdom": "",
+        "path": "",
+        "name": "",
+        "status": "",
+        "http_status": 0,
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "list_firewall_policies",
@@ -761,7 +966,67 @@
           "placeholder": "0"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "size": 0,
+        "matched_count": 0,
+        "next_idx": 0,
+        "revision": "",
+        "results": [
+          {
+            "policyid": 0,
+            "q_origin_key": 0,
+            "status": "",
+            "name": "",
+            "uuid": "",
+            "srcintf": [
+              {
+                "name": "",
+                "q_origin_key": ""
+              }
+            ],
+            "dstintf": [
+              {
+                "name": "",
+                "q_origin_key": ""
+              }
+            ],
+            "action": "",
+            "srcaddr": [
+              {
+                "name": "",
+                "q_origin_key": ""
+              }
+            ],
+            "dstaddr": [
+              {
+                "name": "",
+                "q_origin_key": ""
+              }
+            ],
+            "schedule": "",
+            "service": [
+              {
+                "name": "",
+                "q_origin_key": ""
+              }
+            ],
+            "logtraffic": "",
+            "nat": "",
+            "inbound": "",
+            "outbound": "",
+            "comments": ""
+          }
+        ],
+        "vdom": "",
+        "path": "",
+        "name": "",
+        "status": "",
+        "http_status": 0,
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "create_firewall_address",
@@ -815,7 +1080,19 @@
           "tooltip": "Optional comment stored on the address object."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "revision": "",
+        "mkey": 0,
+        "status": "",
+        "http_status": 0,
+        "vdom": "",
+        "path": "",
+        "name": "",
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "delete_firewall_address",
@@ -849,7 +1126,19 @@
           "tooltip": "Name of the firewall address object to delete."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "http_method": "",
+        "revision": "",
+        "mkey": 0,
+        "status": "",
+        "http_status": 0,
+        "vdom": "",
+        "path": "",
+        "name": "",
+        "serial": "",
+        "version": "",
+        "build": 0
+      }
     },
     {
       "operation": "block_ip",
@@ -931,7 +1220,24 @@
           "tooltip": "Optional comment stored on the created address object and policies."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "device": "",
+        "ip": "",
+        "address": {
+          "name": "",
+          "reused": false,
+          "response": null
+        },
+        "policies": [
+          {
+            "name": "",
+            "policyid": 0,
+            "created": false,
+            "moved_to_top": false,
+            "position": 0
+          }
+        ]
+      }
     },
     {
       "operation": "unblock_ip",
@@ -965,7 +1271,20 @@
           "tooltip": "IPv4 address or CIDR network to unblock, matching the value passed to Block IP."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "device": "",
+        "ip": "",
+        "address_name": "",
+        "removed_policies": [
+          {
+            "name": "",
+            "policyid": 0,
+            "already_absent": false
+          }
+        ],
+        "address_removed": false,
+        "address_retained_reason": ""
+      }
     },
     {
       "operation": "quarantine_ip",
@@ -1041,7 +1360,21 @@
           "value": "root"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "device": "",
+        "vdom": "",
+        "quarantined": [
+          ""
+        ],
+        "pending": [
+          ""
+        ],
+        "already_quarantined": [
+          ""
+        ],
+        "expiry_seconds": 0,
+        "response": null
+      }
     },
     {
       "operation": "unquarantine_ip",
@@ -1086,7 +1419,20 @@
           "value": "root"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "device": "",
+        "vdom": "",
+        "released": [
+          ""
+        ],
+        "still_banned": [
+          ""
+        ],
+        "not_banned": [
+          ""
+        ],
+        "response": null
+      }
     },
     {
       "operation": "list_banned_ips",
@@ -1121,7 +1467,21 @@
           "value": "root"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "device": "",
+        "vdom": "",
+        "banned": [
+          {
+            "ip_address": "",
+            "expiry": 0,
+            "created": 0,
+            "cause": "",
+            "user_name": "",
+            "src": ""
+          }
+        ],
+        "count": 0
+      }
     },
     {
       "operation": "list_scripts",
@@ -1155,7 +1515,17 @@
           "tooltip": "Folder id to list scripts from. Leave empty for the account default."
         }
       ],
-      "output_schema": {}
+      "output_schema": [
+        {
+          "oid": 0,
+          "name": "",
+          "comments": "",
+          "text": "",
+          "deviceType": "",
+          "folder": 0,
+          "ouExposed": false
+        }
+      ]
     },
     {
       "operation": "create_script",
@@ -1219,7 +1589,15 @@
           "tooltip": "Folder id to store the script in. Defaults to 0."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "name": "",
+        "comments": "",
+        "text": "",
+        "deviceType": "",
+        "folder": 0,
+        "ouExposed": false
+      }
     },
     {
       "operation": "delete_script",
@@ -1242,7 +1620,10 @@
           "tooltip": "The id of the script, as returned by List CLI Scripts or Create CLI Script."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "deleted": false
+      }
     },
     {
       "operation": "run_script",
@@ -1308,7 +1689,31 @@
           "value": 120
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "oid": 0,
+        "script_name": "",
+        "scheduled": [
+          ""
+        ],
+        "conflict": [
+          ""
+        ],
+        "invalid": [
+          ""
+        ],
+        "waited": false,
+        "timed_out": false,
+        "tasks": [
+          {
+            "oid": 0,
+            "sn": "",
+            "status": "",
+            "message": "",
+            "archive_time": 0,
+            "output": ""
+          }
+        ]
+      }
     },
     {
       "operation": "list_script_tasks",
@@ -1331,7 +1736,17 @@
           "tooltip": "Folder id to list script runs from. Leave empty for the account default."
         }
       ],
-      "output_schema": {}
+      "output_schema": [
+        {
+          "oid": 0,
+          "scriptName": "",
+          "sn": "",
+          "taskStatus": "",
+          "scheduledTime": 0,
+          "archiveTime": 0,
+          "message": ""
+        }
+      ]
     },
     {
       "operation": "get_script_task_output",
@@ -1364,7 +1779,10 @@
           "tooltip": "The run's archiveTime from the run list. Optional."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "task_oid": 0,
+        "output": ""
+      }
     },
     {
       "operation": "list_firmware_upgrades",
@@ -1387,7 +1805,17 @@
           "tooltip": "Folder id to list firmware upgrade jobs from. Leave empty for the account default."
         }
       ],
-      "output_schema": {}
+      "output_schema": [
+        {
+          "oid": 0,
+          "sn": "",
+          "status": "",
+          "firmwareVersion": "",
+          "scheduledTime": 0,
+          "folder": 0,
+          "taskStatus": ""
+        }
+      ]
     }
   ]
 }

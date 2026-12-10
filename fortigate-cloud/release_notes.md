@@ -2,6 +2,10 @@
 
 ##### What's Changed
 
+- **Operation output schemas**: every operation now declares an `output_schema`, so the
+  playbook field picker can map response fields without a sample run. The schemas were
+  derived from live FortiGate Cloud and FortiOS responses and the connector's own typed
+  result models.
 - **Sample use-case playbooks**: a playbook collection, "Sample - FortiGate Cloud - 1.4.1", ships in
   `playbooks/`. Each playbook chains several operations and ends with a summary an analyst can act on:
   Contain: Block IP on FortiGate (device check, block, policy read-back), Contain: Quarantine IP on
