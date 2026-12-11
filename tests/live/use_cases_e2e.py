@@ -20,7 +20,6 @@ The device is used as-is: with the tunnel up the block, quarantine and backup ca
 positive path; with the tunnel down they prove the error branches.
 """
 import argparse
-import json
 import sys
 import time
 import warnings
@@ -236,8 +235,11 @@ def main():
     c.tunnel_up = bool(devs[0].get("tunnelAlive"))
     bk = c.op("get_auto_backup_setting", sn=c.sn)
     c.backup_was_on = bool(bk and bk.get("enable"))
-    print(f"collection {newest[-1]['name']}: {len(c.uuids)} playbooks; device tunnel "
-          f"{'up' if c.tunnel_up else 'down'}; backup before run {'ON' if c.backup_was_on else 'OFF'}", flush=True)
+    print(
+        f"collection {newest[-1]['name']}: {len(c.uuids)} playbooks; device tunnel "
+        f"{'up' if c.tunnel_up else 'down'}; backup before run {'ON' if c.backup_was_on else 'OFF'}",
+        flush=True,
+    )
     only = {x.strip() for x in a.only.split(",")} if a.only else None
     results = []
     try:
