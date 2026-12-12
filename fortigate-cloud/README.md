@@ -125,6 +125,17 @@ ones tie FortiGate Cloud to the rest of the security stack:
 | Change: Backup and Firmware Readiness with Change Approval | ServiceNow (optional), manual approval | auto backup read back after the change |
 | Audit: Fleet Compliance Drift Report | SMTP (optional) | read-only; raises one alert listing the findings |
 
+Job playbooks chain the connector's own operations, so nobody has to stitch calls together:
+
+| Playbook | Chains | Proves |
+|---|---|---|
+| Diagnose: Run CLI Commands and Get Output | create_script, run_script, delete_script | each device's output; the temporary script is always removed |
+| Diagnose: Script Run History and Output | list_script_tasks, get_script_task_output | newest finished runs with their CLI output |
+| Objects: Create or Delete a Firewall Address | list/create/delete_firewall_address | address present or gone in a fresh list; refuses duplicates |
+| Reporting: Schedule or Remove a Device Report | get_report_schedules, add/get/delete_report_schedule | schedule read back, or confirmed gone |
+| Onboard: Add a FortiGate to FortiGate Cloud | add_device, update_device_management, get_device | device record, firmware, tunnel and management state |
+| Investigate: Where Is This IP on the FortiGate | generic_api_call, fos_api_call (route, ARP, sessions), list_banned_ips | read-only: route, ARP, live sessions, banned |
+
 Things the playbooks handle because the APIs behave this way:
 
 - Only devices with a live tunnel **and** `licenseType: PAID` accept changes. A `BASIC` device answers
@@ -133,6 +144,9 @@ Things the playbooks handle because the APIs behave this way:
 - FortiEDR `isolate_collector` answers success even when nothing is isolated. Isolation shows in `state`
   for an online collector and in `stateAdditionalInfo` for an offline one; an online Linux server collector
   was seen to accept the call and stay `Running`. The playbooks read the collector back and say which it is.
+- FortiSOAR turns numeric text inputs into integers and its Jinja sandbox refuses `range()` over 100000 values;
+  the playbooks cast ids to strings before testing them.
+- Report configurations cannot be listed through the API: take the id from the report in FortiGate Cloud.
 - Config auto backup writes and CLI script runs answer HTTP 500 on accounts without the FortiManagement
   Cloud entitlement; the change playbook then reports "not confirmed - do not proceed".
 

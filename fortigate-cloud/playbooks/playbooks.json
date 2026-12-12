@@ -25,7 +25,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/433f309c-75bd-5d82-8621-4dedd096b6cd",
@@ -455,7 +455,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fd46599d-a88d-56b0-afa6-502749effaf6",
@@ -778,7 +778,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fb6d4ec4-b5e2-5043-b650-79959bdb96f2",
@@ -1209,7 +1209,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/77e1f40e-d83c-5445-876e-8a9d19be6f20",
@@ -1631,7 +1631,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7ac4de86-093e-52aa-bd29-7a74296381f7",
@@ -1902,7 +1902,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9969ac70-3b52-56b9-8165-aaf4a83463d9",
@@ -2169,7 +2169,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/a06e43d6-9637-51a8-beaf-34f2438cb61d",
@@ -2553,7 +2553,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d683309d-d348-5664-aad7-8d387647beb4",
@@ -3226,7 +3226,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/6c61f0b9-e628-56bb-a83d-c8dda20b64ef",
@@ -3830,7 +3830,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/74965718-7edc-5569-b47a-d10e15ea929d",
@@ -4414,7 +4414,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/186f04b3-4451-54d4-9872-377e96ef5305",
@@ -5169,7 +5169,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1797083080,
+          "lastModifyDate": 1797084780,
           "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/090ea0c9-6eb5-59e4-9f2c-c54de58dfd11",
@@ -5676,6 +5676,2769 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "4630611e-d348-5e3b-9fd2-9b3a15d6b50f",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Diagnose: Run CLI Commands and Get Output",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: an analyst wants the output of a few FortiOS CLI commands (for example get system status, diagnose sys session list) from one or more FortiGates, without first storing a script, running it, finding the run and fetching its output. Type the commands and the serial numbers; this playbook stores them as a temporary CLI script in FortiGate Cloud, runs it, waits for every device, returns each device's output, and deletes the temporary script. If FortiGate Cloud refuses to start the run, the summary says so and names any run it left scheduled.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7dd00e00-fcdf-5dc9-8ee9-93a3d940b848",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sns",
+                    "label": "FortiGate serial number(s), comma-separated",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "commands",
+                    "label": "CLI commands, one per line",
+                    "formType": "textarea",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "timeout",
+                    "label": "Seconds to wait for output (default 180)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Diagnose: Run CLI Commands and Get Output",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "8d9738bb-49aa-5c4b-b87e-e668f42ebcf5",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sns": "{{vars.request.data[\"sns\"]}}",
+                      "commands": "{{vars.request.data[\"commands\"]}}",
+                      "timeout": "{{vars.request.data[\"timeout\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7dd00e00-fcdf-5dc9-8ee9-93a3d940b848"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sns": "{{ (vars.input.params.sns or '') | replace(' ', '') }}",
+                "commands": "{{ (vars.input.params.commands or '') | trim }}",
+                "timeout": "{{ (vars.input.params.timeout or 180) | int }}",
+                "script_name": "SOAR-adhoc-{{ range(10000, 99999) | random }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "25a85c84-ffac-57ba-871f-1aa8680fc151"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Have Input",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "commands and devices given",
+                    "condition": "{{ vars.sns | length > 0 and vars.commands | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/75c1fb9f-ec05-5c0c-a77f-b8004adc66d6",
+                    "step_name": "Create Script"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/d051ba1f-c6a8-5d14-a43d-8dc729f8442d",
+                    "step_name": "Report Missing Input"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c2577774-5008-50bf-a210-85038da4e83a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Script",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "create_script",
+                "params": {
+                  "name": "{{ vars.script_name }}",
+                  "script": "{{ vars.commands }}",
+                  "description": "Temporary script created by a FortiSOAR playbook; deleted after the run."
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Create CLI Script",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "75c1fb9f-ec05-5c0c-a77f-b8004adc66d6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Script Created",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "created",
+                    "condition": "{{ vars.steps.Create_Script.data is defined and vars.steps.Create_Script.data and vars.steps.Create_Script.data.oid is defined }}",
+                    "step_iri": "/api/3/workflow_steps/f821dfb8-d2f9-5457-b9de-a830190f9dc5",
+                    "step_name": "Run Script"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/202752c6-69f1-5296-b793-d4f5d435fff1",
+                    "step_name": "Report Create Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "9fcc7285-3401-5b8a-be7c-d8604ba348fc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Script",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "run_script",
+                "params": {
+                  "oid": "{{ vars.steps.Create_Script.data.oid }}",
+                  "sns": "{{ vars.sns }}",
+                  "script_name": "{{ vars.script_name }}",
+                  "wait": true,
+                  "timeout": "{{ vars.timeout }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Run CLI Script",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f821dfb8-d2f9-5457-b9de-a830190f9dc5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete Script",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "delete_script",
+                "params": {
+                  "oid": "{{ vars.steps.Create_Script.data.oid }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Delete CLI Script",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f77b27c2-7bec-5107-be0f-961a69fd4014"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set r = vars.steps.Run_Script.data if vars.steps.Run_Script.data is defined and vars.steps.Run_Script.data else none -%}\n{%- set cleaned = vars.steps.Delete_Script.data is defined and vars.steps.Delete_Script.data and vars.steps.Delete_Script.data.deleted -%}\n{%- if r is none -%}\nThe run did not start: FortiGate Cloud refused to run the script (see the Run Script step's error, which names any run left stuck as Scheduled). Temporary script {{ vars.script_name }} {{ 'was deleted' if cleaned else 'could NOT be deleted, remove it under CLI Scripts' }}.\n{%- else -%}\nRan on {{ r.scheduled | join(', ') if r.scheduled else 'no device' }}{{ '; busy: ' ~ (r.conflict | join(', ')) if r.conflict else '' }}{{ '; rejected: ' ~ (r.invalid | join(', ')) if r.invalid else '' }}{{ '; timed out waiting' if r.timed_out else '' }}. Temporary script {{ 'deleted' if cleaned else 'NOT deleted' }}.\n{% for t in r.tasks %}\n==== {{ t.sn }}: {{ t.status }} ====\n{{ t.output or t.message or '(no output)' }}\n{% endfor %}\n{%- endif -%}\n"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fabcc422-8dab-5341-965f-fc30f5a026b2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Create Failed",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing ran: FortiGate Cloud did not store the temporary script. Check that the API user can manage CLI scripts."
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "202752c6-69f1-5296-b793-d4f5d435fff1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Missing Input",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing ran: give at least one serial number and one CLI command."
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d051ba1f-c6a8-5d14-a43d-8dc729f8442d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ec234f86-8c36-5c77-9824-98d1d9948051"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/25a85c84-ffac-57ba-871f-1aa8680fc151",
+              "sourceStep": "/api/3/workflow_steps/7dd00e00-fcdf-5dc9-8ee9-93a3d940b848",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7cf07c33-9843-582b-98b1-3a37849a1840"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Have Input",
+              "targetStep": "/api/3/workflow_steps/c2577774-5008-50bf-a210-85038da4e83a",
+              "sourceStep": "/api/3/workflow_steps/25a85c84-ffac-57ba-871f-1aa8680fc151",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a5a55405-6893-5ab0-b0c3-a9e3dd70c054"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Have Input -> Create Script",
+              "targetStep": "/api/3/workflow_steps/75c1fb9f-ec05-5c0c-a77f-b8004adc66d6",
+              "sourceStep": "/api/3/workflow_steps/c2577774-5008-50bf-a210-85038da4e83a",
+              "label": "commands and devices given",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c92059ec-abc8-5ae1-aa5a-1680ae398587"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Have Input -> Report Missing Input",
+              "targetStep": "/api/3/workflow_steps/d051ba1f-c6a8-5d14-a43d-8dc729f8442d",
+              "sourceStep": "/api/3/workflow_steps/c2577774-5008-50bf-a210-85038da4e83a",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f1836afd-151e-553f-8faf-210411beebe1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Script -> Script Created",
+              "targetStep": "/api/3/workflow_steps/9fcc7285-3401-5b8a-be7c-d8604ba348fc",
+              "sourceStep": "/api/3/workflow_steps/75c1fb9f-ec05-5c0c-a77f-b8004adc66d6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "390e27cf-0012-5782-93cc-747e571fed0d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Script Created -> Run Script",
+              "targetStep": "/api/3/workflow_steps/f821dfb8-d2f9-5457-b9de-a830190f9dc5",
+              "sourceStep": "/api/3/workflow_steps/9fcc7285-3401-5b8a-be7c-d8604ba348fc",
+              "label": "created",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3d41c478-f833-56cf-8192-1b4e9b8110f4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Script Created -> Report Create Failed",
+              "targetStep": "/api/3/workflow_steps/202752c6-69f1-5296-b793-d4f5d435fff1",
+              "sourceStep": "/api/3/workflow_steps/9fcc7285-3401-5b8a-be7c-d8604ba348fc",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e3a4252b-83db-59e3-aeb8-9b74d238ef6c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Script -> Delete Script",
+              "targetStep": "/api/3/workflow_steps/f77b27c2-7bec-5107-be0f-961a69fd4014",
+              "sourceStep": "/api/3/workflow_steps/f821dfb8-d2f9-5457-b9de-a830190f9dc5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e70d5380-ed95-53ab-9b83-436843ad4208"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Delete Script -> Summarize",
+              "targetStep": "/api/3/workflow_steps/fabcc422-8dab-5341-965f-fc30f5a026b2",
+              "sourceStep": "/api/3/workflow_steps/f77b27c2-7bec-5107-be0f-961a69fd4014",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c096ae05-7130-5ff7-a5af-201ceb12d232"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize -> End",
+              "targetStep": "/api/3/workflow_steps/ec234f86-8c36-5c77-9824-98d1d9948051",
+              "sourceStep": "/api/3/workflow_steps/fabcc422-8dab-5341-965f-fc30f5a026b2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "df8120dd-31bf-5c8a-8f28-a041195d3aa0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Create Failed -> End",
+              "targetStep": "/api/3/workflow_steps/ec234f86-8c36-5c77-9824-98d1d9948051",
+              "sourceStep": "/api/3/workflow_steps/202752c6-69f1-5296-b793-d4f5d435fff1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7dcea4ea-d4ed-5d82-828e-a5357ae9a533"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Missing Input -> End",
+              "targetStep": "/api/3/workflow_steps/ec234f86-8c36-5c77-9824-98d1d9948051",
+              "sourceStep": "/api/3/workflow_steps/d051ba1f-c6a8-5d14-a43d-8dc729f8442d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "389e271a-4be3-5494-8010-c84b2ce40d86"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "fc416864-971e-5297-9b69-772cb6a98caf",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Diagnose: Script Run History and Output",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: someone ran CLI scripts on a FortiGate (from FortiGate Cloud or a playbook) and the analyst needs what they returned, without finding each run and fetching its output one by one. Give a serial number (and optionally a script name); this playbook lists that device's finished script runs, newest first, and returns each run's status and CLI output.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/010255b5-80f4-581b-86db-a137f804b642",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "script_name",
+                    "label": "Only this script name (optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "limit",
+                    "label": "How many runs (default 3)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Diagnose: Script Run History and Output",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "d82d3af2-f944-5e6f-8ad0-43f66af85b40",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "script_name": "{{vars.request.data[\"script_name\"]}}",
+                      "limit": "{{vars.request.data[\"limit\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "010255b5-80f4-581b-86db-a137f804b642"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "script_name": "{{ (vars.input.params.script_name or '') | trim }}",
+                "limit": "{{ (vars.input.params.limit or 3) | int }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "991385e4-e558-5551-aefb-95d7f8f522c7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Runs",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_script_tasks",
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List CLI Script Runs",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0eac10d4-1490-5649-8cdf-c06f89a16971"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Pick Runs",
+              "description": null,
+              "arguments": {
+                "runs": "{{ ((vars.steps.List_Runs.data or []) | selectattr('sn', 'equalto', vars.sn) | rejectattr('taskStatus', 'in', ['SCHEDULED', 'CANCELED', 'CANCELLED', 'PENDING', 'RUNNING']) | selectattr('scriptName', 'equalto', vars.script_name) | list if vars.script_name else (vars.steps.List_Runs.data or []) | selectattr('sn', 'equalto', vars.sn) | rejectattr('taskStatus', 'in', ['SCHEDULED', 'CANCELED', 'CANCELLED', 'PENDING', 'RUNNING']) | list) | sort(attribute='archiveTime', reverse=true) | list }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "486e13c1-c763-5ef4-931f-052ac7f31093"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Runs",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "runs found",
+                    "condition": "{{ vars.runs | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/85d23921-7e96-5a17-8d98-50f1e20dd448",
+                    "step_name": "Read Output"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/6a31f244-fde6-5fdf-aaf6-9086c5d9c975",
+                    "step_name": "Report No Runs"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "74021cf3-440e-5f2c-b21e-ff5d901e76f3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Output",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_script_task_output",
+                "params": {
+                  "task_oid": "{{ vars.item.oid }}",
+                  "archive_time": "{{ vars.item.archiveTime }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get CLI Script Output",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "",
+                "for_each": {
+                  "item": "{{ vars.runs[:(vars.limit | int)] }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "85d23921-7e96-5a17-8d98-50f1e20dd448"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set raw = vars.steps.Read_Output -%}\n{%- set outs = raw if (raw is sequence and raw is not string and raw is not mapping) else [raw] -%}\n{{ vars.runs | length }} finished script run(s) on {{ vars.sn }}{{ ' for ' ~ vars.script_name if vars.script_name else '' }}; showing the newest {{ [vars.limit | int, vars.runs | length] | min }}.\n{% for run in vars.runs[:(vars.limit | int)] %}\n{%- set o = outs[loop.index0] if outs | length > loop.index0 else none -%}\n{%- set d = (o.data if o is mapping and o.data is defined else o) -%}\n==== {{ run.scriptName }} (run {{ run.oid }}): {{ run.taskStatus }} ====\n{{ (d.output if d is mapping and d.output else run.message) or '(no output)' }}\n{% endfor %}\n"
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4a533146-6014-5c23-9344-d4f63d19ac7e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report No Runs",
+              "description": null,
+              "arguments": {
+                "summary": "No finished script runs for {{ vars.sn }}{{ ' and script ' ~ vars.script_name if vars.script_name else '' }}."
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6a31f244-fde6-5fdf-aaf6-9086c5d9c975"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "dbf7f46a-e639-5025-ba7b-6e74a5628928"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/991385e4-e558-5551-aefb-95d7f8f522c7",
+              "sourceStep": "/api/3/workflow_steps/010255b5-80f4-581b-86db-a137f804b642",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e5319724-d06d-5c8b-8682-d61ee1bebbf4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> List Runs",
+              "targetStep": "/api/3/workflow_steps/0eac10d4-1490-5649-8cdf-c06f89a16971",
+              "sourceStep": "/api/3/workflow_steps/991385e4-e558-5551-aefb-95d7f8f522c7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2df81991-b1fa-5cd4-bb7b-0738a0dd7620"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Runs -> Pick Runs",
+              "targetStep": "/api/3/workflow_steps/486e13c1-c763-5ef4-931f-052ac7f31093",
+              "sourceStep": "/api/3/workflow_steps/0eac10d4-1490-5649-8cdf-c06f89a16971",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ab77c5ed-9f6b-5621-886b-c59b007972f2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Pick Runs -> Any Runs",
+              "targetStep": "/api/3/workflow_steps/74021cf3-440e-5f2c-b21e-ff5d901e76f3",
+              "sourceStep": "/api/3/workflow_steps/486e13c1-c763-5ef4-931f-052ac7f31093",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4c91273c-46ee-5975-962f-b8e370b32a86"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Runs -> Read Output",
+              "targetStep": "/api/3/workflow_steps/85d23921-7e96-5a17-8d98-50f1e20dd448",
+              "sourceStep": "/api/3/workflow_steps/74021cf3-440e-5f2c-b21e-ff5d901e76f3",
+              "label": "runs found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "022a693e-a36e-50d9-bc40-31e043d66abd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Runs -> Report No Runs",
+              "targetStep": "/api/3/workflow_steps/6a31f244-fde6-5fdf-aaf6-9086c5d9c975",
+              "sourceStep": "/api/3/workflow_steps/74021cf3-440e-5f2c-b21e-ff5d901e76f3",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b9ffc0b7-678d-5d02-a059-17ac2d685aef"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Output -> Summarize",
+              "targetStep": "/api/3/workflow_steps/4a533146-6014-5c23-9344-d4f63d19ac7e",
+              "sourceStep": "/api/3/workflow_steps/85d23921-7e96-5a17-8d98-50f1e20dd448",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0972c427-ca6c-5975-be97-033875829dbc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize -> End",
+              "targetStep": "/api/3/workflow_steps/dbf7f46a-e639-5025-ba7b-6e74a5628928",
+              "sourceStep": "/api/3/workflow_steps/4a533146-6014-5c23-9344-d4f63d19ac7e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "75daca54-8892-51b7-81ed-647d1bc13f1e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report No Runs -> End",
+              "targetStep": "/api/3/workflow_steps/dbf7f46a-e639-5025-ba7b-6e74a5628928",
+              "sourceStep": "/api/3/workflow_steps/6a31f244-fde6-5fdf-aaf6-9086c5d9c975",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bd39c023-86b2-52a0-b46b-539646601402"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "322a2ae8-2549-53f1-8a00-1637907919f9",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Objects: Create or Delete a Firewall Address",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: an analyst needs a firewall address object on a FortiGate (to reference in a policy or group) or must remove one, and wants proof it is really there or really gone. Choose create or delete; the playbook makes the change through FortiGate Cloud, reads the device's address list back and reports whether the object exists afterwards, refusing to create a name that already exists.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8f6ae210-09d7-536c-9c66-015cae07eb34",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "action",
+                    "label": "create or delete",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "name",
+                    "label": "Address object name",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip",
+                    "label": "IP or CIDR (create only)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "comment",
+                    "label": "Comment (create only)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Objects: Create or Delete a Firewall Address",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "578733e3-8d90-5a6e-864c-5233064907f3",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "action": "{{vars.request.data[\"action\"]}}",
+                      "name": "{{vars.request.data[\"name\"]}}",
+                      "ip": "{{vars.request.data[\"ip\"]}}",
+                      "comment": "{{vars.request.data[\"comment\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8f6ae210-09d7-536c-9c66-015cae07eb34"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "action": "{{ (vars.input.params.action or 'create') | lower | trim }}",
+                "name": "{{ vars.input.params.name | trim }}",
+                "ip": "{{ (vars.input.params.ip or '') | trim }}",
+                "comment": "{{ vars.input.params.comment or 'Created by FortiSOAR' }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d3880654-f7e9-5acb-8a34-62c747736057"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Before",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_firewall_addresses",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "limit": "1000"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Firewall Addresses",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "feecdf7b-09fa-53d3-8451-6eec1d8e1647"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Existed",
+              "description": null,
+              "arguments": {
+                "existed": "{{ vars.steps.List_Before.data is defined and vars.steps.List_Before.data and (vars.steps.List_Before.data.results | selectattr('name', 'equalto', vars.name) | list | length > 0) }}",
+                "readable": "{{ vars.steps.List_Before.data is defined and vars.steps.List_Before.data and vars.steps.List_Before.data.results is defined }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "830a4f9a-3e81-5e6a-994c-a594aa9b07d6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Route",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "device unreadable",
+                    "condition": "{{ not vars.readable }}",
+                    "step_iri": "/api/3/workflow_steps/3ccafe89-8a72-576b-9e14-6db118e95bdb",
+                    "step_name": "Report Unreadable"
+                  },
+                  {
+                    "option": "create new",
+                    "condition": "{{ vars.action == 'create' and not vars.existed }}",
+                    "step_iri": "/api/3/workflow_steps/1127dfd4-4f05-5620-a392-48412fc8777c",
+                    "step_name": "Create Address"
+                  },
+                  {
+                    "option": "create existing",
+                    "condition": "{{ vars.action == 'create' and vars.existed }}",
+                    "step_iri": "/api/3/workflow_steps/e4fcb244-ef8c-53df-b844-061819b4c1b6",
+                    "step_name": "Report Exists"
+                  },
+                  {
+                    "option": "delete existing",
+                    "condition": "{{ vars.action == 'delete' and vars.existed }}",
+                    "step_iri": "/api/3/workflow_steps/5214ef91-db78-5b7c-92f4-111c8a320164",
+                    "step_name": "Delete Address"
+                  },
+                  {
+                    "option": "delete missing",
+                    "condition": "{{ vars.action == 'delete' }}",
+                    "step_iri": "/api/3/workflow_steps/5b2aaf20-6988-527d-8013-2659b3a22150",
+                    "step_name": "Report Absent"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/9e9186fa-0e30-510a-8d70-7a4e106c509e",
+                    "step_name": "Report Bad Action"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "7a80b521-9457-507f-9caa-607b2173debb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Address",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "create_firewall_address",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "name": "{{ vars.name }}",
+                  "ip": "{{ vars.ip }}",
+                  "comment": "{{ vars.comment }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Create Firewall Address",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1127dfd4-4f05-5620-a392-48412fc8777c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete Address",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "delete_firewall_address",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "name": "{{ vars.name }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Delete Firewall Address",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5214ef91-db78-5b7c-92f4-111c8a320164"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List After",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_firewall_addresses",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "limit": "1000"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Firewall Addresses",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0e9f745e-25e3-55ef-8c5a-cfff71bda077"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set after = (vars.steps.List_After.data.results | selectattr('name', 'equalto', vars.name) | list) if vars.steps.List_After.data is defined and vars.steps.List_After.data and vars.steps.List_After.data.results is defined else none -%}\n{%- if after is none -%}{{ vars.action | capitalize }} of {{ vars.name }} on {{ vars.sn }} sent, but the address list could not be read back; check the device.\n{%- elif vars.action == 'create' -%}{{ 'Created and CONFIRMED: ' ~ vars.name ~ ' = ' ~ after[0].subnet ~ ' on ' ~ vars.sn ~ '.' if after else 'Create of ' ~ vars.name ~ ' FAILED: it is not in the address list on ' ~ vars.sn ~ ' (check the IP/CIDR and the device subscription).' }}\n{%- else -%}{{ 'Deleted and CONFIRMED gone: ' ~ vars.name ~ ' on ' ~ vars.sn ~ '.' if not after else 'Delete of ' ~ vars.name ~ ' FAILED: it is still on ' ~ vars.sn ~ ' (a policy or group may still reference it).' }}{%- endif -%}\n"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "59c3af93-790b-5f22-bdf1-69398456013d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Exists",
+              "description": null,
+              "arguments": {
+                "summary": "Not created: {{ vars.name }} already exists on {{ vars.sn }}. Pick another name or delete it first."
+              },
+              "status": null,
+              "top": "770",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e4fcb244-ef8c-53df-b844-061819b4c1b6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Absent",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing deleted: {{ vars.name }} does not exist on {{ vars.sn }}."
+              },
+              "status": null,
+              "top": "770",
+              "left": "1560",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5b2aaf20-6988-527d-8013-2659b3a22150"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreadable",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing changed: the address list of {{ vars.sn }} could not be read through FortiGate Cloud (serial not in the account, tunnel down, or no subscription)."
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3ccafe89-8a72-576b-9e14-6db118e95bdb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Bad Action",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing changed: action must be create or delete, got '{{ vars.action }}'."
+              },
+              "status": null,
+              "top": "770",
+              "left": "1900",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9e9186fa-0e30-510a-8d70-7a4e106c509e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2781ec96-7dbf-5e9a-bfaf-5f584cb41eac"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/d3880654-f7e9-5acb-8a34-62c747736057",
+              "sourceStep": "/api/3/workflow_steps/8f6ae210-09d7-536c-9c66-015cae07eb34",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "565bbf14-6d00-5aba-a4a4-6eee579aba8c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> List Before",
+              "targetStep": "/api/3/workflow_steps/feecdf7b-09fa-53d3-8451-6eec1d8e1647",
+              "sourceStep": "/api/3/workflow_steps/d3880654-f7e9-5acb-8a34-62c747736057",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fb7d764d-2136-5c5c-9bd9-d478bb017ace"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Before -> Existed",
+              "targetStep": "/api/3/workflow_steps/830a4f9a-3e81-5e6a-994c-a594aa9b07d6",
+              "sourceStep": "/api/3/workflow_steps/feecdf7b-09fa-53d3-8451-6eec1d8e1647",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "98c7b58d-336d-5ba5-bc6e-b8750e48576b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Existed -> Route",
+              "targetStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "sourceStep": "/api/3/workflow_steps/830a4f9a-3e81-5e6a-994c-a594aa9b07d6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a23cd776-a342-5e43-b2c5-c93befb11ee7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report Unreadable",
+              "targetStep": "/api/3/workflow_steps/3ccafe89-8a72-576b-9e14-6db118e95bdb",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "device unreadable",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "03f4781a-f52b-529f-8bbc-2ff806edc322"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Create Address",
+              "targetStep": "/api/3/workflow_steps/1127dfd4-4f05-5620-a392-48412fc8777c",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "create new",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3614bf81-7ad1-5e82-9512-581f0a9990c8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report Exists",
+              "targetStep": "/api/3/workflow_steps/e4fcb244-ef8c-53df-b844-061819b4c1b6",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "create existing",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ef8162e3-4929-5fe1-ba27-d0827ab0cf0b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Delete Address",
+              "targetStep": "/api/3/workflow_steps/5214ef91-db78-5b7c-92f4-111c8a320164",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "delete existing",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2008bfc1-7f25-539f-808c-4808c5cf8b27"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report Absent",
+              "targetStep": "/api/3/workflow_steps/5b2aaf20-6988-527d-8013-2659b3a22150",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "delete missing",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3ab7aa50-c088-5d4e-b5b6-741077b8231f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report Bad Action",
+              "targetStep": "/api/3/workflow_steps/9e9186fa-0e30-510a-8d70-7a4e106c509e",
+              "sourceStep": "/api/3/workflow_steps/7a80b521-9457-507f-9caa-607b2173debb",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "51782fd0-89d1-5987-a6df-fd22c891e871"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Address -> List After",
+              "targetStep": "/api/3/workflow_steps/0e9f745e-25e3-55ef-8c5a-cfff71bda077",
+              "sourceStep": "/api/3/workflow_steps/1127dfd4-4f05-5620-a392-48412fc8777c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9c581c2e-19cc-58b3-a0c6-ea108e886dd2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Delete Address -> List After",
+              "targetStep": "/api/3/workflow_steps/0e9f745e-25e3-55ef-8c5a-cfff71bda077",
+              "sourceStep": "/api/3/workflow_steps/5214ef91-db78-5b7c-92f4-111c8a320164",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1f3dd282-910f-532d-a098-9d818cb8085c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List After -> Summarize",
+              "targetStep": "/api/3/workflow_steps/59c3af93-790b-5f22-bdf1-69398456013d",
+              "sourceStep": "/api/3/workflow_steps/0e9f745e-25e3-55ef-8c5a-cfff71bda077",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "56fc6724-56d1-5d7f-a974-5682ff250ebc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize -> End",
+              "targetStep": "/api/3/workflow_steps/2781ec96-7dbf-5e9a-bfaf-5f584cb41eac",
+              "sourceStep": "/api/3/workflow_steps/59c3af93-790b-5f22-bdf1-69398456013d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2d2c8245-0e36-53ca-bfce-7b58b05e334f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Exists -> End",
+              "targetStep": "/api/3/workflow_steps/2781ec96-7dbf-5e9a-bfaf-5f584cb41eac",
+              "sourceStep": "/api/3/workflow_steps/e4fcb244-ef8c-53df-b844-061819b4c1b6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "25339a94-99c4-5aa2-9881-8b0c1b7cc62c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Absent -> End",
+              "targetStep": "/api/3/workflow_steps/2781ec96-7dbf-5e9a-bfaf-5f584cb41eac",
+              "sourceStep": "/api/3/workflow_steps/5b2aaf20-6988-527d-8013-2659b3a22150",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fc56f929-892b-52cf-a0e4-e602b03ba16e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreadable -> End",
+              "targetStep": "/api/3/workflow_steps/2781ec96-7dbf-5e9a-bfaf-5f584cb41eac",
+              "sourceStep": "/api/3/workflow_steps/3ccafe89-8a72-576b-9e14-6db118e95bdb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "49338923-e63a-56ba-90f0-ce348fe5a578"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Bad Action -> End",
+              "targetStep": "/api/3/workflow_steps/2781ec96-7dbf-5e9a-bfaf-5f584cb41eac",
+              "sourceStep": "/api/3/workflow_steps/9e9186fa-0e30-510a-8d70-7a4e106c509e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e7c03a93-e109-511f-aed1-6b30f74fe465"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "b9e90e62-c912-5b4b-838c-929e959c1508",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Reporting: Schedule or Remove a Device Report",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: a FortiGate's emailed report schedules live in FortiGate Cloud and are hard to audit or change in bulk. Give a serial number and an action: list shows every report schedule on the device with its details; add creates or updates a schedule for a report configuration (its id is shown on the report in FortiGate Cloud) and reads it back; remove deletes a schedule by id and confirms it is gone.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/94ccae7f-c7b0-5627-a137-de75c186ddcc",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "action",
+                    "label": "list, add or remove (default list)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "config_oid",
+                    "label": "Report configuration id (add)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "schedule_type",
+                    "label": "daily, weekly or monthly (add)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "email",
+                    "label": "Email the report to (add, optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "oid",
+                    "label": "Schedule id (remove)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Reporting: Schedule or Remove a Device Report",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "54c249cb-7b44-581d-91fb-4ba529affa8a",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "action": "{{vars.request.data[\"action\"]}}",
+                      "config_oid": "{{vars.request.data[\"config_oid\"]}}",
+                      "schedule_type": "{{vars.request.data[\"schedule_type\"]}}",
+                      "email": "{{vars.request.data[\"email\"]}}",
+                      "oid": "{{vars.request.data[\"oid\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "94ccae7f-c7b0-5627-a137-de75c186ddcc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "action": "{{ (vars.input.params.action or 'list') | lower | trim }}",
+                "config_oid": "{{ (vars.input.params.config_oid or '') | string | trim }}",
+                "schedule_type": "{{ vars.input.params.schedule_type or 'weekly' }}",
+                "email": "{{ (vars.input.params.email or '') | trim }}",
+                "oid": "{{ (vars.input.params.oid or '') | string | trim }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e3decda1-b4f9-502c-bdb1-759e04a66c67"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Before",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_report_schedules",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Report Schedules",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "bf2de276-9525-51fc-a00c-5d1df6ff6753"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Route",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "unreadable",
+                    "condition": "{{ not (vars.steps.List_Before.data is defined and vars.steps.List_Before.data and vars.steps.List_Before.data.data is defined) }}",
+                    "step_iri": "/api/3/workflow_steps/bac3169c-4d2b-56a4-b29b-35fc5e28ae72",
+                    "step_name": "Report Unreadable"
+                  },
+                  {
+                    "option": "add",
+                    "condition": "{{ vars.action == 'add' and vars.config_oid | string | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/0103c359-fb76-5e42-935c-12cf0489e586",
+                    "step_name": "Add Schedule"
+                  },
+                  {
+                    "option": "remove existing",
+                    "condition": "{{ vars.action == 'remove' and vars.oid | string | length > 0 and (vars.steps.List_Before.data.data | selectattr('oid', 'equalto', vars.oid | int) | list | length > 0) }}",
+                    "step_iri": "/api/3/workflow_steps/b3006f2e-1140-537b-aab5-a8d16f6bbd27",
+                    "step_name": "Remove Schedule"
+                  },
+                  {
+                    "option": "remove unknown",
+                    "condition": "{{ vars.action == 'remove' }}",
+                    "step_iri": "/api/3/workflow_steps/fb204eaa-f30f-52d6-b09d-fdc35bea3cf3",
+                    "step_name": "Report No Schedule"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/92d364ca-3588-5937-9477-65a96b6e2ce5",
+                    "step_name": "List Summary"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "b850206f-bef5-5369-9ee5-1826128ac686"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Schedule",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "add_report_schedule",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "config_oid": "{{ vars.config_oid | int }}",
+                  "schedule_type": "{{ vars.schedule_type }}",
+                  "email": "{{ vars.email }}",
+                  "email_flag": "{{ true if vars.email else false }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Add or Update Report Schedule",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0103c359-fb76-5e42-935c-12cf0489e586"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Added",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "id returned",
+                    "condition": "{{ vars.steps.Add_Schedule.data is defined and vars.steps.Add_Schedule.data and vars.steps.Add_Schedule.data.oid }}",
+                    "step_iri": "/api/3/workflow_steps/2253989e-1706-5a02-98ae-0e27b738de75",
+                    "step_name": "Read Back"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/0c15b4ae-c5d1-5a36-a7e8-c993f7e2a10d",
+                    "step_name": "Report Add Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "bcd7325c-fb8c-521f-a12d-eaf29090d955"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Back",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_report_schedule",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "oid": "{{ vars.steps.Add_Schedule.data.oid }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Report Schedule",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2253989e-1706-5a02-98ae-0e27b738de75"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Summary",
+              "description": null,
+              "arguments": {
+                "summary": "{{ 'Report schedule ' ~ vars.steps.Add_Schedule.data.oid ~ ' CONFIRMED on ' ~ vars.sn ~ ': report ' ~ vars.steps.Read_Back.data.configOid ~ ', ' ~ vars.steps.Read_Back.data.scheduleType ~ (', emailed to ' ~ vars.steps.Read_Back.data.email if vars.steps.Read_Back.data.email else '') ~ '.' if vars.steps.Read_Back.data is defined and vars.steps.Read_Back.data else 'Schedule ' ~ vars.steps.Add_Schedule.data.oid ~ ' was accepted but could not be read back.' }}"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "af5f7cc3-9fa0-5c61-895c-41db189ad15e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Schedule",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "delete_report_schedule",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "oid": "{{ vars.oid | int }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Delete Report Schedule",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b3006f2e-1140-537b-aab5-a8d16f6bbd27"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List After",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_report_schedules",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Report Schedules",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d5121762-1345-5608-8746-5a0f862faf5b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Summary",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set left = (vars.steps.List_After.data.data | selectattr('oid', 'equalto', vars.oid | int) | list) if vars.steps.List_After.data is defined and vars.steps.List_After.data else none -%}{{ 'Could not read the schedules back; check the device.' if left is none else ('Schedule ' ~ vars.oid ~ ' removed and CONFIRMED gone from ' ~ vars.sn ~ '.' if not left else 'Schedule ' ~ vars.oid ~ ' is STILL on ' ~ vars.sn ~ ' (wrong id?).') }}"
+              },
+              "status": null,
+              "top": "900",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4a46053b-eefc-502e-b713-63d700b12934"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Summary",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set s = vars.steps.List_Before.data -%}\n{{ s.total }} report schedule(s) on {{ vars.sn }}{{ ':' if s.data else '.' }}\n{% for x in s.data %}- schedule {{ x.oid }}: report {{ x.configOid }}, {{ x.scheduleType }}{{ ', vdom ' ~ x.vdom if x.vdom else '' }}{{ ', emailed to ' ~ x.email if x.email else '' }}\n{% endfor %}{{ '(add needs a report configuration id; remove needs a schedule id)' if vars.action in ['add', 'remove'] else '' }}\n"
+              },
+              "status": null,
+              "top": "640",
+              "left": "1560",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "92d364ca-3588-5937-9477-65a96b6e2ce5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report No Schedule",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing removed: {{ vars.sn }} has no report schedule with id '{{ vars.oid }}'. Run with action list to see the ids."
+              },
+              "status": null,
+              "top": "640",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fb204eaa-f30f-52d6-b09d-fdc35bea3cf3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Add Failed",
+              "description": null,
+              "arguments": {
+                "summary": "No schedule was added on {{ vars.sn }}: FortiGate Cloud rejected report configuration {{ vars.config_oid }} (check the id on the report in FortiGate Cloud)."
+              },
+              "status": null,
+              "top": "900",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "0c15b4ae-c5d1-5a36-a7e8-c993f7e2a10d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Unreadable",
+              "description": null,
+              "arguments": {
+                "summary": "Nothing done: the report schedules of {{ vars.sn }} could not be read (serial not in the account or not in this region)."
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "bac3169c-4d2b-56a4-b29b-35fc5e28ae72"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "231a65e7-76ee-5514-a2f4-b0c4cf019a19"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/e3decda1-b4f9-502c-bdb1-759e04a66c67",
+              "sourceStep": "/api/3/workflow_steps/94ccae7f-c7b0-5627-a137-de75c186ddcc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bd453528-4799-53e8-bb8e-0f6d7ab39ad6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> List Before",
+              "targetStep": "/api/3/workflow_steps/bf2de276-9525-51fc-a00c-5d1df6ff6753",
+              "sourceStep": "/api/3/workflow_steps/e3decda1-b4f9-502c-bdb1-759e04a66c67",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "40d2b7dd-2c97-5cd8-8c8a-994f706426c3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Before -> Route",
+              "targetStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "sourceStep": "/api/3/workflow_steps/bf2de276-9525-51fc-a00c-5d1df6ff6753",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "06e5671b-1490-59a9-a1eb-121c0e597bf9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report Unreadable",
+              "targetStep": "/api/3/workflow_steps/bac3169c-4d2b-56a4-b29b-35fc5e28ae72",
+              "sourceStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "label": "unreadable",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2dfa506d-3298-5dd4-b0bd-f9a727c4321a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Add Schedule",
+              "targetStep": "/api/3/workflow_steps/0103c359-fb76-5e42-935c-12cf0489e586",
+              "sourceStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "label": "add",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7b42aaaf-4cda-57a4-a7a1-74707acb589e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Remove Schedule",
+              "targetStep": "/api/3/workflow_steps/b3006f2e-1140-537b-aab5-a8d16f6bbd27",
+              "sourceStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "label": "remove existing",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "94920a66-44b5-5371-837a-e52d516e85f3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> Report No Schedule",
+              "targetStep": "/api/3/workflow_steps/fb204eaa-f30f-52d6-b09d-fdc35bea3cf3",
+              "sourceStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "label": "remove unknown",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "88a82d09-e4fc-5af8-853e-b18cb936a805"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route -> List Summary",
+              "targetStep": "/api/3/workflow_steps/92d364ca-3588-5937-9477-65a96b6e2ce5",
+              "sourceStep": "/api/3/workflow_steps/b850206f-bef5-5369-9ee5-1826128ac686",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1dbe8fc8-e401-5dcb-b894-c30c0cd00594"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Add Schedule -> Added",
+              "targetStep": "/api/3/workflow_steps/bcd7325c-fb8c-521f-a12d-eaf29090d955",
+              "sourceStep": "/api/3/workflow_steps/0103c359-fb76-5e42-935c-12cf0489e586",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ff0c598d-f099-5b86-a35f-760ad18b455b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Added -> Read Back",
+              "targetStep": "/api/3/workflow_steps/2253989e-1706-5a02-98ae-0e27b738de75",
+              "sourceStep": "/api/3/workflow_steps/bcd7325c-fb8c-521f-a12d-eaf29090d955",
+              "label": "id returned",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "024bff94-11d2-59c8-a055-326f9157afde"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Added -> Report Add Failed",
+              "targetStep": "/api/3/workflow_steps/0c15b4ae-c5d1-5a36-a7e8-c993f7e2a10d",
+              "sourceStep": "/api/3/workflow_steps/bcd7325c-fb8c-521f-a12d-eaf29090d955",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "028aeccc-3193-543f-a2e8-6beb65fe93f3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Back -> Add Summary",
+              "targetStep": "/api/3/workflow_steps/af5f7cc3-9fa0-5c61-895c-41db189ad15e",
+              "sourceStep": "/api/3/workflow_steps/2253989e-1706-5a02-98ae-0e27b738de75",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "99d25d35-7a24-5c0c-9823-20d25eccba83"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Add Summary -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/af5f7cc3-9fa0-5c61-895c-41db189ad15e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e0da88e0-850b-5865-8ace-e69c62a0be3e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Remove Schedule -> List After",
+              "targetStep": "/api/3/workflow_steps/d5121762-1345-5608-8746-5a0f862faf5b",
+              "sourceStep": "/api/3/workflow_steps/b3006f2e-1140-537b-aab5-a8d16f6bbd27",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "df455d45-fcd1-5e74-b04b-192ad1a8769f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List After -> Remove Summary",
+              "targetStep": "/api/3/workflow_steps/4a46053b-eefc-502e-b713-63d700b12934",
+              "sourceStep": "/api/3/workflow_steps/d5121762-1345-5608-8746-5a0f862faf5b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ac96bb26-a4de-57bd-9604-8bf7497d65f1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Remove Summary -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/4a46053b-eefc-502e-b713-63d700b12934",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9008cc00-76d7-5e97-80c4-59a408c41992"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Summary -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/92d364ca-3588-5937-9477-65a96b6e2ce5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4bcb7b4d-5629-5583-9b9d-272425f5c4e7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report No Schedule -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/fb204eaa-f30f-52d6-b09d-fdc35bea3cf3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8bb64a88-29a2-591d-bdfa-1d7153785d8b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Add Failed -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/0c15b4ae-c5d1-5a36-a7e8-c993f7e2a10d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f86bafa1-2d4b-5acd-ba0b-04a1faee6f02"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Unreadable -> End",
+              "targetStep": "/api/3/workflow_steps/231a65e7-76ee-5514-a2f4-b0c4cf019a19",
+              "sourceStep": "/api/3/workflow_steps/bac3169c-4d2b-56a4-b29b-35fc5e28ae72",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3519c859-0884-5099-b230-2217b8884130"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "d89b96ff-9a22-58cd-83db-9ba6183ce21e",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Onboard: Add a FortiGate to FortiGate Cloud",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: a new FortiGate must be added to the FortiGate Cloud account and put under cloud management, which takes the cloud key, an add call, a management switch and a check that the device really shows up. Give the FortiGate Cloud key printed on the device (or its licence); this playbook adds it, optionally turns cloud management on, and reads the device record back to report its serial, model, firmware and tunnel state.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/91e0d2f5-4f37-5056-b40a-0663b461f477",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "device_key",
+                    "label": "FortiGate Cloud key",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "manage",
+                    "label": "Turn on cloud management (yes/no, default no)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Onboard: Add a FortiGate to FortiGate Cloud",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "a4621c4a-7219-5e69-92e2-a951ea8c8f90",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "device_key": "{{vars.request.data[\"device_key\"]}}",
+                      "manage": "{{vars.request.data[\"manage\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "91e0d2f5-4f37-5056-b40a-0663b461f477"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "device_key": "{{ vars.input.params.device_key | trim }}",
+                "manage": "{{ (vars.input.params.manage or 'no') | lower | trim == 'yes' }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "71c29ad5-f313-5fd4-9b61-d54dbf34e261"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Device",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "add_device",
+                "params": {
+                  "device_key": "{{ vars.device_key }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Add Device",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d151dc2d-ae8a-5420-8ceb-afe6ba2c918d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Added",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "serial returned",
+                    "condition": "{{ vars.steps.Add_Device.data is defined and vars.steps.Add_Device.data and vars.steps.Add_Device.data.sn }}",
+                    "step_iri": "/api/3/workflow_steps/91004d9a-cfbe-5009-93f7-36428a990851",
+                    "step_name": "Want Management"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/e51b7989-4ca2-5b9f-999f-200b9c603ea1",
+                    "step_name": "Report Add Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "a52c72ea-cc2c-5028-b463-6d00801bec17"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Want Management",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "manage",
+                    "condition": "{{ vars.manage }}",
+                    "step_iri": "/api/3/workflow_steps/646b0f9f-6f9c-5f0e-9882-1729519b814a",
+                    "step_name": "Enable Management"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/ed4c5b2d-96d2-55f8-b224-aa21273aeecd",
+                    "step_name": "Read Device"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "91004d9a-cfbe-5009-93f7-36428a990851"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Enable Management",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "update_device_management",
+                "params": {
+                  "sn": "{{ vars.steps.Add_Device.data.sn }}",
+                  "management": true
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Update Device Management",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "646b0f9f-6f9c-5f0e-9882-1729519b814a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Device",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "get_device",
+                "params": {
+                  "sn": "{{ vars.steps.Add_Device.data.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Get Device",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ed4c5b2d-96d2-55f8-b224-aa21273aeecd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set d = vars.steps.Read_Device.data if vars.steps.Read_Device.data is defined and vars.steps.Read_Device.data else none -%}{{ 'FortiGate ' ~ vars.steps.Add_Device.data.sn ~ ' added but not readable yet; run Triage on it in a few minutes.' if d is none else 'FortiGate ' ~ d.sn ~ ' is in the account: model ' ~ d.model ~ ', FortiOS ' ~ d.firmwareVersion ~ ', cloud tunnel ' ~ ('up' if d.tunnelAlive else 'not up yet (the device must reach FortiGate Cloud)') ~ ', cloud management ' ~ ('ON' if d.management else 'off') ~ (' (requested but not active)' if vars.manage and not d.management else '') ~ '.' }}"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d071a7b4-6fe3-5bc2-8fd9-d6ab44ef94c2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Report Add Failed",
+              "description": null,
+              "arguments": {
+                "summary": "The FortiGate was not added: FortiGate Cloud rejected the key (wrong key, already in another account, or wrong region for this connector)."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e51b7989-4ca2-5b9f-999f-200b9c603ea1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4d7b0454-27f8-5385-9d75-2dfb0af286ee"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/71c29ad5-f313-5fd4-9b61-d54dbf34e261",
+              "sourceStep": "/api/3/workflow_steps/91e0d2f5-4f37-5056-b40a-0663b461f477",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "76f8ae6d-0f8c-516f-b5a0-c95eed544312"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Add Device",
+              "targetStep": "/api/3/workflow_steps/d151dc2d-ae8a-5420-8ceb-afe6ba2c918d",
+              "sourceStep": "/api/3/workflow_steps/71c29ad5-f313-5fd4-9b61-d54dbf34e261",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "889648f9-ec6a-5be9-a4b4-d26e7cb42109"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Add Device -> Added",
+              "targetStep": "/api/3/workflow_steps/a52c72ea-cc2c-5028-b463-6d00801bec17",
+              "sourceStep": "/api/3/workflow_steps/d151dc2d-ae8a-5420-8ceb-afe6ba2c918d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8da50852-7440-504a-af9e-5c932edb40d8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Added -> Want Management",
+              "targetStep": "/api/3/workflow_steps/91004d9a-cfbe-5009-93f7-36428a990851",
+              "sourceStep": "/api/3/workflow_steps/a52c72ea-cc2c-5028-b463-6d00801bec17",
+              "label": "serial returned",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ca7ab5ee-3763-5770-8856-f9177662cd5a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Added -> Report Add Failed",
+              "targetStep": "/api/3/workflow_steps/e51b7989-4ca2-5b9f-999f-200b9c603ea1",
+              "sourceStep": "/api/3/workflow_steps/a52c72ea-cc2c-5028-b463-6d00801bec17",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c547aead-20b9-5e95-8e01-f3bce2d912b8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Want Management -> Enable Management",
+              "targetStep": "/api/3/workflow_steps/646b0f9f-6f9c-5f0e-9882-1729519b814a",
+              "sourceStep": "/api/3/workflow_steps/91004d9a-cfbe-5009-93f7-36428a990851",
+              "label": "manage",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4231a2ed-64bf-513a-9075-92e4b9cafacb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Want Management -> Read Device",
+              "targetStep": "/api/3/workflow_steps/ed4c5b2d-96d2-55f8-b224-aa21273aeecd",
+              "sourceStep": "/api/3/workflow_steps/91004d9a-cfbe-5009-93f7-36428a990851",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e456ad4c-3b9a-5841-a053-1b3c0fe0bcfa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Enable Management -> Read Device",
+              "targetStep": "/api/3/workflow_steps/ed4c5b2d-96d2-55f8-b224-aa21273aeecd",
+              "sourceStep": "/api/3/workflow_steps/646b0f9f-6f9c-5f0e-9882-1729519b814a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f9a41f81-6924-523a-9dcf-aed673a5e7dc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Device -> Summarize",
+              "targetStep": "/api/3/workflow_steps/d071a7b4-6fe3-5bc2-8fd9-d6ab44ef94c2",
+              "sourceStep": "/api/3/workflow_steps/ed4c5b2d-96d2-55f8-b224-aa21273aeecd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0f89c004-0ee5-592b-a8b6-929d63c60ef5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize -> End",
+              "targetStep": "/api/3/workflow_steps/4d7b0454-27f8-5385-9d75-2dfb0af286ee",
+              "sourceStep": "/api/3/workflow_steps/d071a7b4-6fe3-5bc2-8fd9-d6ab44ef94c2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2b80322d-b8ae-5547-8b3a-57a23ff14f9a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Report Add Failed -> End",
+              "targetStep": "/api/3/workflow_steps/4d7b0454-27f8-5385-9d75-2dfb0af286ee",
+              "sourceStep": "/api/3/workflow_steps/e51b7989-4ca2-5b9f-999f-200b9c603ea1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d5b37825-34cf-5a0b-91d9-c7aff93e7fa2"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "0a98426f-a56a-57e2-bd35-0b8169636dfc",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Investigate: Where Is This IP on the FortiGate",
+          "aliasName": null,
+          "tag": "#FortiGate Cloud",
+          "recordTags": [],
+          "description": "Problem: during an investigation the analyst asks what a FortiGate knows about an IP: which interface and gateway it routes to, whether it is a directly attached host (ARP), whether it is in live sessions right now, and whether it is already banned. This playbook asks the FortiGate itself through the FortiGate Cloud FortiOS proxy and returns one answer; it changes nothing. It also reads FortiGate Cloud's own record of the device through the generic API call, so the answer says which device and firmware it came from.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797084780,
+          "collection": "/api/3/workflow_collections/f75963ee-3c37-5998-be37-238e1996cbcc",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/40f88c03-123f-5baf-a947-e32950b0f33e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "sn",
+                    "label": "FortiGate serial number",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ip",
+                    "label": "IP address (empty = the alert's Source IP)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Investigate: Where Is This IP on the FortiGate",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "c2841ec0-c298-52fc-a8de-1e281a22c145",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "sn": "{{vars.request.data[\"sn\"]}}",
+                      "ip": "{{vars.request.data[\"ip\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "40f88c03-123f-5baf-a947-e32950b0f33e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Prepare",
+              "description": null,
+              "arguments": {
+                "sn": "{{ vars.input.params.sn | trim }}",
+                "ip": "{{ (vars.input.params.ip or (vars.input.records[0].sourceIp if vars.input.records is defined and vars.input.records else '') or '') | trim }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "a53e1a8f-103c-5f77-a229-5c03e54b15ef"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Device Record",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "generic_api_call",
+                "params": {
+                  "method": "GET",
+                  "endpoint": "/devices/{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Generic API Call",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4951eab2-2d9b-5663-b168-04b11a968aba"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Route Lookup",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "fos_api_call",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "method": "GET",
+                  "fos_api_path": "api/v2/monitor/router/lookup",
+                  "query_parameters": {
+                    "destination": "{{ vars.ip }}"
+                  }
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Call FortiOS API",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1c84fc83-5766-59d2-999e-deb0fb774036"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "ARP Table",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "fos_api_call",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "method": "GET",
+                  "fos_api_path": "api/v2/monitor/network/arp"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Call FortiOS API",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9f0ad50a-e1d8-5dd9-968c-bc60e6fc0ace"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Sessions",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "fos_api_call",
+                "params": {
+                  "sn": "{{ vars.sn }}",
+                  "method": "GET",
+                  "fos_api_path": "api/v2/monitor/firewall/sessions",
+                  "query_parameters": {
+                    "ip_version": "ipv4",
+                    "count": 1000
+                  }
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "Call FortiOS API",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c047ce79-f91e-5236-b124-a80cd9bdffc0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Banned",
+              "description": null,
+              "arguments": {
+                "connector": "fortigate-cloud",
+                "operation": "list_banned_ips",
+                "params": {
+                  "sn": "{{ vars.sn }}"
+                },
+                "ignore_errors": true,
+                "version": "1.4.0",
+                "name": "FortiGate Cloud",
+                "operationTitle": "List Banned IPs",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "40e11e8c-5f04-5cb8-b534-5ef80700d5b4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize",
+              "description": null,
+              "arguments": {
+                "summary": "{%- set dev = vars.steps.Device_Record.data if vars.steps.Device_Record.data is defined and vars.steps.Device_Record.data else {} -%}\n{%- set dev = dev.results if dev.results is defined and dev.results else dev -%}\n{%- set rt = (vars.steps.Route_Lookup.data.results.entries if vars.steps.Route_Lookup.data is defined and vars.steps.Route_Lookup.data and vars.steps.Route_Lookup.data.results is mapping and vars.steps.Route_Lookup.data.results.entries is defined else none) -%}\n{%- set arp = (vars.steps.ARP_Table.data.results | selectattr('ip', 'equalto', vars.ip) | list) if vars.steps.ARP_Table.data is defined and vars.steps.ARP_Table.data and vars.steps.ARP_Table.data.results is sequence else none -%}\n{%- set ses_all = (vars.steps.Sessions.data.results.details if vars.steps.Sessions.data is defined and vars.steps.Sessions.data and vars.steps.Sessions.data.results is mapping and vars.steps.Sessions.data.results.details is defined else none) -%}\n{%- set ns = namespace(s=[]) -%}{%- for x in (ses_all or []) -%}{%- if vars.ip in [x.saddr, x.daddr, x.srcaddr, x.dstaddr, x.src, x.dst] -%}{%- set ns.s = ns.s + [x] -%}{%- endif -%}{%- endfor -%}\n{%- set ban = (vars.steps.Banned.data.banned | selectattr('ip_address', 'equalto', vars.ip) | list) if vars.steps.Banned.data is defined and vars.steps.Banned.data else none -%}\n{{ vars.ip }} on FortiGate {{ vars.sn }}{{ ' (' ~ (dev.model or '') ~ ', FortiOS ' ~ (dev.firmwareVersion or '?') ~ ', tunnel ' ~ ('up' if dev.tunnelAlive else 'DOWN') ~ ')' if dev.sn is defined else ' (device record not readable)' }}:\n- Route: {{ ('via ' ~ rt[0].interface ~ (' gateway ' ~ rt[0].gateway if rt[0].gateway and rt[0].gateway != '0.0.0.0' else ' (directly connected)') ~ ', matched ' ~ rt[0].ip_mask ~ ' (' ~ rt[0].type ~ ')') if rt else ('no route' if rt is not none else 'unreadable') }}\n- ARP: {{ ('seen on ' ~ arp[0].interface ~ ', MAC ' ~ arp[0].mac) if arp else ('not a directly attached host' if arp is not none else 'unreadable') }}\n- Live sessions: {{ (ns.s | length ~ ' of the ' ~ (ses_all | length) ~ ' newest sessions involve it') if ses_all is not none else 'unreadable' }}\n- Banned: {{ ('YES, cause ' ~ (ban[0].cause or 'n/a')) if ban else ('no' if ban is not none else 'unreadable') }}\n"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3a3eb566-fecd-5d82-872c-e72c5ead520f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "199bf469-3397-5fb5-84c5-e51bc0f8ac12"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Prepare",
+              "targetStep": "/api/3/workflow_steps/a53e1a8f-103c-5f77-a229-5c03e54b15ef",
+              "sourceStep": "/api/3/workflow_steps/40f88c03-123f-5baf-a947-e32950b0f33e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1b4c5f00-0026-5f3a-943b-53bf99e4bb2f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Prepare -> Device Record",
+              "targetStep": "/api/3/workflow_steps/4951eab2-2d9b-5663-b168-04b11a968aba",
+              "sourceStep": "/api/3/workflow_steps/a53e1a8f-103c-5f77-a229-5c03e54b15ef",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "28ab4009-9022-5988-96b5-77a2e263a8fb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Device Record -> Route Lookup",
+              "targetStep": "/api/3/workflow_steps/1c84fc83-5766-59d2-999e-deb0fb774036",
+              "sourceStep": "/api/3/workflow_steps/4951eab2-2d9b-5663-b168-04b11a968aba",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6b4e26a9-26dc-5d33-9e5b-1fe494b4f133"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route Lookup -> ARP Table",
+              "targetStep": "/api/3/workflow_steps/9f0ad50a-e1d8-5dd9-968c-bc60e6fc0ace",
+              "sourceStep": "/api/3/workflow_steps/1c84fc83-5766-59d2-999e-deb0fb774036",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e00ec876-ecfe-5783-bd99-6f435e0d9d55"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "ARP Table -> Sessions",
+              "targetStep": "/api/3/workflow_steps/c047ce79-f91e-5236-b124-a80cd9bdffc0",
+              "sourceStep": "/api/3/workflow_steps/9f0ad50a-e1d8-5dd9-968c-bc60e6fc0ace",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f603abd8-93dd-5d52-b9f9-091f839d3ac5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Sessions -> Banned",
+              "targetStep": "/api/3/workflow_steps/40e11e8c-5f04-5cb8-b534-5ef80700d5b4",
+              "sourceStep": "/api/3/workflow_steps/c047ce79-f91e-5236-b124-a80cd9bdffc0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "120789ff-ed78-5eb4-be14-9a3b1fd71d5f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Banned -> Summarize",
+              "targetStep": "/api/3/workflow_steps/3a3eb566-fecd-5d82-872c-e72c5ead520f",
+              "sourceStep": "/api/3/workflow_steps/40e11e8c-5f04-5cb8-b534-5ef80700d5b4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "32573d03-c00b-5e70-a2af-2f4c1bbd24c9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize -> End",
+              "targetStep": "/api/3/workflow_steps/199bf469-3397-5fb5-84c5-e51bc0f8ac12",
+              "sourceStep": "/api/3/workflow_steps/3a3eb566-fecd-5d82-872c-e72c5ead520f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e8366c12-def1-5b73-93e8-a1a84261349b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "bb831710-37df-5911-b327-50ebd029163e",
           "owners": [],
           "isPrivate": false
         }
