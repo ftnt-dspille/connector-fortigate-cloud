@@ -7,7 +7,7 @@
 # "summary" variable that an analyst can act on. Inputs are the serial number of the
 # FortiGate, the IP address, and so on, so nothing needs the FortiGate Cloud API shapes.
 
-collection: Sample - FortiGate Cloud - 1.4.1
+collection: Sample - FortiGate Cloud - 1.4.2
 description: >-
   Use-case playbooks for the FortiGate Cloud connector. They cover containing an attacker
   IP on a FortiGate (block or quarantine, then verify), releasing a false positive,
@@ -608,6 +608,798 @@ playbooks:
         type: set_variable
         vars:
           summary: "No stored CLI script named '{{ vars.script_name }}' in this FortiGate Cloud account. Nothing was run. Create the script with the connector's Create CLI Script operation, or check the exact name."
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Cross-product use cases
+  # ---------------------------------------------------------------------------
+
+  - name: "Respond: Enrich Alert IP and Contain Across Fleet"
+    description: "Problem: an alert names an external IP and the analyst must decide fast whether it is hostile and, if so, cut it off everywhere, not on one firewall. This playbook scores the IP with FortiGuard IOC and VirusTotal, and when either source calls it malicious it quarantines the IP on every FortiGate in the FortiGate Cloud account whose cloud tunnel is up, for a fixed time so the block expires on its own. It reads each FortiGate's banned list back to prove the quarantine landed and posts the verdict, the evidence and the per-device result on the alert."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Enrich IP and Contain Across Fleet"
+        requires_record: true
+        inputVariables:
+          - {name: ip, label: "IP address (empty = the alert's Source IP)", formType: text}
+          - {name: vt_threshold, label: "VirusTotal engines that must flag it (default 3)", formType: text}
+          - {name: fg_threshold, label: "FortiGuard risk score that counts as malicious (default 70)", formType: text}
+          - {name: ttl, label: "Quarantine time (default 1 Hour)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          alert: "{{ vars.input.records[0]['@id'] }}"
+          ip: "{{ (vars.input.params.ip or vars.input.records[0].sourceIp or '') | trim }}"
+          vt_threshold: "{{ (vars.input.params.vt_threshold or 3) | int }}"
+          fg_threshold: "{{ (vars.input.params.fg_threshold or 70) | int }}"
+          ttl: "{{ vars.input.params.ttl or '1 Hour' }}"
+        next: Have IP
+
+      - name: Have IP
+        type: decision
+        conditions:
+          - display: ip present
+            when: "{{ vars.ip | length > 0 }}"
+            next: FortiGuard Lookup
+        default: Report No IP
+
+      - name: FortiGuard Lookup
+        type: connector
+        connector: fortinet-fortiguard-ioc
+        operation: ioc_search
+        params:
+          indicator: "{{ vars.ip }}"
+        ignore_errors: true
+        next: VirusTotal Lookup
+
+      - name: VirusTotal Lookup
+        type: connector
+        connector: virustotal
+        operation: query_ip
+        params:
+          ip: "{{ vars.ip }}"
+        ignore_errors: true
+        next: Score
+
+      - name: Score
+        type: set_variable
+        vars:
+          fg_score: "{{ (vars.steps.FortiGuard_Lookup.data[0].riskinfo.risk_score if vars.steps.FortiGuard_Lookup.data is defined and vars.steps.FortiGuard_Lookup.data and vars.steps.FortiGuard_Lookup.data[0].riskinfo is defined and vars.steps.FortiGuard_Lookup.data[0].riskinfo else -1) | int }}"
+          fg_tags: "{{ (vars.steps.FortiGuard_Lookup.data[0].recordTags if vars.steps.FortiGuard_Lookup.data is defined and vars.steps.FortiGuard_Lookup.data else []) | join(', ') }}"
+          vt_malicious: "{{ (vars.steps.VirusTotal_Lookup.data.attributes.last_analysis_stats.malicious if vars.steps.VirusTotal_Lookup.data is defined and vars.steps.VirusTotal_Lookup.data and vars.steps.VirusTotal_Lookup.data.attributes is defined else -1) | int }}"
+        next: Malicious
+
+      - name: Malicious
+        type: decision
+        conditions:
+          - display: malicious
+            when: "{{ (vars.fg_score | int) >= (vars.fg_threshold | int) or (vars.vt_malicious | int) >= (vars.vt_threshold | int) }}"
+            next: List Devices
+        default: Report Benign
+
+      - name: List Devices
+        type: connector
+        connector: fortigate-cloud
+        operation: get_devices
+        params:
+          limit: "100"
+        ignore_errors: true
+        next: Pick Targets
+
+      - name: Pick Targets
+        type: set_variable
+        vars:
+          targets: "{{ ((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | selectattr('tunnelAlive', 'equalto', true) | selectattr('licenseType', 'equalto', 'PAID') | map(attribute='sn') | list }}"
+          skipped: "{{ ((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | rejectattr('tunnelAlive', 'equalto', true) | map(attribute='sn') | list }}"
+          read_only: "{{ ((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | selectattr('tunnelAlive', 'equalto', true) | rejectattr('licenseType', 'equalto', 'PAID') | map(attribute='sn') | list }}"
+        next: Any Targets
+
+      - name: Any Targets
+        type: decision
+        conditions:
+          - display: reachable devices
+            when: "{{ vars.targets | length > 0 }}"
+            next: Quarantine On Each
+        default: Report No Targets
+
+      - name: Quarantine On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: quarantine_ip
+        params:
+          sn: "{{ vars.item }}"
+          ips: "{{ vars.ip }}"
+          time_to_live: "{{ vars.ttl }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Verify On Each
+
+      - name: Verify On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.item }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Summarize Containment
+
+      - name: Summarize Containment
+        type: set_variable
+        vars:
+          summary: |
+            {%- set raw = vars.steps.Verify_On_Each -%}
+            {%- set runs = raw if (raw is sequence and raw is not string and raw is not mapping) else [raw] -%}
+            {%- set ns = namespace(ok=[], miss=[]) -%}
+            {%- for sn in vars.targets -%}
+              {%- set r = runs[loop.index0] if runs | length > loop.index0 else none -%}
+              {%- set d = (r.data if r is mapping and r.data is defined else r) -%}
+              {%- set banned = ((d.banned if d is mapping and d.banned is defined else d) or []) if d is not none else [] -%}
+              {%- if banned is sequence and banned | selectattr('ip_address', 'equalto', vars.ip) | list | length > 0 -%}{%- set ns.ok = ns.ok + [sn] -%}{%- else -%}{%- set ns.miss = ns.miss + [sn] -%}{%- endif -%}
+            {%- endfor -%}
+            Verdict: MALICIOUS. {{ vars.ip }}: FortiGuard risk {{ vars.fg_score if (vars.fg_score|int) >= 0 else 'n/a' }}{{ ' (' ~ vars.fg_tags ~ ')' if vars.fg_tags else '' }}, VirusTotal {{ vars.vt_malicious if (vars.vt_malicious|int) >= 0 else 'n/a' }} engines.
+            Quarantined for {{ vars.ttl }} on {{ vars.targets | length }} FortiGate(s) with a live cloud tunnel and a paid FortiGate Cloud subscription.
+            Confirmed in the banned list: {{ ns.ok | join(', ') if ns.ok else 'none' }}.
+            NOT confirmed: {{ ns.miss | join(', ') if ns.miss else 'none' }}.
+            Reachable but the subscription does not allow changes (no action taken): {{ vars.read_only | join(', ') if vars.read_only else 'none' }}.
+            Not reachable through FortiGate Cloud (no action taken): {{ vars.skipped | join(', ') if vars.skipped else 'none' }}.
+        next: Comment
+
+      - name: Report Benign
+        type: set_variable
+        vars:
+          summary: "Verdict: not malicious by the thresholds. {{ vars.ip }}: FortiGuard risk {{ vars.fg_score if (vars.fg_score|int) >= 0 else 'n/a (lookup failed)' }} (threshold {{ vars.fg_threshold }}), VirusTotal {{ vars.vt_malicious if (vars.vt_malicious|int) >= 0 else 'n/a (lookup failed)' }} engines (threshold {{ vars.vt_threshold }}). No FortiGate was changed."
+        next: Comment
+
+      - name: Report No Targets
+        type: set_variable
+        vars:
+          summary: "Verdict: MALICIOUS ({{ vars.ip }}: FortiGuard risk {{ vars.fg_score }}, VirusTotal {{ vars.vt_malicious }} engines), but no FortiGate in the account has both a live cloud tunnel and a paid FortiGate Cloud subscription (needed for changes), so nothing was quarantined. Reachable read-only: {{ vars.read_only | join(', ') if vars.read_only else 'none' }}. Unreachable: {{ vars.skipped | join(', ') if vars.skipped else 'no devices listed (check the connector region)' }}."
+        next: Comment
+
+      - name: Report No IP
+        type: set_variable
+        vars:
+          summary: "No IP to assess: the alert has no Source IP and none was entered."
+        next: Comment
+
+      - name: Comment
+        type: set_variable
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert }}"
+        vars:
+          posted: "yes"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Respond: Isolate Endpoint and Quarantine on FortiGate"
+    description: "Problem: an endpoint is compromised and the analyst must cut it off on two layers at once, so the host cannot reach the network even if the EDR agent is tampered with. This playbook finds the host in FortiEDR by name, isolates it there, quarantines the host's IP on every FortiGate in the FortiGate Cloud account with a live tunnel (or on one serial number you name), then reads both back: the FortiEDR collector state and each FortiGate's banned list. The alert gets one comment with what was done and what is proven, and the release playbook undoes both."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Isolate Endpoint and Quarantine on FortiGate"
+        requires_record: true
+        inputVariables:
+          - {name: host, label: "FortiEDR device name (empty = the alert's Source Host)", formType: text}
+          - {name: sn, label: "FortiGate serial number (empty = every reachable FortiGate)", formType: text}
+          - {name: ttl, label: "FortiGate quarantine time (default 1 Day)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          alert: "{{ vars.input.records[0]['@id'] }}"
+          host: "{{ (vars.input.params.host or vars.input.records[0].computerName or '') | trim }}"
+          sn: "{{ (vars.input.params.sn or '') | trim }}"
+          ttl: "{{ vars.input.params.ttl or '1 Day' }}"
+        next: Find Endpoint
+
+      - name: Find Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: Endpoint Found
+
+      - name: Endpoint Found
+        type: decision
+        conditions:
+          - display: one collector
+            when: "{{ vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0 }}"
+            next: Endpoint Facts
+        default: Report No Endpoint
+
+      - name: Endpoint Facts
+        type: set_variable
+        vars:
+          host_ip: "{{ (vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | first).ipAddress }}"
+          state_before: "{{ (vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | first).state }}"
+        next: Isolate Endpoint
+
+      - name: Isolate Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: isolate_collector
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: List Devices
+
+      - name: List Devices
+        type: connector
+        connector: fortigate-cloud
+        operation: get_devices
+        params:
+          limit: "100"
+        ignore_errors: true
+        next: Pick Targets
+
+      - name: Pick Targets
+        type: set_variable
+        vars:
+          targets: "{{ [vars.sn] if vars.sn else (((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | selectattr('tunnelAlive', 'equalto', true) | selectattr('licenseType', 'equalto', 'PAID') | map(attribute='sn') | list) }}"
+        next: Any Targets
+
+      - name: Any Targets
+        type: decision
+        conditions:
+          - display: devices
+            when: "{{ vars.targets | length > 0 }}"
+            next: Quarantine On Each
+        default: Verify Endpoint
+
+      - name: Quarantine On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: quarantine_ip
+        params:
+          sn: "{{ vars.item }}"
+          ips: "{{ vars.host_ip }}"
+          time_to_live: "{{ vars.ttl }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Verify On Each
+
+      - name: Verify On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.item }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Verify Endpoint
+
+      - name: Verify Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: Summarize
+
+      - name: Summarize
+        type: set_variable
+        vars:
+          summary: |
+            {%- set after = ((vars.steps.Verify_Endpoint.data or []) | selectattr('name', 'equalto', vars.host) | list) if vars.steps.Verify_Endpoint.data is defined else [] -%}
+            {%- set state = (after[0].state ~ (' / pending ' ~ after[0].stateAdditionalInfo if after[0].stateAdditionalInfo else '')) if after else 'unknown (read-back failed)' -%}
+            {%- set isolated = after and (after[0].state == 'Isolated' or after[0].stateAdditionalInfo == 'Isolated') -%}
+            {%- set raw = vars.steps.Verify_On_Each if vars.steps.Verify_On_Each is defined else [] -%}
+            {%- set runs = raw if (raw is sequence and raw is not string and raw is not mapping) else [raw] -%}
+            {%- set ns = namespace(ok=[], miss=[]) -%}
+            {%- for sn in vars.targets -%}
+              {%- set r = runs[loop.index0] if runs | length > loop.index0 else none -%}
+              {%- set d = (r.data if r is mapping and r.data is defined else r) -%}
+              {%- set banned = ((d.banned if d is mapping and d.banned is defined else d) or []) if d is not none else [] -%}
+              {%- if banned is sequence and banned | selectattr('ip_address', 'equalto', vars.host_ip) | list | length > 0 -%}{%- set ns.ok = ns.ok + [sn] -%}{%- else -%}{%- set ns.miss = ns.miss + [sn] -%}{%- endif -%}
+            {%- endfor -%}
+            Endpoint {{ vars.host }} ({{ vars.host_ip }}).
+            FortiEDR: state was {{ vars.state_before }}, now {{ state }}{{ (' - isolation CONFIRMED' if 'Isolated' == after[0].state else ' - isolation recorded, enforced when the endpoint reconnects') if isolated else ' - isolation NOT confirmed: FortiEDR accepted the request but the collector does not show it (FortiEDR answers success even for names it does not isolate), check FortiEDR' }}.
+            FortiGate Cloud: quarantine for {{ vars.ttl }} confirmed on {{ ns.ok | join(', ') if ns.ok else 'no FortiGate' }}{{ '; NOT confirmed on ' ~ (ns.miss | join(', ')) if ns.miss else '' }}.
+            Undo both with "Release: Unisolate Endpoint and Lift Quarantine".
+        next: Comment
+
+      - name: Report No Endpoint
+        type: set_variable
+        vars:
+          summary: "Nothing changed: no FortiEDR collector is named '{{ vars.host }}'. Enter the exact FortiEDR device name and run again."
+        next: Comment
+
+      - name: Comment
+        type: set_variable
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert }}"
+        vars:
+          posted: "yes"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Release: Unisolate Endpoint and Lift Quarantine"
+    description: "Problem: the endpoint is clean again and both containment layers must come off, or the user stays offline. This playbook releases the host in FortiEDR, lifts the IP quarantine on every FortiGate in the FortiGate Cloud account that still bans it, and reads both back, posting what is now proven on the alert."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Release Endpoint and FortiGate Quarantine"
+        requires_record: true
+        inputVariables:
+          - {name: host, label: "FortiEDR device name (empty = the alert's Source Host)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          alert: "{{ vars.input.records[0]['@id'] }}"
+          host: "{{ (vars.input.params.host or vars.input.records[0].computerName or '') | trim }}"
+        next: Find Endpoint
+
+      - name: Find Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: Endpoint Found
+
+      - name: Endpoint Found
+        type: decision
+        conditions:
+          - display: found
+            when: "{{ vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0 }}"
+            next: Endpoint Facts
+        default: Report No Endpoint
+
+      - name: Endpoint Facts
+        type: set_variable
+        vars:
+          host_ip: "{{ (vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | first).ipAddress }}"
+        next: Unisolate Endpoint
+
+      - name: Unisolate Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: unisolate_collector
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: List Devices
+
+      - name: List Devices
+        type: connector
+        connector: fortigate-cloud
+        operation: get_devices
+        params:
+          limit: "100"
+        ignore_errors: true
+        next: Pick Targets
+
+      - name: Pick Targets
+        type: set_variable
+        vars:
+          targets: "{{ ((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | selectattr('tunnelAlive', 'equalto', true) | selectattr('licenseType', 'equalto', 'PAID') | map(attribute='sn') | list }}"
+        next: Any Targets
+
+      - name: Any Targets
+        type: decision
+        conditions:
+          - display: devices
+            when: "{{ vars.targets | length > 0 }}"
+            next: Lift On Each
+        default: Verify Endpoint
+
+      - name: Lift On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: unquarantine_ip
+        params:
+          sn: "{{ vars.item }}"
+          ips: "{{ vars.host_ip }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Verify On Each
+
+      - name: Verify On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: list_banned_ips
+        params:
+          sn: "{{ vars.item }}"
+        for_each:
+          item: "{{ vars.targets }}"
+        ignore_errors: true
+        next: Verify Endpoint
+
+      - name: Verify Endpoint
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        params:
+          type: Name
+          devices: "{{ vars.host }}"
+        ignore_errors: true
+        next: Summarize
+
+      - name: Summarize
+        type: set_variable
+        vars:
+          summary: |
+            {%- set after = ((vars.steps.Verify_Endpoint.data or []) | selectattr('name', 'equalto', vars.host) | list) if vars.steps.Verify_Endpoint.data is defined else [] -%}
+            {%- set state = (after[0].state ~ (' / pending ' ~ after[0].stateAdditionalInfo if after[0].stateAdditionalInfo else '')) if after else 'unknown (read-back failed)' -%}
+            {%- set isolated = after and (after[0].state == 'Isolated' or after[0].stateAdditionalInfo == 'Isolated') -%}
+            {%- set raw = vars.steps.Verify_On_Each if vars.steps.Verify_On_Each is defined else [] -%}
+            {%- set runs = raw if (raw is sequence and raw is not string and raw is not mapping) else [raw] -%}
+            {%- set ns = namespace(still=[]) -%}
+            {%- for sn in vars.targets -%}
+              {%- set r = runs[loop.index0] if runs | length > loop.index0 else none -%}
+              {%- set d = (r.data if r is mapping and r.data is defined else r) -%}
+              {%- set banned = ((d.banned if d is mapping and d.banned is defined else d) or []) if d is not none else [] -%}
+              {%- if banned is sequence and banned | selectattr('ip_address', 'equalto', vars.host_ip) | list | length > 0 -%}{%- set ns.still = ns.still + [sn] -%}{%- endif -%}
+            {%- endfor -%}
+            Endpoint {{ vars.host }} ({{ vars.host_ip }}) released.
+            FortiEDR: now {{ state }}{{ ' - release CONFIRMED' if after and not isolated else ' - still isolated or unreadable, check FortiEDR' }}.
+            FortiGate Cloud: {{ 'quarantine lifted on all ' ~ (vars.targets | length) ~ ' reachable FortiGate(s)' if not ns.still else 'STILL banned on ' ~ (ns.still | join(', ')) }}.
+        next: Comment
+
+      - name: Report No Endpoint
+        type: set_variable
+        vars:
+          summary: "Nothing changed: no FortiEDR collector is named '{{ vars.host }}'."
+        next: Comment
+
+      - name: Comment
+        type: set_variable
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert }}"
+        vars:
+          posted: "yes"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Change: Backup and Firmware Readiness with Change Approval"
+    description: "Problem: before a firmware upgrade or a risky config change, a FortiGate must have a working config backup and a recorded, approved change, and the evidence usually lives in nobody's ticket. This playbook reads the device through FortiGate Cloud (reachability, FortiOS version from the device itself, auto-backup setting, pending firmware jobs), opens a ServiceNow change request with that evidence when ServiceNow is configured, asks an analyst to approve, then turns config auto backup on, reads it back and writes the result to the change. Cancelling leaves the FortiGate untouched."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Change: Backup and Firmware Readiness"
+        requires_record: false
+        inputVariables:
+          - {name: sn, label: "FortiGate serial number", formType: text}
+          - {name: reason, label: "Planned change (e.g. upgrade to 7.6.9)", formType: text}
+          - {name: open_change, label: "Open a ServiceNow change request (yes/no, default yes)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          sn: "{{ vars.input.params.sn | trim }}"
+          reason: "{{ vars.input.params.reason or 'Planned FortiGate change' }}"
+          open_change: "{{ (vars.input.params.open_change or 'yes') | lower | trim != 'no' }}"
+        next: Check Device
+
+      - name: Check Device
+        type: connector
+        connector: fortigate-cloud
+        operation: get_device
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Device Found
+
+      - name: Device Found
+        type: decision
+        conditions:
+          - display: found
+            when: "{{ vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data and vars.steps.Check_Device.data.sn is defined }}"
+            next: System Status
+        default: Report Unknown Device
+
+      - name: System Status
+        type: connector
+        connector: fortigate-cloud
+        operation: get_fgt_system_status
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Backup Before
+
+      - name: Backup Before
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Firmware Jobs
+
+      - name: Firmware Jobs
+        type: connector
+        connector: fortigate-cloud
+        operation: list_firmware_upgrades
+        ignore_errors: true
+        next: Evidence
+
+      - name: Evidence
+        type: set_variable
+        vars:
+          tunnel: "{{ vars.steps.Check_Device.data.tunnelAlive | default(false) }}"
+          fos_version: "{{ vars.steps.System_Status.data.version if vars.steps.System_Status.data is defined and vars.steps.System_Status.data and vars.steps.System_Status.data.version is defined else 'unreadable (tunnel down?)' }}"
+          backup_on: "{{ vars.steps.Backup_Before.data.enable if vars.steps.Backup_Before.data is defined and vars.steps.Backup_Before.data and vars.steps.Backup_Before.data.enable is defined else 'unknown' }}"
+          pending_jobs: "{{ ((vars.steps.Firmware_Jobs.data or []) if vars.steps.Firmware_Jobs.data is defined else []) | selectattr('sn', 'equalto', vars.sn) | selectattr('taskStatus', 'in', ['SCHEDULED', 'PENDING', 'RUNNING']) | list | length }}"
+          evidence: "FortiGate {{ vars.sn }}: cloud tunnel {{ 'up' if (vars.steps.Check_Device.data.tunnelAlive | default(false)) else 'DOWN' }}; FortiOS {{ vars.steps.System_Status.data.version if vars.steps.System_Status.data is defined and vars.steps.System_Status.data and vars.steps.System_Status.data.version is defined else 'unreadable' }}; config auto backup {{ 'on' if (vars.steps.Backup_Before.data.enable | default(false)) else 'OFF' }}; firmware jobs already pending: {{ ((vars.steps.Firmware_Jobs.data or []) if vars.steps.Firmware_Jobs.data is defined else []) | selectattr('sn', 'equalto', vars.sn) | selectattr('taskStatus', 'in', ['SCHEDULED', 'PENDING', 'RUNNING']) | list | length }}."
+        next: Want Change
+
+      - name: Want Change
+        type: decision
+        conditions:
+          - display: open change
+            when: "{{ vars.open_change }}"
+            next: Open Change
+        default: Approve
+
+      - name: Open Change
+        type: connector
+        connector: servicenow
+        operation: create_change_request
+        params:
+          change_type: Normal Change
+          category: Network
+          short_description: "{{ vars.reason }} on FortiGate {{ vars.sn }}"
+          description: "Readiness evidence from FortiGate Cloud via FortiSOAR: {{ vars.evidence }}"
+          risk: Moderate
+          impact: 3-Low
+        ignore_errors: true
+        next: Approve
+
+      - name: Approve
+        type: manual_input
+        title: "Approve readiness change on {{ vars.sn }}?"
+        description: "{{ vars.evidence }} Change request: {{ vars.steps.Open_Change.data.result.number if vars.steps.Open_Change is defined and vars.steps.Open_Change.data is defined and vars.steps.Open_Change.data and vars.steps.Open_Change.data.result is defined else 'none' }}. Approving turns config auto backup on for this FortiGate."
+        options:
+          - display: Approve
+            primary: true
+            next: Enable Backup
+          - display: Cancel
+            next: Report Cancelled
+
+      - name: Enable Backup
+        type: connector
+        connector: fortigate-cloud
+        operation: update_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+          enable: true
+        ignore_errors: true
+        next: Backup After
+
+      - name: Backup After
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        params:
+          sn: "{{ vars.sn }}"
+        ignore_errors: true
+        next: Result
+
+      - name: Result
+        type: set_variable
+        vars:
+          backup_now: "{{ vars.steps.Backup_After.data.enable if vars.steps.Backup_After.data is defined and vars.steps.Backup_After.data and vars.steps.Backup_After.data.enable is defined else 'unknown' }}"
+          summary: "Ready for '{{ vars.reason }}' on {{ vars.sn }}: {{ 'config auto backup CONFIRMED on (read back)' if (vars.steps.Backup_After.data.enable | default(false)) == true else 'config auto backup NOT confirmed - do not proceed' }}. Before: {{ vars.evidence }} Change: {{ vars.steps.Open_Change.data.result.number if vars.steps.Open_Change is defined and vars.steps.Open_Change.data is defined and vars.steps.Open_Change.data and vars.steps.Open_Change.data.result is defined else 'not opened' }}."
+        next: Have Change
+
+      - name: Have Change
+        type: decision
+        conditions:
+          - display: change exists
+            when: "{{ vars.steps.Open_Change is defined and vars.steps.Open_Change.data is defined and vars.steps.Open_Change.data and vars.steps.Open_Change.data.result is defined }}"
+            next: Update Change
+        default: End
+
+      - name: Update Change
+        type: connector
+        connector: servicenow
+        operation: update_change_request
+        params:
+          change_request_type: Normal Change
+          sys_id: "{{ vars.steps.Open_Change.data.result.sys_id }}"
+          other_params:
+            work_notes: "{{ vars.summary }}"
+        ignore_errors: true
+        next: End
+
+      - name: Report Cancelled
+        type: set_variable
+        vars:
+          summary: "Cancelled by the approver. FortiGate {{ vars.sn }} was not changed. Evidence: {{ vars.evidence }}"
+        next: End
+
+      - name: Report Unknown Device
+        type: set_variable
+        vars:
+          summary: "Serial {{ vars.sn }} is not in the FortiGate Cloud account (or not in the connector's region). Nothing was opened or changed."
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Audit: Fleet Compliance Drift Report"
+    description: "Problem: drift across a fleet (devices dropping off the cloud, auto backup switched off, permissive any-to-any accept rules, mixed FortiOS versions) is only found during an incident. This read-only playbook sweeps every FortiGate in the FortiGate Cloud account, reads each reachable device's backup setting and firewall policies, scores the fleet, raises one FortiSOAR alert listing the findings when there are any, and emails the report when a recipient is given. Schedule it daily."
+    tag: "#FortiGate Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Audit: Fleet Compliance Drift Report"
+        requires_record: false
+        inputVariables:
+          - {name: email, label: "Email the report to (optional)", formType: text}
+          - {name: raise_alert, label: "Raise an alert on findings (yes/no, default yes)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          email: "{{ (vars.input.params.email or '') | trim }}"
+          raise_alert: "{{ (vars.input.params.raise_alert or 'yes') | lower | trim != 'no' }}"
+        next: List Devices
+
+      - name: List Devices
+        type: connector
+        connector: fortigate-cloud
+        operation: get_devices
+        params:
+          limit: "100"
+        ignore_errors: true
+        next: Split Fleet
+
+      - name: Split Fleet
+        type: set_variable
+        vars:
+          devices: "{{ (vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or [] }}"
+          reachable: "{{ (((vars.steps.List_Devices.data.results if vars.steps.List_Devices.data is mapping and vars.steps.List_Devices.data.results is defined else vars.steps.List_Devices.data) or []) | selectattr('tunnelAlive', 'equalto', true) | map(attribute='sn') | list) }}"
+        next: Backup On Each
+
+      - name: Backup On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: get_auto_backup_setting
+        params:
+          sn: "{{ vars.item }}"
+        for_each:
+          item: "{{ vars.reachable }}"
+        ignore_errors: true
+        next: Policies On Each
+
+      - name: Policies On Each
+        type: connector
+        connector: fortigate-cloud
+        operation: list_firewall_policies
+        params:
+          sn: "{{ vars.item }}"
+        for_each:
+          item: "{{ vars.reachable }}"
+        ignore_errors: true
+        next: Score Fleet
+
+      - name: Score Fleet
+        type: set_variable
+        vars:
+          report: |
+            {%- set norm = namespace(b=[], p=[]) -%}
+            {%- set rb = vars.steps.Backup_On_Each if vars.steps.Backup_On_Each is defined else [] -%}
+            {%- set rp = vars.steps.Policies_On_Each if vars.steps.Policies_On_Each is defined else [] -%}
+            {%- set rb = rb if (rb is sequence and rb is not string and rb is not mapping) else [rb] -%}
+            {%- set rp = rp if (rp is sequence and rp is not string and rp is not mapping) else [rp] -%}
+            {%- set ns = namespace(offline=[], nobackup=[], unread=[], permissive=[], versions={}) -%}
+            {%- for d in vars.devices -%}
+              {%- if not d.tunnelAlive -%}{%- set ns.offline = ns.offline + [d.sn] -%}{%- endif -%}
+              {%- set v = d.firmwareVersion or 'unknown' -%}
+              {%- set _ = ns.versions.update({v: (ns.versions.get(v, []) + [d.sn])}) -%}
+            {%- endfor -%}
+            {%- for sn in vars.reachable -%}
+              {%- set b = rb[loop.index0] if rb | length > loop.index0 else none -%}
+              {%- set bd = (b.data if b is mapping and b.data is defined else b) -%}
+              {%- if bd is mapping and bd.enable is defined -%}{%- if not bd.enable -%}{%- set ns.nobackup = ns.nobackup + [sn] -%}{%- endif -%}{%- else -%}{%- set ns.unread = ns.unread + [sn] -%}{%- endif -%}
+              {%- set p = rp[loop.index0] if rp | length > loop.index0 else none -%}
+              {%- set pd = (p.data if p is mapping and p.data is defined else p) -%}
+              {%- set pols = (pd.results if pd is mapping and pd.results is defined else []) -%}
+              {%- for pol in pols -%}
+                {%- set src = pol.srcaddr | map(attribute='name') | list -%}{%- set dst = pol.dstaddr | map(attribute='name') | list -%}{%- set svc = pol.service | map(attribute='name') | list -%}
+                {%- if pol.action == 'accept' and pol.status != 'disable' and 'all' in src and 'all' in dst and ('ALL' in svc or 'ALL' in svc|map('upper')|list) -%}{%- set ns.permissive = ns.permissive + [sn ~ ' policy ' ~ pol.policyid ~ (' (' ~ pol.name ~ ')' if pol.name else '')] -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+            {%- set findings = ns.offline | length + ns.nobackup | length + ns.permissive | length + ns.unread | length + (1 if ns.versions | length > 1 else 0) -%}
+            FortiGate Cloud fleet compliance: {{ vars.devices | length }} device(s), {{ vars.reachable | length }} reachable, {{ findings }} finding(s).
+            - Offline in FortiGate Cloud: {{ ns.offline | join(', ') if ns.offline else 'none' }}
+            - Config auto backup OFF: {{ ns.nobackup | join(', ') if ns.nobackup else 'none' }}
+            - Could not read backup setting: {{ ns.unread | join(', ') if ns.unread else 'none' }}
+            - Any-to-any ALL-service accept policies: {{ ns.permissive | join('; ') if ns.permissive else 'none' }}
+            - FortiOS versions: {% for v, sns in ns.versions.items() %}{{ v }} ({{ sns | length }}){{ ', ' if not loop.last }}{% endfor %}{{ ' - MIXED' if ns.versions | length > 1 else '' }}
+        next: Count Findings
+
+      - name: Count Findings
+        type: set_variable
+        vars:
+          has_findings: "{{ ', 0 finding(s).' not in vars.report }}"
+        next: Raise
+
+      - name: Raise
+        type: decision
+        conditions:
+          - display: findings and alerts on
+            when: "{{ vars.has_findings and vars.raise_alert }}"
+            next: Create Alert
+        default: Want Email
+
+      - name: Create Alert
+        type: create_record
+        module: alerts
+        fields:
+          name: "FortiGate Cloud fleet compliance drift"
+          description: "{{ vars.report | replace('\n', '<br>') }}"
+          severity: Medium
+          source: "FortiGate Cloud"
+        ignore_errors: true
+        next: Want Email
+
+      - name: Want Email
+        type: decision
+        conditions:
+          - display: recipient given
+            when: "{{ vars.email | length > 0 }}"
+            next: Email Report
+        default: Done
+
+      - name: Email Report
+        type: send_email
+        to:
+          - "{{ vars.email }}"
+        subject: "FortiGate Cloud fleet compliance report"
+        body: "{{ vars.report | replace('\n', '<br>') }}"
+        ignore_errors: true
+        next: Done
+
+      - name: Done
+        type: set_variable
+        vars:
+          summary: "{{ vars.report }}"
         next: End
 
       - name: End
