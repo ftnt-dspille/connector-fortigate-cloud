@@ -17,6 +17,13 @@
   read-back and duplicate guard), Schedule or Remove a Device Report, Add a FortiGate to FortiGate Cloud,
   and Where Is This IP on the FortiGate (route, ARP, sessions, banned; read-only). Every connector
   operation is now used by at least one sample playbook.
+- **Update Auto Backup Setting** no longer fails with HTTP 500 when only some fields are given: FortiGate
+  Cloud rejects a body without backupOption, alert and alertLang, so the connector now fills them the way
+  the console does (current interval, alerts off, en_US). The backup playbooks now turn auto backup on.
+- **Schedule or Remove a Device Report** picks the report by name from the built-in FortiGate Cloud
+  reports (the API cannot list report configurations); a custom report still takes its id.
+- Every sample playbook decision now renders a strict true or false, so a value that renders empty no
+  longer fails the run.
 - **Run CLI Script**: when FortiGate Cloud stores a run but fails to start it (HTTP 500), the error now names
   the runs it left Scheduled so they can be cancelled in the console.
 

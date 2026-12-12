@@ -327,6 +327,22 @@ def test_auto_backup_setting_urls_and_body(ops, config, calls):
     }
 
 
+def test_auto_backup_partial_update_sends_the_full_body(ops, config, calls, rest_mod, monkeypatch):
+    """FortiGate Cloud answers 500 to a body without backupOption, alert and alertLang; a
+    partial update keeps the current interval and fills the rest the way the console does."""
+    def fake_request(method=None, url=None, **kw):
+        calls.append({'method': method, 'url': url, **kw})
+        return FakeResponse(payload={'enable': False, 'backupOption': 'PERWEEK'} if method == 'GET' else {})
+
+    monkeypatch.setattr(rest_mod.requests, 'request', fake_request)
+    ops.operations['update_auto_backup_setting'](config, {'sn': 'FGT1', 'enable': True})
+    get_call, put_call = api_calls(calls)
+    assert get_call['method'] == 'GET'
+    assert put_call['json'] == {
+        'enable': True, 'backupOption': 'PERWEEK', 'alert': False, 'alertLang': 'en_US', 'alertEmails': '',
+    }
+
+
 # --- FortiOS proxy --------------------------------------------------------
 
 def test_fos_api_call_builds_proxy_url(ops, config, calls):

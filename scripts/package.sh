@@ -15,7 +15,7 @@ VERSION=$(python3 -c "import json;print(json.load(open('fortigate-cloud/info.jso
 FILENAME="${NAME}-${VERSION//./_}.tgz"
 OUT="dist/${FILENAME}"
 
-EXCLUDE='^(\.git/|\.gitignore$|dist/|scripts/|tests/|\.venv/|README\.md$|release_notes\.md$|devices_snapshot\.json$|\.env.*$|fortigate_cloud$|__pycache__/|.*\.pyc$|\.DS_Store$|\.pytest_cache/|\.mypy_cache/|\.ruff_cache/)'
+EXCLUDE='^(docs/|\.git/|\.gitignore$|dist/|scripts/|tests/|\.venv/|README\.md$|release_notes\.md$|devices_snapshot\.json$|\.env.*$|fortigate_cloud$|__pycache__/|.*\.pyc$|\.DS_Store$|\.pytest_cache/|\.mypy_cache/|\.ruff_cache/)'
 
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && [ -n "$(git ls-files)" ]; then
     mapfile -t FILES < <(git ls-files | grep -Ev "$EXCLUDE")
