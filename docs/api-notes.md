@@ -108,8 +108,8 @@ console's own configs call.
 ## Report schedules: the add reply has no id
 
 `POST /devices/<sn>/reportschedules` with `{"configOid":<id>,"scheduleType":"daily|weekly|monthly","emailFlag":false}`
-answers with a `location` header URL ending in the new schedule's id, and no `oid` in the body. Take the
-id from the end of `location`. A schedule the connector adds shows in the console's Scheduled Reports
+answers with a JSON body `{"location": "<url>"}` whose URL ends in the new schedule's id; there is no
+`oid`. Take the id from the end of `location`. A schedule the connector adds shows in the console's Scheduled Reports
 list exactly as set (report, interval, device, vdom `root`).
 
 ## FortiOS proxy paths that work
