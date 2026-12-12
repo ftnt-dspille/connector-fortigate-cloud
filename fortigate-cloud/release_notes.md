@@ -12,6 +12,11 @@
     ServiceNow change, waits for approval, turns config auto backup on and records the read-back.
   - Audit: Fleet Compliance Drift Report - offline devices, auto backup off, any-to-any accept policies and
     mixed FortiOS versions across the fleet; raises one alert and emails the report.
+- **Job playbooks** so no one has to chain operations: Run CLI Commands and Get Output (temporary script,
+  run, output, cleanup), Script Run History and Output, Create or Delete a Firewall Address (with
+  read-back and duplicate guard), Schedule or Remove a Device Report, Add a FortiGate to FortiGate Cloud,
+  and Where Is This IP on the FortiGate (route, ARP, sessions, banned; read-only). Every connector
+  operation is now used by at least one sample playbook.
 - **Run CLI Script**: when FortiGate Cloud stores a run but fails to start it (HTTP 500), the error now names
   the runs it left Scheduled so they can be cancelled in the console.
 
