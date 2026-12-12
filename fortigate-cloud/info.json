@@ -1,7 +1,7 @@
 {
   "name": "fortigate-cloud",
   "label": "FortiGate Cloud",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "FortiGate Cloud is a cloud-based management platform for FortiGate devices. This connector facilitates automated operations to retrieve and add devices provisioned to FortiGate Cloud, manage their configuration backup and report schedules, proxy FortiOS API calls to a managed FortiGate through FortiGate Cloud, and run curated FortiOS proxy operations on a managed FortiGate, including blocking and unblocking IP addresses, and to store and run CLI scripts on managed FortiGates and read their output.",
   "publisher": "Fortinet CSE",
   "cs_approved": false,

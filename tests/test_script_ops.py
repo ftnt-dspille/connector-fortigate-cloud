@@ -218,3 +218,16 @@ def test_list_firmware_upgrades(ops, config, router):  # noqa: F811
     assert ops.operations['list_firmware_upgrades'](config, {'folder': 0}) == []
     call = api_calls(router)[0]
     assert call['url'] == BASE + '/upgrade' and call['params'] == {'folder': 0}
+
+
+def test_run_script_500_names_the_runs_it_left_scheduled(ops, config, router, clock):  # noqa: F811
+    # Live: FortiGate Cloud can store a run, fail to start it and answer 500; the run then sits
+    # "Scheduled" forever. The error must name it so the analyst can cancel it in the console.
+    router.add('GET', '/scripts', FakeResponse(payload=[script(42, 'probe')]))
+    router.add('GET', '/tasks/script', FakeResponse(payload=[task(1)]),
+               FakeResponse(payload=[task(1), task(7, status='SCHEDULED')]))
+    router.add('POST', '/tasks/script/schedule',
+               FakeResponse(payload=None, text='<html>500</html>', status=500, content_type='text/html'))
+    with pytest.raises(Exception) as err:
+        ops.operations['run_script'](config, {'oid': 42, 'sns': SN})
+    assert 'failed to start it' in str(err.value) and 'run(s) 7' in str(err.value)

@@ -1,3 +1,20 @@
+#### 1.4.2
+
+##### What's Changed
+
+- **Cross-product use-case playbooks** in "Sample - FortiGate Cloud - 1.4.2":
+  - Respond: Enrich Alert IP and Contain Across Fleet - scores the alert's IP with FortiGuard IOC and
+    VirusTotal; when malicious, quarantines it for a set time on every FortiGate with a live cloud tunnel,
+    reads each banned list back and comments the verdict and per-device result on the alert.
+  - Respond: Isolate Endpoint and Quarantine on FortiGate - isolates the host in FortiEDR and quarantines its
+    IP on the FortiGates, then reads both back. Release: Unisolate Endpoint and Lift Quarantine undoes both.
+  - Change: Backup and Firmware Readiness with Change Approval - gathers readiness evidence, opens a
+    ServiceNow change, waits for approval, turns config auto backup on and records the read-back.
+  - Audit: Fleet Compliance Drift Report - offline devices, auto backup off, any-to-any accept policies and
+    mixed FortiOS versions across the fleet; raises one alert and emails the report.
+- **Run CLI Script**: when FortiGate Cloud stores a run but fails to start it (HTTP 500), the error now names
+  the runs it left Scheduled so they can be cancelled in the console.
+
 #### 1.4.1
 
 ##### What's Changed

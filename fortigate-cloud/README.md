@@ -111,6 +111,31 @@ misleading:
   and Unblock IP refuses to delete the address object while a policy it did
   not create still references it.
 
+## Use-case playbooks
+
+The connector ships the collection "Sample - FortiGate Cloud - <version>". The single-product playbooks
+(contain, release, backup, triage, fleet audit, diagnose) need only this connector. The cross-product
+ones tie FortiGate Cloud to the rest of the security stack:
+
+| Playbook | Also uses | What it proves before it reports |
+|---|---|---|
+| Respond: Enrich Alert IP and Contain Across Fleet | FortiGuard IOC, VirusTotal | each FortiGate's banned list contains the IP |
+| Respond: Isolate Endpoint and Quarantine on FortiGate | FortiEDR | collector state (or pending isolation) and each banned list |
+| Release: Unisolate Endpoint and Lift Quarantine | FortiEDR | collector released and the IP gone from each banned list |
+| Change: Backup and Firmware Readiness with Change Approval | ServiceNow (optional), manual approval | auto backup read back after the change |
+| Audit: Fleet Compliance Drift Report | SMTP (optional) | read-only; raises one alert listing the findings |
+
+Things the playbooks handle because the APIs behave this way:
+
+- Only devices with a live tunnel **and** `licenseType: PAID` accept changes. A `BASIC` device answers
+  writes with 403 `permission_deny`, so the action playbooks skip it and name it in the summary.
+- A looped connector step stops at its first failing item, which is why targets are filtered up front.
+- FortiEDR `isolate_collector` answers success even when nothing is isolated. Isolation shows in `state`
+  for an online collector and in `stateAdditionalInfo` for an offline one; an online Linux server collector
+  was seen to accept the call and stay `Running`. The playbooks read the collector back and say which it is.
+- Config auto backup writes and CLI script runs answer HTTP 500 on accounts without the FortiManagement
+  Cloud entitlement; the change playbook then reports "not confirmed - do not proceed".
+
 ## Tests
 
 ```bash

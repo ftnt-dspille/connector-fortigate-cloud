@@ -148,11 +148,28 @@ def run_script(config: Config, params: Config) -> dict[str, Any]:
     name = p.script_name or _script_name(fgc, p.oid)
     known = {task.oid for task in _list_tasks(fgc)}
 
-    raw = fgc.make_request(
-        endpoint="/tasks/script/schedule",
-        method="POST",
-        json_data={"sns": p.sns, "immediate": True, "targetScript": {"oid": p.oid, "name": name}},
-    )
+    try:
+        raw = fgc.make_request(
+            endpoint="/tasks/script/schedule",
+            method="POST",
+            json_data={"sns": p.sns, "immediate": True, "targetScript": {"oid": p.oid, "name": name}},
+        )
+    except ConnectorError as err:
+        if "HTTP 500" not in str(err):
+            raise
+        # FortiGate Cloud can store the run and then fail to start it, answering 500: the run is left
+        # "Scheduled" and never executes. Name those runs so the analyst can cancel them in the console.
+        orphans = [
+            t.oid for t in _list_tasks(fgc)
+            if t.oid not in known and t.scriptName == name and (t.taskStatus or "").upper() == "SCHEDULED"
+        ]
+        msg = "FortiGate Cloud accepted the run of script '{0}' but failed to start it (HTTP 500).".format(
+            name
+        )
+        if orphans:
+            msg += (" It left run(s) {0} stuck as Scheduled; cancel them in FortiGate Cloud under"
+                    " CLI Scripts > Script Tasks.").format(", ".join(str(o) for o in orphans))
+        raise ConnectorError(msg)
     reply = parse_reply(ScheduleReply, raw, "the script schedule reply")
 
     finished: dict[str, ScriptTask] = {}
