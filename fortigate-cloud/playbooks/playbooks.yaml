@@ -95,8 +95,8 @@ playbooks:
         vars:
           summary: |
             {%- set b = vars.steps.Block_IP.data -%}
-            {%- set readback = vars.steps.Verify_Policies.data is defined and vars.steps.Verify_Policies.data is not none -%}
-            {%- set names = (vars.steps.Verify_Policies.data | map(attribute='name') | list) if readback else [] -%}
+            {%- set readback = vars.steps.Verify_Policies.data is defined and vars.steps.Verify_Policies.data is mapping and vars.steps.Verify_Policies.data.results is defined -%}
+            {%- set names = (vars.steps.Verify_Policies.data.results | map(attribute='name') | list) if readback else [] -%}
             {%- set created = b.policies | selectattr('created') | map(attribute='name') | list -%}
             IP {{ vars.ip }} blocked on FortiGate {{ vars.sn }}.
             Address object: {{ b.address.name }} ({{ 'reused' if b.address.reused else 'created' }}).
@@ -517,7 +517,7 @@ playbooks:
             Triage of {{ vars.sn }}.
             Cloud record: {{ 'found' if vars.steps.Get_Device.data is defined and vars.steps.Get_Device.data is not none else 'NOT found in this account or region' }}.
             System status through the tunnel: {{ 'answered' if vars.steps.Get_Status.data is defined and vars.steps.Get_Status.data is not none else 'no answer (tunnel down or device not entitled)' }}.
-            Firewall policies read back: {{ (vars.steps.List_Policies.data | length) if vars.steps.List_Policies.data is defined and vars.steps.List_Policies.data is not none else 'could not read' }}.
+            Firewall policies read back: {{ (vars.steps.List_Policies.data.results | length) if vars.steps.List_Policies.data is defined and vars.steps.List_Policies.data is mapping and vars.steps.List_Policies.data.results is defined else 'could not read' }}.
         next: End
 
       - name: End

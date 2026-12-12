@@ -14,12 +14,14 @@ at the end; the backup setting is reverted to the value it had before the run.
 
 Usage:
     python tests/live/use_cases_e2e.py --fsr-alias <pyfsr registry alias> \
-        [--config "Lab FortiGate Cloud (US)"] [--only "Triage: Device Status and Policies,..."]
+        [--config "Lab FortiGate Cloud (US)"] [--sn <serial>] \\
+        [--only "Triage: Device Status and Policies,..."]
 
 The device is used as-is: with the tunnel up the block, quarantine and backup cases take the
 positive path; with the tunnel down they prove the error branches.
 """
 import argparse
+import os
 import sys
 import time
 import warnings
@@ -133,12 +135,20 @@ def c_quarantine(c):
 
 
 def c_release(c):
+    # The quarantine case runs first, so the IP is normally banned here: read it rather than assume.
+    banned = c.tunnel_up and TEST_IP in str(c.op("list_banned_ips", sn=c.sn))
     r, s = c.run("Release: Clear False Positive IP", sn=c.sn, ip=TEST_IP)
     t = text_of(s)
     if c.tunnel_up:
-        check("nothing to lift" in t, f"IP not banned, expected no quarantine lift: {t[:300]}")
+        if banned:
+            check("quarantine lifted" in t, f"IP was banned, expected the lift: {t[:300]}")
+        else:
+            check("nothing to lift" in t, f"IP not banned, expected no quarantine lift: {t[:300]}")
         check("no longer on the banned list" in t, f"verification: {t[:300]}")
-        return "IP not banned: nothing lifted, banned list re-read clear"
+        gone = TEST_IP not in str(c.op("list_banned_ips", sn=c.sn))
+        check(gone, "IP still on the device's banned list after the release")
+        done = "quarantine lifted" if banned else "IP not banned: nothing lifted"
+        return done + ", banned list re-read clear"
     run_ok_or_expected_error(r, s, "Read Banned List")
     check("Nothing changed" in t, f"tunnel down, expected unreadable branch: {t[:300]}")
     return "tunnel down: banned list unreadable, nothing changed"
@@ -219,6 +229,7 @@ def main():
     p.add_argument("--fsr-alias", required=True)
     p.add_argument("--config", default="Lab FortiGate Cloud (US)")
     p.add_argument("--only")
+    p.add_argument("--sn", help="FortiGate serial to test (default: $FGC_TEST_SN, else the first)")
     p.add_argument("--timeout", type=int, default=240)
     a = p.parse_args()
     fsr = InstanceRegistry.load().client(a.fsr_alias)
@@ -231,8 +242,12 @@ def main():
     c.uuids = {w["name"]: w["uuid"] for w in wfs["hydra:member"]}
     devs = c.op("get_devices") or []
     check(devs, "no FortiGate in the FortiGate Cloud account")
-    c.sn = devs[0]["sn"]
-    c.tunnel_up = bool(devs[0].get("tunnelAlive"))
+    # An account can hold devices the API user may read but not change: name the one to test.
+    want = a.sn or os.environ.get("FGC_TEST_SN")
+    dev = next((d for d in devs if d.get("sn") == want), None) if want else devs[0]
+    check(dev, f"device {want} is not in the FortiGate Cloud account")
+    c.sn = dev["sn"]
+    c.tunnel_up = bool(dev.get("tunnelAlive"))
     bk = c.op("get_auto_backup_setting", sn=c.sn)
     c.backup_was_on = bool(bk and bk.get("enable"))
     print(

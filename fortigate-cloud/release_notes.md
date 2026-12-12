@@ -2,6 +2,7 @@
 
 ##### What's Changed
 
+- Contain: Block IP and Triage read the policy names and count from the policy list's `results`. Block had reported a confirmed block as not found, and Triage counted the reply's fields as policies.
 - **Cross-product use-case playbooks** in "Sample - FortiGate Cloud - 1.4.2":
   - Respond: Enrich Alert IP and Contain Across Fleet - scores the alert's IP with FortiGuard IOC and
     VirusTotal; when malicious, quarantines it for a set time on every FortiGate with a live cloud tunnel,
