@@ -106,17 +106,25 @@ def get_auto_backup_setting(config: dict[str, Any], params: dict[str, Any]) -> A
 
 
 def update_auto_backup_setting(config: dict[str, Any], params: dict[str, Any]) -> Any:
+    """FortiGate Cloud answers HTTP 500 unless the body carries enable, backupOption, alert and
+    alertLang together (its console always sends all of them). Values left out are filled the
+    way the console fills them: the device's current enable state and interval, alerts off,
+    alert language en_US."""
     p = parse_params(UpdateAutoBackupParams, params)
-    data = _body([
-        ("enable", p.enable),
-        ("backupOption", p.backup_option),
-        ("alert", p.alert),
-        ("alertLang", p.alert_lang),
-        ("alertEmails", p.alert_emails),
-    ])
-    return _client(config).make_request(
-        endpoint="/devices/{0}/configbackups/setting".format(p.sn), method="PUT", json_data=data
-    )
+    fgc = _client(config)
+    endpoint = "/devices/{0}/configbackups/setting".format(p.sn)
+    current: dict[str, Any] = {}
+    if p.enable is None or not p.backup_option:
+        reply = fgc.make_request(endpoint=endpoint, method="GET")
+        current = reply if isinstance(reply, dict) else {}
+    data = {
+        "enable": p.enable if p.enable is not None else bool(current.get("enable")),
+        "backupOption": p.backup_option or current.get("backupOption") or "PERDAY",
+        "alert": p.alert if p.alert is not None else False,
+        "alertLang": p.alert_lang or "en_US",
+        "alertEmails": p.alert_emails or "",
+    }
+    return fgc.make_request(endpoint=endpoint, method="PUT", json_data=data)
 
 
 def list_firmware_upgrades(config: dict[str, Any], params: dict[str, Any]) -> Any:

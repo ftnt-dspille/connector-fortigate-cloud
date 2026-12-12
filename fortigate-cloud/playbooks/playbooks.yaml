@@ -57,7 +57,7 @@ playbooks:
         type: decision
         conditions:
           - display: device found
-            when: "{{ vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data is not none }}"
+            when: "{{ (vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data is not none) | default('', true) | string | length > 0 }}"
             next: Block IP
         default: Report Unreachable
 
@@ -77,7 +77,7 @@ playbooks:
         type: decision
         conditions:
           - display: block returned
-            when: "{{ vars.steps.Block_IP.data is defined and vars.steps.Block_IP.data is not none }}"
+            when: "{{ (vars.steps.Block_IP.data is defined and vars.steps.Block_IP.data is not none) | default('', true) | string | length > 0 }}"
             next: Verify Policies
         default: Report Block Failed
 
@@ -157,7 +157,7 @@ playbooks:
         type: decision
         conditions:
           - display: quarantine returned
-            when: "{{ vars.steps.Quarantine.data is defined and vars.steps.Quarantine.data is not none }}"
+            when: "{{ (vars.steps.Quarantine.data is defined and vars.steps.Quarantine.data is not none) | default('', true) | string | length > 0 }}"
             next: Verify Banned List
         default: Report Quarantine Failed
 
@@ -231,7 +231,7 @@ playbooks:
         type: decision
         conditions:
           - display: banned list read
-            when: "{{ vars.steps.Read_Banned_List.data is defined and vars.steps.Read_Banned_List.data is not none }}"
+            when: "{{ (vars.steps.Read_Banned_List.data is defined and vars.steps.Read_Banned_List.data is not none) | default('', true) | string | length > 0 }}"
             next: Is Banned
         default: Report Unreadable
 
@@ -239,7 +239,7 @@ playbooks:
         type: decision
         conditions:
           - display: listed as banned
-            when: "{{ vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list) }}"
+            when: "{{ (vars.ip in (vars.steps.Read_Banned_List.data.banned | map(attribute='ip_address') | list)) | default('', true) | string | length > 0 }}"
             next: Lift Quarantine
         default: Remove Block Policy
 
@@ -331,7 +331,7 @@ playbooks:
         type: decision
         conditions:
           - display: setting read
-            when: "{{ vars.steps.Read_Setting.data is defined and vars.steps.Read_Setting.data is not none }}"
+            when: "{{ (vars.steps.Read_Setting.data is defined and vars.steps.Read_Setting.data is not none) | default('', true) | string | length > 0 }}"
             next: Is Enabled
         default: Report Unreadable
 
@@ -339,7 +339,7 @@ playbooks:
         type: decision
         conditions:
           - display: already enabled
-            when: "{{ vars.steps.Read_Setting.data.enable is defined and vars.steps.Read_Setting.data.enable == true }}"
+            when: "{{ (vars.steps.Read_Setting.data.enable is defined and vars.steps.Read_Setting.data.enable == true) | default('', true) | string | length > 0 }}"
             next: Summarize Already Enforced
         default: Enable Backup
 
@@ -421,7 +421,7 @@ playbooks:
         type: decision
         conditions:
           - display: devices found
-            when: "{{ vars.devices | length > 0 }}"
+            when: "{{ (vars.devices | length > 0) | default('', true) | string | length > 0 }}"
             next: Read Each Backup Setting
         default: Summarize Fleet
 
@@ -555,7 +555,7 @@ playbooks:
         type: decision
         conditions:
           - display: script list read
-            when: "{{ vars.steps.List_Scripts.data is defined and vars.steps.List_Scripts.data is not none }}"
+            when: "{{ (vars.steps.List_Scripts.data is defined and vars.steps.List_Scripts.data is not none) | default('', true) | string | length > 0 }}"
             next: Find Script
         default: Report Unreadable
 
@@ -563,7 +563,7 @@ playbooks:
         type: decision
         conditions:
           - display: script stored
-            when: "{{ (vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | list | length) > 0 }}"
+            when: "{{ ((vars.steps.List_Scripts.data | selectattr('name', 'equalto', vars.script_name) | list | length) > 0) | default('', true) | string | length > 0 }}"
             next: Run Script
         default: Report Missing Script
 
@@ -647,7 +647,7 @@ playbooks:
         type: decision
         conditions:
           - display: ip present
-            when: "{{ vars.ip | length > 0 }}"
+            when: "{{ (vars.ip | length > 0) | default('', true) | string | length > 0 }}"
             next: FortiGuard Lookup
         default: Report No IP
 
@@ -681,7 +681,7 @@ playbooks:
         type: decision
         conditions:
           - display: malicious
-            when: "{{ (vars.fg_score | int) >= (vars.fg_threshold | int) or (vars.vt_malicious | int) >= (vars.vt_threshold | int) }}"
+            when: "{{ ((vars.fg_score | int) >= (vars.fg_threshold | int) or (vars.vt_malicious | int) >= (vars.vt_threshold | int)) | default('', true) | string | length > 0 }}"
             next: List Devices
         default: Report Benign
 
@@ -706,7 +706,7 @@ playbooks:
         type: decision
         conditions:
           - display: reachable devices
-            when: "{{ vars.targets | length > 0 }}"
+            when: "{{ (vars.targets | length > 0) | default('', true) | string | length > 0 }}"
             next: Quarantine On Each
         default: Report No Targets
 
@@ -823,7 +823,7 @@ playbooks:
         type: decision
         conditions:
           - display: one collector
-            when: "{{ vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0 }}"
+            when: "{{ (vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0) | default('', true) | string | length > 0 }}"
             next: Endpoint Facts
         default: Report No Endpoint
 
@@ -863,7 +863,7 @@ playbooks:
         type: decision
         conditions:
           - display: devices
-            when: "{{ vars.targets | length > 0 }}"
+            when: "{{ (vars.targets | length > 0) | default('', true) | string | length > 0 }}"
             next: Quarantine On Each
         default: Verify Endpoint
 
@@ -975,7 +975,7 @@ playbooks:
         type: decision
         conditions:
           - display: found
-            when: "{{ vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0 }}"
+            when: "{{ (vars.host | length > 0 and vars.steps.Find_Endpoint.data is defined and vars.steps.Find_Endpoint.data and vars.steps.Find_Endpoint.data | selectattr('name', 'equalto', vars.host) | list | length > 0) | default('', true) | string | length > 0 }}"
             next: Endpoint Facts
         default: Report No Endpoint
 
@@ -1014,7 +1014,7 @@ playbooks:
         type: decision
         conditions:
           - display: devices
-            when: "{{ vars.targets | length > 0 }}"
+            when: "{{ (vars.targets | length > 0) | default('', true) | string | length > 0 }}"
             next: Lift On Each
         default: Verify Endpoint
 
@@ -1126,7 +1126,7 @@ playbooks:
         type: decision
         conditions:
           - display: found
-            when: "{{ vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data and vars.steps.Check_Device.data.sn is defined }}"
+            when: "{{ (vars.steps.Check_Device.data is defined and vars.steps.Check_Device.data and vars.steps.Check_Device.data.sn is defined) | default('', true) | string | length > 0 }}"
             next: System Status
         default: Report Unknown Device
 
@@ -1169,7 +1169,7 @@ playbooks:
         type: decision
         conditions:
           - display: open change
-            when: "{{ vars.open_change }}"
+            when: "{{ (vars.open_change) | default('', true) | string | length > 0 }}"
             next: Open Change
         default: Approve
 
@@ -1228,7 +1228,7 @@ playbooks:
         type: decision
         conditions:
           - display: change exists
-            when: "{{ vars.steps.Open_Change is defined and vars.steps.Open_Change.data is defined and vars.steps.Open_Change.data and vars.steps.Open_Change.data.result is defined }}"
+            when: "{{ (vars.steps.Open_Change is defined and vars.steps.Open_Change.data is defined and vars.steps.Open_Change.data and vars.steps.Open_Change.data.result is defined) | default('', true) | string | length > 0 }}"
             next: Update Change
         default: End
 
@@ -1364,7 +1364,7 @@ playbooks:
         type: decision
         conditions:
           - display: findings and alerts on
-            when: "{{ vars.has_findings and vars.raise_alert }}"
+            when: "{{ (vars.has_findings and vars.raise_alert) | default('', true) | string | length > 0 }}"
             next: Create Alert
         default: Want Email
 
@@ -1383,7 +1383,7 @@ playbooks:
         type: decision
         conditions:
           - display: recipient given
-            when: "{{ vars.email | length > 0 }}"
+            when: "{{ (vars.email | length > 0) | default('', true) | string | length > 0 }}"
             next: Email Report
         default: Done
 
@@ -1437,7 +1437,7 @@ playbooks:
         type: decision
         conditions:
           - display: commands and devices given
-            when: "{{ vars.sns | length > 0 and vars.commands | length > 0 }}"
+            when: "{{ (vars.sns | length > 0 and vars.commands | length > 0) | default('', true) | string | length > 0 }}"
             next: Create Script
         default: Report Missing Input
 
@@ -1456,7 +1456,7 @@ playbooks:
         type: decision
         conditions:
           - display: created
-            when: "{{ vars.steps.Create_Script.data is defined and vars.steps.Create_Script.data and vars.steps.Create_Script.data.oid is defined }}"
+            when: "{{ (vars.steps.Create_Script.data is defined and vars.steps.Create_Script.data and vars.steps.Create_Script.data.oid is defined) | default('', true) | string | length > 0 }}"
             next: Run Script
         default: Report Create Failed
 
@@ -1554,7 +1554,7 @@ playbooks:
         type: decision
         conditions:
           - display: runs found
-            when: "{{ vars.runs | length > 0 }}"
+            when: "{{ (vars.runs | length > 0) | default('', true) | string | length > 0 }}"
             next: Read Output
         default: Report No Runs
 
@@ -1642,19 +1642,19 @@ playbooks:
         type: decision
         conditions:
           - display: device unreadable
-            when: "{{ not vars.readable }}"
+            when: "{{ (not vars.readable) | default('', true) | string | length > 0 }}"
             next: Report Unreadable
           - display: create new
-            when: "{{ vars.action == 'create' and not vars.existed }}"
+            when: "{{ (vars.action == 'create' and not vars.existed) | default('', true) | string | length > 0 }}"
             next: Create Address
           - display: create existing
-            when: "{{ vars.action == 'create' and vars.existed }}"
+            when: "{{ (vars.action == 'create' and vars.existed) | default('', true) | string | length > 0 }}"
             next: Report Exists
           - display: delete existing
-            when: "{{ vars.action == 'delete' and vars.existed }}"
+            when: "{{ (vars.action == 'delete' and vars.existed) | default('', true) | string | length > 0 }}"
             next: Delete Address
           - display: delete missing
-            when: "{{ vars.action == 'delete' }}"
+            when: "{{ (vars.action == 'delete') | default('', true) | string | length > 0 }}"
             next: Report Absent
         default: Report Bad Action
 
@@ -1728,7 +1728,8 @@ playbooks:
         type: end
 
   - name: "Reporting: Schedule or Remove a Device Report"
-    description: "Problem: a FortiGate's emailed report schedules live in FortiGate Cloud and are hard to audit or change in bulk. Give a serial number and an action: list shows every report schedule on the device with its details; add creates or updates a schedule for a report configuration (its id is shown on the report in FortiGate Cloud) and reads it back; remove deletes a schedule by id and confirms it is gone."
+    description: "Problem: a FortiGate's emailed report schedules live in FortiGate Cloud and are hard to audit or change in bulk. Give a serial number and an action: list shows every report schedule on the device with its details; add schedules one of the built-in FortiGate Cloud reports (picked by name; a custom report takes its configuration id) and reads it back; remove deletes a schedule by id and confirms it is gone."
+    parameters: [sn, action, report, config_oid, schedule_type, email, oid]
     tag: "#FortiGate Cloud"
     steps:
       - name: Start
@@ -1736,13 +1737,14 @@ playbooks:
         module: alerts
         button_label: "Reporting: Schedule or Remove a Device Report"
         requires_record: false
-        inputVariables:
-          - {name: sn, label: "FortiGate serial number", formType: text}
-          - {name: action, label: "list, add or remove (default list)", formType: text}
-          - {name: config_oid, label: "Report configuration id (add)", formType: text}
-          - {name: schedule_type, label: "daily, weekly or monthly (add)", formType: text}
-          - {name: email, label: "Email the report to (add, optional)", formType: text}
-          - {name: oid, label: "Schedule id (remove)", formType: text}
+        inputs:
+          - {name: sn, label: "FortiGate serial number", kind: text}
+          - {name: action, label: "Action", kind: select, options: [list, add, remove], default: list}
+          - {name: report, label: "Report (add)", kind: select, options: ["360 Degree Activities Report", "Admin and System Events Report", "Application Risk and Control Report", "Bandwidth and Applications Report", "Cyber Threat Assessment Report", "Cyber-Bullying Indicators Report", "Detailed Application Usage and Risk", "DNS Report", "FSBP Report", "High Bandwidth Application Usage Report", "SaaS Application Usage Report", "Security Analysis Report", "Security Events and Incidents Summary Report", "Self-Harm and Risk Indicators Report", "Summary Report", "Threat Report", "Top 20 Categories and Applications (Bandwidth) Report", "Top 20 Categories and Applications (Session) Report", "Top 20 Category and Websites (Bandwidth) Report", "Top 20 Category and Websites Report", "Top 500 Sessions by Bandwidth Report", "User Detailed Browsing Report", "User Security Analysis Report", "User Top 500 Websites by Bandwidth Report", "User Top 500 Websites by Session Report", "VPN Report", "Web Activity Report", "What is New Weekly Report", "WIFI Report", "ZTNA Report", "Other (enter its id)"], default: "Summary Report", visible_when: {field: action, eq: add}}
+          - {name: config_oid, label: "Report configuration id (custom report)", kind: text, visible_when: {field: report, eq: "Other (enter its id)"}}
+          - {name: schedule_type, label: "Schedule (add)", kind: select, options: [daily, weekly, monthly], default: weekly, visible_when: {field: action, eq: add}}
+          - {name: email, label: "Email the report to (add, optional)", kind: email, visible_when: {field: action, eq: add}}
+          - {name: oid, label: "Schedule id (remove; run list to see ids)", kind: text, visible_when: {field: action, eq: remove}}
         next: Prepare
 
       - name: Prepare
@@ -1750,7 +1752,7 @@ playbooks:
         vars:
           sn: "{{ vars.input.params.sn | trim }}"
           action: "{{ (vars.input.params.action or 'list') | lower | trim }}"
-          config_oid: "{{ (vars.input.params.config_oid or '') | string | trim }}"
+          config_oid: "{{ ((vars.input.params.config_oid or '') | string | trim) or ({'360 Degree Activities Report': '2661498', 'Admin and System Events Report': '2661503', 'Application Risk and Control Report': '10110871', 'Bandwidth and Applications Report': '10110866', 'Cyber Threat Assessment Report': '2661496', 'Cyber-Bullying Indicators Report': '10110877', 'Detailed Application Usage and Risk': '10110869', 'DNS Report': '2661500', 'FSBP Report': '2661499', 'High Bandwidth Application Usage Report': '2661497', 'SaaS Application Usage Report': '10110868', 'Security Analysis Report': '10110872', 'Security Events and Incidents Summary Report': '10110875', 'Self-Harm and Risk Indicators Report': '10110878', 'Summary Report': '2661494', 'Threat Report': '10110873', 'Top 20 Categories and Applications (Bandwidth) Report': '10110863', 'Top 20 Categories and Applications (Session) Report': '10110864', 'Top 20 Category and Websites (Bandwidth) Report': '10110862', 'Top 20 Category and Websites Report': '10110861', 'Top 500 Sessions by Bandwidth Report': '10110865', 'User Detailed Browsing Report': '10110874', 'User Security Analysis Report': '10110867', 'User Top 500 Websites by Bandwidth Report': '10110860', 'User Top 500 Websites by Session Report': '10110870', 'VPN Report': '2661502', 'Web Activity Report': '2661495', 'What is New Weekly Report': '2661501', 'WIFI Report': '10110859', 'ZTNA Report': '10110879'}).get(vars.input.params.report or '', '') }}"
           schedule_type: "{{ vars.input.params.schedule_type or 'weekly' }}"
           email: "{{ (vars.input.params.email or '') | trim }}"
           oid: "{{ (vars.input.params.oid or '') | string | trim }}"
@@ -1769,16 +1771,16 @@ playbooks:
         type: decision
         conditions:
           - display: unreadable
-            when: "{{ not (vars.steps.List_Before.data is defined and vars.steps.List_Before.data and vars.steps.List_Before.data.data is defined) }}"
+            when: "{{ (not (vars.steps.List_Before.data is defined and vars.steps.List_Before.data and vars.steps.List_Before.data.data is defined)) | default('', true) | string | length > 0 }}"
             next: Report Unreadable
           - display: add
-            when: "{{ vars.action == 'add' and vars.config_oid | string | length > 0 }}"
+            when: "{{ (vars.action == 'add' and vars.config_oid | string | length > 0) | default('', true) | string | length > 0 }}"
             next: Add Schedule
           - display: remove existing
-            when: "{{ vars.action == 'remove' and vars.oid | string | length > 0 and (vars.steps.List_Before.data.data | selectattr('oid', 'equalto', vars.oid | int) | list | length > 0) }}"
+            when: "{{ (vars.action == 'remove' and vars.oid | string | length > 0 and (vars.steps.List_Before.data.data | selectattr('oid', 'equalto', vars.oid | int) | list | length > 0)) | default('', true) | string | length > 0 }}"
             next: Remove Schedule
           - display: remove unknown
-            when: "{{ vars.action == 'remove' }}"
+            when: "{{ (vars.action == 'remove') | default('', true) | string | length > 0 }}"
             next: Report No Schedule
         default: List Summary
 
@@ -1799,7 +1801,7 @@ playbooks:
         type: decision
         conditions:
           - display: id returned
-            when: "{{ vars.steps.Add_Schedule.data is defined and vars.steps.Add_Schedule.data and vars.steps.Add_Schedule.data.oid }}"
+            when: "{{ (vars.steps.Add_Schedule.data is defined and vars.steps.Add_Schedule.data and (vars.steps.Add_Schedule.data.oid or vars.steps.Add_Schedule.data.location)) | default('', true) | string | length > 0 }}"
             next: Read Back
         default: Report Add Failed
 
@@ -1809,14 +1811,14 @@ playbooks:
         operation: get_report_schedule
         params:
           sn: "{{ vars.sn }}"
-          oid: "{{ vars.steps.Add_Schedule.data.oid }}"
+          oid: "{{ (vars.steps.Add_Schedule.data.oid or (vars.steps.Add_Schedule.data.location or '').split('/')[-1]) | int }}"
         ignore_errors: true
         next: Add Summary
 
       - name: Add Summary
         type: set_variable
         vars:
-          summary: "{{ 'Report schedule ' ~ vars.steps.Add_Schedule.data.oid ~ ' CONFIRMED on ' ~ vars.sn ~ ': report ' ~ vars.steps.Read_Back.data.configOid ~ ', ' ~ vars.steps.Read_Back.data.scheduleType ~ (', emailed to ' ~ vars.steps.Read_Back.data.email if vars.steps.Read_Back.data.email else '') ~ '.' if vars.steps.Read_Back.data is defined and vars.steps.Read_Back.data else 'Schedule ' ~ vars.steps.Add_Schedule.data.oid ~ ' was accepted but could not be read back.' }}"
+          summary: "{{ 'Report schedule ' ~ ((vars.steps.Add_Schedule.data.oid or (vars.steps.Add_Schedule.data.location or '').split('/')[-1]) | string) ~ ' CONFIRMED on ' ~ vars.sn ~ ': report ' ~ vars.steps.Read_Back.data.configOid ~ ', ' ~ vars.steps.Read_Back.data.scheduleType ~ (', emailed to ' ~ vars.steps.Read_Back.data.email if vars.steps.Read_Back.data.email else '') ~ '.' if vars.steps.Read_Back.data is defined and vars.steps.Read_Back.data else 'Schedule ' ~ ((vars.steps.Add_Schedule.data.oid or (vars.steps.Add_Schedule.data.location or '').split('/')[-1]) | string) ~ ' was accepted but could not be read back.' }}"
         next: End
 
       - name: Remove Schedule
@@ -1909,7 +1911,7 @@ playbooks:
         type: decision
         conditions:
           - display: serial returned
-            when: "{{ vars.steps.Add_Device.data is defined and vars.steps.Add_Device.data and vars.steps.Add_Device.data.sn }}"
+            when: "{{ (vars.steps.Add_Device.data is defined and vars.steps.Add_Device.data and vars.steps.Add_Device.data.sn) | default('', true) | string | length > 0 }}"
             next: Want Management
         default: Report Add Failed
 
@@ -1917,7 +1919,7 @@ playbooks:
         type: decision
         conditions:
           - display: manage
-            when: "{{ vars.manage }}"
+            when: "{{ (vars.manage) | default('', true) | string | length > 0 }}"
             next: Enable Management
         default: Read Device
 

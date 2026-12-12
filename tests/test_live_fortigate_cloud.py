@@ -414,15 +414,11 @@ def test_live_fos_api_call_post_put_delete_roundtrip(ops, live_config, connector
     assert _is_absent(ops, live_config, connector_error, path)
 
 
-@pytest.mark.xfail(
-    reason="FortiGate Cloud answers this PUT with 500 internal_error on the lab VM. The portal's Revisions "
-           "page says FortiManagement Cloud Standard is required for config backup, so this looks like an "
-           "entitlement gate - unconfirmed. Remove the xfail once it passes on an entitled device.",
-    strict=False)
 @pytest.mark.skipif(not TEST_SN, reason='set FGC_TEST_SN to a serial number in the account')
 def test_live_update_auto_backup_setting_sends_a_valid_put(ops, live_config):
     """A PUT of the setting's current value: proves the request shape against the
-    real API without changing the device's backup configuration."""
+    real API without changing the device's backup configuration. Only enable is given, so
+    this also proves the connector fills the fields whose absence makes the API answer 500."""
     current = ops.operations['get_auto_backup_setting'](live_config, {'sn': TEST_SN})
     result = ops.operations['update_auto_backup_setting'](live_config, {
         'sn': TEST_SN, 'enable': bool(current.get('enable'))})
