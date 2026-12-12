@@ -159,9 +159,13 @@ def run_script(config: Config, params: Config) -> dict[str, Any]:
             raise
         # FortiGate Cloud can store the run and then fail to start it, answering 500: the run is left
         # "Scheduled" and never executes. Name those runs so the analyst can cancel them in the console.
-        orphans = [t.oid for t in _list_tasks(fgc)
-                   if t.oid not in known and t.scriptName == name and (t.taskStatus or "").upper() == "SCHEDULED"]
-        msg = "FortiGate Cloud accepted the run of script '{0}' but failed to start it (HTTP 500).".format(name)
+        orphans = [
+            t.oid for t in _list_tasks(fgc)
+            if t.oid not in known and t.scriptName == name and (t.taskStatus or "").upper() == "SCHEDULED"
+        ]
+        msg = "FortiGate Cloud accepted the run of script '{0}' but failed to start it (HTTP 500).".format(
+            name
+        )
         if orphans:
             msg += (" It left run(s) {0} stuck as Scheduled; cancel them in FortiGate Cloud under"
                     " CLI Scripts > Script Tasks.").format(", ".join(str(o) for o in orphans))
