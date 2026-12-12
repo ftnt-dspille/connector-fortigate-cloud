@@ -307,6 +307,21 @@ def test_add_report_schedule_maps_camel_case(ops, config, calls):
     assert call['json'] == {'configOid': 1218, 'scheduleType': 'daily', 'emailFlag': False}
 
 
+def test_add_report_schedule_returns_the_location_reply(ops, config, calls, rest_mod, monkeypatch):
+    """The add reply carries no oid: the body is {"location": ".../reportschedules/<id>"},
+    and the sample playbook takes the new id from the end of that URL."""
+    reply = {'location': 'https://api.example.com/forticloudapi/v1/devices/FGT1/reportschedules/2237939'}
+
+    def fake_request(method=None, url=None, **kw):
+        calls.append({'method': method, 'url': url, **kw})
+        return FakeResponse(payload=reply)
+
+    monkeypatch.setattr(rest_mod.requests, 'request', fake_request)
+    result = ops.operations['add_report_schedule'](config, {'sn': 'FGT1', 'config_oid': 1218})
+    assert result == reply
+    assert int(result['location'].split('/')[-1]) == 2237939
+
+
 def test_add_report_schedule_requires_config_oid(ops, config, calls, connector_error):
     with pytest.raises(connector_error, match='config_oid'):
         ops.operations['add_report_schedule'](config, {'sn': 'FGT1'})
