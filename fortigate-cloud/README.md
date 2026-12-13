@@ -125,8 +125,9 @@ ones tie FortiGate Cloud to the rest of the security stack:
 | Change: Backup and Firmware Readiness with Change Approval | ServiceNow (optional), manual approval | auto backup read back after the change |
 | Audit: Fleet Compliance Drift Report | SMTP (optional) | read-only; raises one alert listing the findings |
 
-API behavior the vendor docs do not cover (found by comparing the console's requests with the
-connector's) is in the repository's `docs/api-notes.md`.
+Screenshots of a run of every sample playbook, working and refused cases, are in the repository's
+`docs/use-cases.md`. API behavior the vendor docs do not cover (found by comparing the console's
+requests with the connector's) is in `docs/api-notes.md`.
 
 Job playbooks chain the connector's own operations, so nobody has to stitch calls together:
 
