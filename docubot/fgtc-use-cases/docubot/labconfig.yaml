@@ -1,0 +1,9 @@
+# FortiGate Cloud connector use-case proof: one device, the lab FortiSOAR box's web UI.
+# Placeholders only: the real box comes from DOCUBOT_SOAR_URL / _USER / _PASS.
+devices:
+  soar:
+    type: gui
+    product: fortisoar
+    url: https://fortisoar.example.com
+    user: set-DOCUBOT_SOAR_USER
+    pass: set-DOCUBOT_SOAR_PASS

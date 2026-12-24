@@ -1,0 +1,343 @@
+[
+  {
+    "id": "contain-malicious",
+    "playbook": "Respond: Enrich Alert IP and Contain Across Fleet",
+    "pk": "7604",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize Containment",
+      "Report Benign",
+      "Report No Targets"
+    ],
+    "iri": "/wf/api/historical-workflows/7604/",
+    "listTime": "11:07 AM",
+    "nth": 0
+  },
+  {
+    "id": "contain-benign",
+    "playbook": "Respond: Enrich Alert IP and Contain Across Fleet",
+    "pk": "7606",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize Containment",
+      "Report Benign",
+      "Report No Targets"
+    ],
+    "iri": "/wf/api/historical-workflows/7606/",
+    "listTime": "11:08 AM",
+    "nth": 0
+  },
+  {
+    "id": "isolate-endpoint",
+    "playbook": "Respond: Isolate Endpoint and Quarantine on FortiGate",
+    "pk": "7608",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report No Endpoint"
+    ],
+    "iri": "/wf/api/historical-workflows/7608/",
+    "listTime": "11:09 AM",
+    "nth": 0
+  },
+  {
+    "id": "release-endpoint",
+    "playbook": "Release: Unisolate Endpoint and Lift Quarantine",
+    "pk": "7610",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report No Endpoint"
+    ],
+    "iri": "/wf/api/historical-workflows/7610/",
+    "listTime": "11:10 AM",
+    "nth": 0
+  },
+  {
+    "id": "change-approved",
+    "playbook": "Change: Backup and Firmware Readiness with Change Approval",
+    "pk": "7948",
+    "expectError": false,
+    "summarySteps": [
+      "Result",
+      "Report Cancelled",
+      "Report Unknown Device"
+    ],
+    "iri": "/wf/api/historical-workflows/7948/",
+    "listTime": "09:28 PM",
+    "nth": 0
+  },
+  {
+    "id": "change-cancelled",
+    "playbook": "Change: Backup and Firmware Readiness with Change Approval",
+    "pk": "7624",
+    "expectError": false,
+    "summarySteps": [
+      "Result",
+      "Report Cancelled",
+      "Report Unknown Device"
+    ],
+    "iri": "/wf/api/workflows/7624/",
+    "listTime": "11:21 AM",
+    "nth": 0
+  },
+  {
+    "id": "audit-fleet",
+    "playbook": "Audit: Fleet Compliance Drift Report",
+    "pk": "7613",
+    "expectError": false,
+    "summarySteps": [
+      "Done"
+    ],
+    "iri": "/wf/api/historical-workflows/7613/",
+    "listTime": "11:14 AM",
+    "nth": 0
+  },
+  {
+    "id": "backup-enable",
+    "playbook": "Backup: Enforce Config Auto Backup",
+    "pk": "7628",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize Enabled",
+      "Summarize Already Enforced",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/workflows/7628/",
+    "listTime": "11:25 AM",
+    "nth": 0
+  },
+  {
+    "id": "backup-already-on",
+    "playbook": "Backup: Enforce Config Auto Backup",
+    "pk": "7629",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize Enabled",
+      "Summarize Already Enforced",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/workflows/7629/",
+    "listTime": "11:26 AM",
+    "nth": 0
+  },
+  {
+    "id": "cli-run-refused",
+    "playbook": "Diagnose: Run CLI Commands and Get Output",
+    "pk": "7602",
+    "expectError": true,
+    "summarySteps": [
+      "Summarize",
+      "Report Create Failed",
+      "Report Missing Input"
+    ],
+    "iri": "/wf/api/historical-workflows/7602/",
+    "listTime": "11:06 AM",
+    "nth": 0
+  },
+  {
+    "id": "cli-missing-input",
+    "playbook": "Diagnose: Run CLI Commands and Get Output",
+    "pk": "7601",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report Create Failed",
+      "Report Missing Input"
+    ],
+    "iri": "/wf/api/historical-workflows/7601/",
+    "listTime": "11:05 AM",
+    "nth": 0
+  },
+  {
+    "id": "history-output",
+    "playbook": "Diagnose: Script Run History and Output",
+    "pk": "7583",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report No Runs"
+    ],
+    "iri": "/wf/api/historical-workflows/7583/",
+    "listTime": "10:55 AM",
+    "nth": 0
+  },
+  {
+    "id": "history-none",
+    "playbook": "Diagnose: Script Run History and Output",
+    "pk": "7584",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report No Runs"
+    ],
+    "iri": "/wf/api/historical-workflows/7584/",
+    "listTime": "10:56 AM",
+    "nth": 0
+  },
+  {
+    "id": "address-create",
+    "playbook": "Objects: Create or Delete a Firewall Address",
+    "pk": "7585",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report Exists",
+      "Report Absent",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/historical-workflows/7585/",
+    "listTime": "10:56 AM",
+    "nth": 0
+  },
+  {
+    "id": "address-duplicate",
+    "playbook": "Objects: Create or Delete a Firewall Address",
+    "pk": "7586",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report Exists",
+      "Report Absent",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/historical-workflows/7586/",
+    "listTime": "10:57 AM",
+    "nth": 0
+  },
+  {
+    "id": "address-delete",
+    "playbook": "Objects: Create or Delete a Firewall Address",
+    "pk": "7587",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report Exists",
+      "Report Absent",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/historical-workflows/7587/",
+    "listTime": "10:58 AM",
+    "nth": 0
+  },
+  {
+    "id": "address-delete-again",
+    "playbook": "Objects: Create or Delete a Firewall Address",
+    "pk": "7588",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize",
+      "Report Exists",
+      "Report Absent",
+      "Report Unreadable"
+    ],
+    "iri": "/wf/api/historical-workflows/7588/",
+    "listTime": "10:59 AM",
+    "nth": 0
+  },
+  {
+    "id": "report-add-by-name",
+    "playbook": "Reporting: Schedule or Remove a Device Report",
+    "pk": "7619",
+    "expectError": false,
+    "summarySteps": [
+      "Add Summary",
+      "Remove Summary",
+      "List Summary",
+      "Report No Schedule",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/workflows/7619/",
+    "listTime": "11:16 AM",
+    "nth": 0
+  },
+  {
+    "id": "report-list",
+    "playbook": "Reporting: Schedule or Remove a Device Report",
+    "pk": "7620",
+    "expectError": false,
+    "summarySteps": [
+      "Add Summary",
+      "Remove Summary",
+      "List Summary",
+      "Report No Schedule",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/workflows/7620/",
+    "listTime": "11:17 AM",
+    "nth": 0
+  },
+  {
+    "id": "report-remove",
+    "playbook": "Reporting: Schedule or Remove a Device Report",
+    "pk": "7596",
+    "expectError": false,
+    "summarySteps": [
+      "Add Summary",
+      "Remove Summary",
+      "List Summary",
+      "Report No Schedule",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/historical-workflows/7596/",
+    "listTime": "11:02 AM",
+    "nth": 1
+  },
+  {
+    "id": "report-bad-id",
+    "playbook": "Reporting: Schedule or Remove a Device Report",
+    "pk": "7595",
+    "expectError": true,
+    "summarySteps": [
+      "Add Summary",
+      "Remove Summary",
+      "List Summary",
+      "Report No Schedule",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/historical-workflows/7595/",
+    "listTime": "11:00 AM",
+    "nth": 0
+  },
+  {
+    "id": "report-remove-unknown",
+    "playbook": "Reporting: Schedule or Remove a Device Report",
+    "pk": "7598",
+    "expectError": false,
+    "summarySteps": [
+      "Add Summary",
+      "Remove Summary",
+      "List Summary",
+      "Report No Schedule",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/historical-workflows/7598/",
+    "listTime": "11:03 AM",
+    "nth": 0
+  },
+  {
+    "id": "onboard-bad-key",
+    "playbook": "Onboard: Add a FortiGate to FortiGate Cloud",
+    "pk": "7599",
+    "expectError": true,
+    "summarySteps": [
+      "Summarize",
+      "Report Add Failed"
+    ],
+    "iri": "/wf/api/historical-workflows/7599/",
+    "listTime": "11:04 AM",
+    "nth": 0
+  },
+  {
+    "id": "investigate-ip",
+    "playbook": "Investigate: Where Is This IP on the FortiGate",
+    "pk": "7580",
+    "expectError": false,
+    "summarySteps": [
+      "Summarize"
+    ],
+    "iri": "/wf/api/historical-workflows/7580/",
+    "listTime": "10:53 AM",
+    "nth": 0
+  }
+]
