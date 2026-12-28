@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "name": "fortigate-cloud",
+  "version": "0.1.0",
+  "vendor": "Fortinet",
+  "product": "FortiGate Cloud",
+  "connector": "fortigate-cloud",
+  "operations": [
+    "get_devices",
+    "get_device",
+    "add_device",
+    "update_device_management",
+    "get_report_schedules",
+    "get_report_schedule",
+    "add_report_schedule",
+    "delete_report_schedule",
+    "get_auto_backup_setting",
+    "update_auto_backup_setting",
+    "fos_api_call",
+    "generic_api_call",
+    "get_fgt_system_status",
+    "list_firewall_addresses",
+    "list_firewall_policies",
+    "create_firewall_address",
+    "delete_firewall_address",
+    "block_ip",
+    "unblock_ip",
+    "quarantine_ip",
+    "unquarantine_ip",
+    "list_banned_ips",
+    "list_scripts",
+    "create_script",
+    "delete_script",
+    "run_script",
+    "list_script_tasks",
+    "get_script_task_output",
+    "list_firmware_upgrades"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "api_version": "",
+  "sources": [
+    {
+      "vendor": "Fortinet",
+      "api_version": "",
+      "docs": "https://docs.fortinet.com/product/fortigate-cloud"
+    }
+  ],
+  "match": {
+    "query": "relaxed"
+  }
+}

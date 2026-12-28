@@ -1,0 +1,82 @@
+{
+  "name": "get_fgt_system_status ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/fgt/id-f4ec8a6105a0/api/v2/monitor/system/status"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "http_method": "GET",
+      "results": {
+        "model_name": "FortiGate",
+        "model_number": "91G",
+        "model": "FGT91G",
+        "hostname": "host-7b8275a6",
+        "log_disk_status": "available"
+      },
+      "vdom": "root",
+      "path": "system",
+      "name": "host-7aa954b0",
+      "status": "success",
+      "serial": "id-f4ec8a6105a0",
+      "version": "v7.4.14",
+      "build": 2949
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fgt_system_status",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "sn": "id-f4ec8a6105a0"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "http_method": "GET",
+          "results": {
+            "model_name": "FortiGate",
+            "model_number": "91G",
+            "model": "FGT91G",
+            "hostname": "host-7b8275a6",
+            "log_disk_status": "available"
+          },
+          "vdom": "root",
+          "path": "system",
+          "name": "host-7aa954b0",
+          "status": "success",
+          "serial": "id-f4ec8a6105a0",
+          "version": "v7.4.14",
+          "build": 2949
+        },
+        "error": null
+      }
+    }
+  }
+}

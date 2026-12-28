@@ -1,0 +1,56 @@
+{
+  "name": "get_device err-400 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/devices/id-cd88b85f0d61"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error_description": "{\n  \"key\" : \"INVALID_REQUEST_CONTENT\",\n  \"subjects\" : {\n    \"entityType\" : \"user\",\n    \"resourceName\" : \"id-cd88b85f0d61\",\n    \"account\" : \"user-34bb3e15@example.com\",\n    \"resourceType\" : \"device\"\n  }\n}",
+      "error": "invalid_request"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_device",
+      "case": "err-400",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "sn": "id-cd88b85f0d61"
+        },
+        "variant": "400",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Bad request: the FortiGate Cloud API rejected the request payload. Details: {'error_description': '{\\n  \"key\" : \"INVALID_REQUEST_CONTENT\",\\n  \"subjects\" : {\\n    \"entityType\" : \"user\",\\n    \"resourceName\" : \"id-cd88b85f0d61\",\\n    \"account\" : \"user-34bb3e15@example.com\",\\n    \"resourceType\" : \"device\"\\n  }\\n}', 'error': 'invalid_request'}"
+        }
+      }
+    }
+  }
+}

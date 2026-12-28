@@ -1,0 +1,58 @@
+{
+  "name": "get_auto_backup_setting ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/devices/id-f4ec8a6105a0/configbackups/setting"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "enable": false,
+      "backupOption": null,
+      "sns": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_auto_backup_setting",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "sn": "id-f4ec8a6105a0"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "enable": false,
+          "backupOption": null,
+          "sns": null
+        },
+        "error": null
+      }
+    }
+  }
+}

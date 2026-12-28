@@ -1,0 +1,84 @@
+{
+  "name": "list_firmware_upgrades ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/upgrade"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "sn": "id-dbd0459f69ce",
+        "edgeDeviceSn": "id-3a1277408c2f",
+        "taskType": "UPGRADE",
+        "taskOid": "6866124",
+        "upgradedVersion": "7.6.9",
+        "modem": null,
+        "nextStepVersion": "7.6.9",
+        "scheduledTime": "45715",
+        "rescheduledTime": null,
+        "finishedTime": "46196",
+        "status": "SUCCEED",
+        "failureReason": null,
+        "failureDevice": null,
+        "immediate": true,
+        "upgradeType": "Manual"
+      }
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_firmware_upgrades",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          {
+            "sn": "id-dbd0459f69ce",
+            "edgeDeviceSn": "id-3a1277408c2f",
+            "taskType": "UPGRADE",
+            "taskOid": "6866124",
+            "upgradedVersion": "7.6.9",
+            "modem": null,
+            "nextStepVersion": "7.6.9",
+            "scheduledTime": "45715",
+            "rescheduledTime": null,
+            "finishedTime": "46196",
+            "status": "SUCCEED",
+            "failureReason": null,
+            "failureDevice": null,
+            "immediate": true,
+            "upgradeType": "Manual"
+          }
+        ],
+        "error": null
+      }
+    }
+  }
+}

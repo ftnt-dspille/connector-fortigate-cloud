@@ -1,0 +1,397 @@
+{
+  "name": "list_script_tasks ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/tasks/script"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "oid": 4566677,
+        "scriptName": "text-b2bea9ee",
+        "scheduledTime": 74647000,
+        "archiveTime": 53732000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 6228130,
+        "scriptName": "text-b2bea9ee",
+        "scheduledTime": 74847000,
+        "archiveTime": 53731000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 6402102,
+        "scriptName": "text-c07d97e6",
+        "scheduledTime": 61598000,
+        "archiveTime": 61724000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 8225661,
+        "scriptName": "text-695fca5a",
+        "scheduledTime": 61250000,
+        "archiveTime": 61461000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 1127276,
+        "scriptName": "text-695fca5a",
+        "scheduledTime": 61218000,
+        "archiveTime": 61224000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-dbd0459f69ce",
+        "message": "ok. "
+      },
+      {
+        "oid": 2033114,
+        "scriptName": "text-61bdb4d7",
+        "scheduledTime": 51399000,
+        "archiveTime": 51543000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 4948091,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 47850000,
+        "archiveTime": 47920000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 4133700,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 47854000,
+        "archiveTime": 47920000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 1609302,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 46823000,
+        "archiveTime": 47281000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 2268435,
+        "scriptName": "text-695fca5a",
+        "scheduledTime": 47252000,
+        "archiveTime": 47281000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 7445374,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 46836000,
+        "archiveTime": 47220000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 6430778,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 46846000,
+        "archiveTime": 47215000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 6053771,
+        "scriptName": "text-695fca5a",
+        "scheduledTime": 47008000,
+        "archiveTime": 47209000,
+        "taskStatus": "CANCELED",
+        "sn": "id-dbd0459f69ce"
+      },
+      {
+        "oid": 9873566,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 61241000,
+        "archiveTime": 61247000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      },
+      {
+        "oid": 3125995,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 61228000,
+        "archiveTime": 61234000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      },
+      {
+        "oid": 9021204,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 61195000,
+        "archiveTime": 61201000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      },
+      {
+        "oid": 9021204,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 61195000,
+        "archiveTime": 61196000,
+        "taskStatus": "CANCELED",
+        "sn": "id-814d8ae63cee"
+      },
+      {
+        "oid": 1454091,
+        "scriptName": "text-cdaf0171",
+        "scheduledTime": 61184000,
+        "archiveTime": 61189000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      },
+      {
+        "oid": 5144393,
+        "scriptName": "text-62c239a5",
+        "scheduledTime": 60121000,
+        "archiveTime": 60127000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      },
+      {
+        "oid": 6846278,
+        "scriptName": "text-2c2c7134",
+        "scheduledTime": 60097000,
+        "archiveTime": 60104000,
+        "taskStatus": "SUCCEED",
+        "sn": "id-814d8ae63cee",
+        "message": "ok. "
+      }
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_script_tasks",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          {
+            "oid": 4566677,
+            "scriptName": "text-b2bea9ee",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 74647000,
+            "archiveTime": 53732000,
+            "message": null
+          },
+          {
+            "oid": 6228130,
+            "scriptName": "text-b2bea9ee",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 74847000,
+            "archiveTime": 53731000,
+            "message": null
+          },
+          {
+            "oid": 6402102,
+            "scriptName": "text-c07d97e6",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 61598000,
+            "archiveTime": 61724000,
+            "message": null
+          },
+          {
+            "oid": 8225661,
+            "scriptName": "text-695fca5a",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 61250000,
+            "archiveTime": 61461000,
+            "message": null
+          },
+          {
+            "oid": 1127276,
+            "scriptName": "text-695fca5a",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 61218000,
+            "archiveTime": 61224000,
+            "message": "ok. "
+          },
+          {
+            "oid": 2033114,
+            "scriptName": "text-61bdb4d7",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 51399000,
+            "archiveTime": 51543000,
+            "message": null
+          },
+          {
+            "oid": 4948091,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 47850000,
+            "archiveTime": 47920000,
+            "message": null
+          },
+          {
+            "oid": 4133700,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 47854000,
+            "archiveTime": 47920000,
+            "message": null
+          },
+          {
+            "oid": 1609302,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 46823000,
+            "archiveTime": 47281000,
+            "message": null
+          },
+          {
+            "oid": 2268435,
+            "scriptName": "text-695fca5a",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 47252000,
+            "archiveTime": 47281000,
+            "message": null
+          },
+          {
+            "oid": 7445374,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 46836000,
+            "archiveTime": 47220000,
+            "message": null
+          },
+          {
+            "oid": 6430778,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 46846000,
+            "archiveTime": 47215000,
+            "message": null
+          },
+          {
+            "oid": 6053771,
+            "scriptName": "text-695fca5a",
+            "sn": "id-dbd0459f69ce",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 47008000,
+            "archiveTime": 47209000,
+            "message": null
+          },
+          {
+            "oid": 9873566,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 61241000,
+            "archiveTime": 61247000,
+            "message": "ok. "
+          },
+          {
+            "oid": 3125995,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 61228000,
+            "archiveTime": 61234000,
+            "message": "ok. "
+          },
+          {
+            "oid": 9021204,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 61195000,
+            "archiveTime": 61201000,
+            "message": "ok. "
+          },
+          {
+            "oid": 9021204,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "CANCELED",
+            "scheduledTime": 61195000,
+            "archiveTime": 61196000,
+            "message": null
+          },
+          {
+            "oid": 1454091,
+            "scriptName": "text-cdaf0171",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 61184000,
+            "archiveTime": 61189000,
+            "message": "ok. "
+          },
+          {
+            "oid": 5144393,
+            "scriptName": "text-62c239a5",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 60121000,
+            "archiveTime": 60127000,
+            "message": "ok. "
+          },
+          {
+            "oid": 6846278,
+            "scriptName": "text-2c2c7134",
+            "sn": "id-814d8ae63cee",
+            "taskStatus": "SUCCEED",
+            "scheduledTime": 60097000,
+            "archiveTime": 60104000,
+            "message": "ok. "
+          }
+        ],
+        "error": null
+      }
+    }
+  }
+}
