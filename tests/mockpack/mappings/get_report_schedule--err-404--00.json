@@ -1,0 +1,54 @@
+{
+  "name": "get_report_schedule err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/devices/id-f4ec8a6105a0/reportschedules/997431424"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "replaced: the body was not JSON"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_report_schedule",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "sn": "id-f4ec8a6105a0",
+          "oid": 997431424
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "The requested resource was not found. Details: <!DOCTYPE html>\n<html lang=\"en-US\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width\" />\n    <link href=\"/css/404.css\" rel=\"stylesheet\" />\n  </head>\n  <body>\n    <h1>We're sorry...</h1>\n    <img class=\"center-img\" src=\"/images/target.svg\" />\n    <h2>...it looks like your target destination isn't reachable.</h2>\n    <div>\n      <b>404 Error: </b> The page you're looking for is either under maintenance\n      or has either been moved (or your aim needs host-a49af3c2).\n    </div>\n    <a href=\"/\">\n      <button>Return to Home</button>\n    </a>\n    <img class=\"logo-img\" src=\"/images/logo.svg\" />\n  </body>\n</html>\n"
+        }
+      }
+    }
+  }
+}

@@ -97,7 +97,37 @@
       "operation": "list_script_tasks",
       "case": "ok-normal",
       "kind": "success",
-      "params": {}
+      "params": {},
+      "capture": {
+        "MP_TASK_OID": "0.oid"
+      }
+    },
+    {
+      "operation": "get_script_task_output",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "task_oid": "$env:MP_TASK_OID"
+      }
+    },
+    {
+      "operation": "get_script_task_output",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "task_oid": 1
+      }
+    },
+    {
+      "operation": "get_report_schedule",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "sn": "$env:FGC_TEST_SN",
+        "oid": 999999999
+      }
     },
     {
       "operation": "list_firmware_upgrades",
@@ -122,6 +152,53 @@
       "params": {
         "sn": "FGT60FTK00000000"
       }
+    },
+    {
+      "operation": "unquarantine_ip",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "sn": "$env:FGC_TEST_SN",
+        "ips": [
+          "192.0.2.10"
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/monitor/user/banned/clear_users"
+      ],
+      "note": "temporary object only, deleted in the same run"
+    },
+    {
+      "operation": "create_script",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "name": "mockpack-tmp-status",
+        "script": "get system status",
+        "description": "mockpack temporary"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/scripts"
+      ],
+      "note": "temporary object only, deleted in the same run",
+      "capture": {
+        "MP_SCRIPT_OID": "oid"
+      }
+    },
+    {
+      "operation": "delete_script",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "oid": "$env:MP_SCRIPT_OID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_SCRIPT_OID"
+      ],
+      "note": "temporary object only, deleted in the same run"
     }
   ],
   "fields": {

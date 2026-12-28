@@ -1,0 +1,95 @@
+{
+  "name": "create_script ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/forticloudapi/v1/scripts",
+    "queryParameters": {
+      "folder": {
+        "equalTo": "0"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "oid": 89450,
+      "checkinUser": "text-0ad8f52d",
+      "checkinDate": 83369000,
+      "name": "host-058c9b81",
+      "comments": "text-74c5e887",
+      "accountOid": 736339,
+      "text": "text-d5ae8b3c",
+      "forticloudId": 1245007,
+      "ouExposed": false,
+      "repeatable": false,
+      "confidential": false,
+      "countReference": 0,
+      "viewable": true,
+      "editable": true,
+      "manageable": false,
+      "runnable": false,
+      "deviceType": "FortiGate"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_script",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "folder": "0"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"name\":\"host-058c9b81\",\"comments\":\"text-74c5e887\",\"text\":\"text-8363a3c7\",\"ouExposed\":false,\"deviceType\":\"FortiGate\"}"
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "name": "host-058c9b81",
+          "script": "text-8363a3c7",
+          "description": "text-74c5e887"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "temporary object only, deleted in the same run",
+        "result": {
+          "oid": 89450,
+          "name": "host-058c9b81",
+          "checkinUser": "text-0ad8f52d",
+          "checkinDate": 83369000,
+          "comments": "text-74c5e887",
+          "accountOid": 736339,
+          "text": "text-d5ae8b3c",
+          "forticloudId": 1245007,
+          "ouExposed": false,
+          "repeatable": false,
+          "confidential": false,
+          "countReference": 0,
+          "viewable": true,
+          "editable": true,
+          "manageable": false,
+          "runnable": false,
+          "deviceType": "FortiGate"
+        },
+        "error": null
+      }
+    }
+  }
+}

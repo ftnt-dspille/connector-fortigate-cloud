@@ -1,0 +1,56 @@
+{
+  "name": "get_script_task_output ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/forticloudapi/v1/tasks/log",
+    "queryParameters": {
+      "taskOid": {
+        "equalTo": "4566677"
+      }
+    }
+  },
+  "response": {
+    "status": 200
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_script_task_output",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "taskOid": "4566677"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "task_oid": "4566677"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "task_oid": 4566677,
+          "output": ""
+        },
+        "error": null
+      }
+    }
+  }
+}

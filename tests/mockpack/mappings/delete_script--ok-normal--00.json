@@ -1,0 +1,49 @@
+{
+  "name": "delete_script ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/forticloudapi/v1/scripts/89450"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_script",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "region": "ID8b7aef7e3a3d57",
+          "api_id": "108b18f4-8720-5727-9747-ab51aff73ebc",
+          "password": "REDACTED",
+          "client_id": "fortigatecloud",
+          "verify_ssl": true
+        },
+        "params": {
+          "oid": "89450"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "temporary object only, deleted in the same run",
+        "result": {
+          "oid": 89450,
+          "deleted": true
+        },
+        "error": null
+      }
+    }
+  }
+}
