@@ -28,6 +28,8 @@ The pictures below are real runs on a lab FortiSOAR against a lab FortiGate Clou
 run: the run graph with its status, then the step that wrote the summary, open on its OUTPUT tab. Runs
 that are meant to refuse (a bad id, a missing input) show that too.
 
+Serial numbers, a private address and the policy names in the pictures were replaced with examples.
+
 
 
 ## Job playbooks: the connector's own operations, chained

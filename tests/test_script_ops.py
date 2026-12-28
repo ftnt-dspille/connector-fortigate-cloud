@@ -11,7 +11,7 @@ import pytest
 from test_fgt_proxy_ops import FakeResponse, api_calls, router  # noqa: F401
 
 BASE = 'https://api.fortigate.forticloud.com/forticloudapi/v1'
-SN = 'FGVMMLTM26024888'
+SN = 'FGVM000000000002'
 
 
 @pytest.fixture

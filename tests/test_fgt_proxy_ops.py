@@ -31,7 +31,7 @@ class FakeResponse:
 
 
 BASE = 'https://api.fortigate.forticloud.com/forticloudapi/v1'
-SN = 'FGT91GTK25007142'
+SN = 'FGT91G0000000005'
 
 
 def fgt_url(fos_path):
@@ -222,9 +222,9 @@ def _created_list(existing, addr_name, suffix):
 
 def test_block_ip_fresh_inbound_flow(ops, config, router):
     addr_name = 'FSR-BLOCK-203_0_113_77'
-    initial = {'results': [policy(1, 'Home-to-Internet')], 'matched_count': 1}
-    created = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
-    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet')],
+    initial = {'results': [policy(1, 'LAN-to-Internet')], 'matched_count': 1}
+    created = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
+    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet')],
              'matched_count': 2}
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={'revision_changed': True}))
@@ -261,9 +261,9 @@ def test_block_ip_fresh_inbound_flow(ops, config, router):
 
 def test_block_ip_reads_policy_id_from_top_level_mkey(ops, config, router):
     addr_name = 'FSR-BLOCK-203_0_113_77'
-    initial = {'results': [policy(1, 'Home-to-Internet')], 'matched_count': 1}
-    created = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
-    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet')],
+    initial = {'results': [policy(1, 'LAN-to-Internet')], 'matched_count': 1}
+    created = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
+    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet')],
              'matched_count': 2}
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={'revision_changed': True}))
@@ -324,8 +324,8 @@ def test_block_ip_creates_fresh_when_the_list_shows_a_deleted_policy(ops, config
     effect, so block_ip verifies the listed policy and creates a new one."""
     addr_name = 'FSR-BLOCK-203_0_113_77'
     ghost_list = {'results': [policy(5, addr_name + '-INBOUND')], 'matched_count': 1}
-    created = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
-    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet')],
+    created = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
+    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet')],
              'matched_count': 2}
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={}))
@@ -397,8 +397,8 @@ def test_block_ip_rejects_existing_name_other_subnet(ops, config, connector_erro
 def test_block_ip_move_failure_raises_with_state(ops, config, connector_error, router,
                                                  monkeypatch):
     addr_name = 'FSR-BLOCK-203_0_113_77'
-    initial = {'results': [policy(1, 'Home-to-Internet')], 'matched_count': 1}
-    created = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
+    initial = {'results': [policy(1, 'LAN-to-Internet')], 'matched_count': 1}
+    created = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
     _shorten_retries(monkeypatch, ops)
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={}))
@@ -416,18 +416,18 @@ def test_block_ip_move_failure_raises_with_state(ops, config, connector_error, r
 
 def test_block_ip_both_directions_moves_each_to_top(ops, config, router):
     addr_name = 'FSR-BLOCK-203_0_113_77'
-    initial = {'results': [policy(1, 'Home-to-Internet')], 'matched_count': 1}
-    after_in = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet')],
+    initial = {'results': [policy(1, 'LAN-to-Internet')], 'matched_count': 1}
+    after_in = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet')],
                 'matched_count': 2}
     after_out = {'results': [policy(100, addr_name + '-OUTBOUND'), policy(99, addr_name + '-INBOUND'),
-                             policy(1, 'Home-to-Internet')], 'matched_count': 3}
+                             policy(1, 'LAN-to-Internet')], 'matched_count': 3}
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={}))
     # GET policy sequence: pre-loop, move-read IN, verify IN, refresh, move-read OUT,
     # verify OUT, refresh. Each move-read already shows the policy created in that
     # step (the connector polls until the proxy's read-after-write view catches up).
-    created_in = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
-    created_out = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet'),
+    created_in = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
+    created_out = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet'),
                                policy(100, addr_name + '-OUTBOUND')], 'matched_count': 3}
     router.add('GET', '/cmdb/firewall/policy',
                FakeResponse(payload=initial), FakeResponse(payload=created_in),
@@ -452,9 +452,9 @@ def test_block_ip_both_directions_moves_each_to_top(ops, config, router):
 
 def test_block_ip_custom_interfaces_reach_the_policy_body(ops, config, router):
     addr_name = 'FSR-BLOCK-203_0_113_77'
-    initial = {'results': [policy(1, 'Home-to-Internet')], 'matched_count': 1}
-    created = _created_list([policy(1, 'Home-to-Internet')], addr_name, 'INBOUND')
-    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'Home-to-Internet')],
+    initial = {'results': [policy(1, 'LAN-to-Internet')], 'matched_count': 1}
+    created = _created_list([policy(1, 'LAN-to-Internet')], addr_name, 'INBOUND')
+    moved = {'results': [policy(99, addr_name + '-INBOUND'), policy(1, 'LAN-to-Internet')],
              'matched_count': 2}
     router.add('GET', '/address/' + addr_name, FakeResponse(status=404, payload=NOT_FOUND))
     router.add('POST', '/cmdb/firewall/address', FakeResponse(payload={}))
@@ -479,12 +479,12 @@ def test_unblock_ip_removes_policies_and_address(ops, config, router):
     router.add('GET', '/cmdb/firewall/policy',
                FakeResponse(payload={'results': [policy(99, addr_name + '-INBOUND'),
                                                  policy(100, addr_name + '-OUTBOUND'),
-                                                 policy(1, 'Home-to-Internet')],
+                                                 policy(1, 'LAN-to-Internet')],
                                      'matched_count': 3}))
     router.add('DELETE', '/cmdb/firewall/policy/99', FakeResponse(payload={'revision_changed': True}))
     router.add('DELETE', '/cmdb/firewall/policy/100', FakeResponse(payload={'revision_changed': True}))
     router.add('GET', '/cmdb/firewall/policy',
-               FakeResponse(payload={'results': [policy(1, 'Home-to-Internet')],
+               FakeResponse(payload={'results': [policy(1, 'LAN-to-Internet')],
                                      'matched_count': 1}))
     router.add('GET', '/address/' + addr_name,
                FakeResponse(payload={'results': {'subnet': '203.0.113.77 255.255.255.255'}}))
@@ -527,7 +527,7 @@ def test_unblock_ip_retains_address_when_foreign_policy_references_it(ops, confi
 
 def test_unblock_ip_idempotent_when_absent(ops, config, router):
     router.add('GET', '/cmdb/firewall/policy',
-               FakeResponse(payload={'results': [policy(1, 'Home-to-Internet')],
+               FakeResponse(payload={'results': [policy(1, 'LAN-to-Internet')],
                                      'matched_count': 1}))
     router.add('GET', '/address/FSR-BLOCK-203_0_113_77',
                FakeResponse(status=404, payload=NOT_FOUND))
